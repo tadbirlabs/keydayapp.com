@@ -1,0 +1,198 @@
+{
+ "hero-ar": {
+  "files": [
+   [
+    "hero-ar-360.webp",
+    360
+   ],
+   [
+    "hero-ar-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "hero-en": {
+  "files": [
+   [
+    "hero-en-360.webp",
+    360
+   ],
+   [
+    "hero-en-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how1-ar": {
+  "files": [
+   [
+    "how1-ar-360.webp",
+    360
+   ],
+   [
+    "how1-ar-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how1-en": {
+  "files": [
+   [
+    "how1-en-360.webp",
+    360
+   ],
+   [
+    "how1-en-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how2-ar": {
+  "files": [
+   [
+    "how2-ar-360.webp",
+    360
+   ],
+   [
+    "how2-ar-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how2-en": {
+  "files": [
+   [
+    "how2-en-360.webp",
+    360
+   ],
+   [
+    "how2-en-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how3-ar": {
+  "files": [
+   [
+    "how3-ar-360.webp",
+    360
+   ],
+   [
+    "how3-ar-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how3-en": {
+  "files": [
+   [
+    "how3-en-360.webp",
+    360
+   ],
+   [
+    "how3-en-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "pdf-cover-ar": {
+  "files": [
+   [
+    "pdf-cover-ar-480.webp",
+    480
+   ],
+   [
+    "pdf-cover-ar-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-cover-en": {
+  "files": [
+   [
+    "pdf-cover-en-480.webp",
+    480
+   ],
+   [
+    "pdf-cover-en-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-issues-ar": {
+  "files": [
+   [
+    "pdf-issues-ar-480.webp",
+    480
+   ],
+   [
+    "pdf-issues-ar-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-issues-en": {
+  "files": [
+   [
+    "pdf-issues-en-480.webp",
+    480
+   ],
+   [
+    "pdf-issues-en-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-summary-ar": {
+  "files": [
+   [
+    "pdf-summary-ar-480.webp",
+    480
+   ],
+   [
+    "pdf-summary-ar-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-summary-en": {
+  "files": [
+   [
+    "pdf-summary-en-480.webp",
+    480
+   ],
+   [
+    "pdf-summary-en-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ }
+}

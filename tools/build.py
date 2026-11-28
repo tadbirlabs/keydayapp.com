@@ -1,0 +1,398 @@
+"""Build keydayapp.com into docs/ (served by GitHub Pages from main /docs).
+
+    python tools/build.py
+
+Reads src/content.py (all words, English and Arabic side by side), src/site.css, src/privacy_*.html and the
+images made by tools/images.py (docs/assets/img/manifest.json). Stdlib only; the output is deterministic, so
+tools/check.py can prove the committed docs/ is exactly what this script makes.
+"""
+import html
+import importlib.util
+import json
+import os
+import re
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'src')
+OUT = os.path.join(ROOT, 'docs')
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import mark  # noqa: E402
+
+BASE = 'https://keydayapp.com'
+LASTMOD = '2026-11-28'
+LANGS = ('en', 'ar')
+
+
+def load_content():
+    spec = importlib.util.spec_from_file_location('content', os.path.join(SRC, 'content.py'))
+    c = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(c)
+    return c
+
+
+C = load_content()
+
+
+def check_pairs(node, path='content'):
+    """Every {'en', 'ar'} pair must have both sides, non-empty."""
+    if isinstance(node, dict):
+        if set(node) == {'en', 'ar'}:
+            for lang in LANGS:
+                if not isinstance(node[lang], str) or not node[lang].strip():
+                    raise SystemExit('missing %s text at %s' % (lang, path))
+            return
+        for k, v in node.items():
+            check_pairs(v, '%s.%s' % (path, k))
+    elif isinstance(node, (list, tuple)):
+        for i, v in enumerate(node):
+            check_pairs(v, '%s[%d]' % (path, i))
+
+
+for name in ('META', 'UI', 'HERO', 'HOW', 'FEATURES', 'REPORTS', 'RELIABLE', 'WHO', 'PRICING', 'FAQ', 'FINAL',
+             'NOT_FOUND'):
+    check_pairs(getattr(C, name), name)
+
+e = html.escape
+
+
+def T(x, lang):
+    return x[lang]
+
+
+# ---------- icons (drawn for Keyday: 24 px grid, 1.75 stroke, currentColor) ----------
+ICON_PATHS = {
+    'camera': '<path d="M4 8.5h3l1.8-2.5h6.4L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/>',
+    'markup': '<path d="M4.5 19.5l7.2-7.2"/><path d="M11.7 16.3v-4h-4"/><circle cx="16.6" cy="7.4" r="3.6"/>',
+    'report': '<path d="M7 3h7l4.5 4.5V21H7z"/><path d="M14 3v4.5h4.5"/><path d="M10 12h5.5M10 15.5h5.5M10 8.5h2"/>',
+    'recheck': '<path d="M19.8 12.8A8 8 0 1 1 17.4 6"/><path d="M20 3.8v4.7h-4.7"/><path d="M8.6 12.4l2.4 2.4 4.4-4.6"/>',
+    'language': '<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.4 2.5 3.6 5.4 3.6 8.6S14.4 18.1 12 20.6C9.6 18.1 8.4 15.2 8.4 12S9.6 5.9 12 3.4z"/>',
+    'save': '<path d="M12 3l7 2.9v5.3c0 4.4-2.9 8.1-7 9.8-4.1-1.7-7-5.4-7-9.8V5.9z"/><path d="M9 12.2l2.1 2.1 4-4.2"/>',
+    'lock': '<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/><path d="M12 14.4v2.2"/>',
+    'archive': '<rect x="3.5" y="4.5" width="17" height="4.2" rx="1.2"/><path d="M5.2 8.7V19.5h13.6V8.7"/><path d="M10 12.6h4"/>',
+    'sheet': '<rect x="4" y="4" width="16" height="16" rx="2.2"/><path d="M4 9.6h16M4 14.6h16M10.2 4v16"/>',
+    'check': '<path d="M5 12.6l4.4 4.4L19 7.4"/>',
+    'clock': '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 2"/>',
+    'timer': '<circle cx="12" cy="13.2" r="7.8"/><path d="M12 9.4v3.8l2.6 1.6M9.6 2.8h4.8"/>',
+    'download': '<path d="M12 4v11"/><path d="M7.5 10.8L12 15.3l4.5-4.5"/><path d="M5 19.5h14"/>',
+}
+
+
+def icon(name, cls=''):
+    return ('<svg%s viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>'
+            % (' class="%s"' % cls if cls else '', ICON_PATHS[name]))
+
+
+def mark_svg():
+    """The K with an open door, Field blue, sized by CSS."""
+    s = mark.svg_mark('currentColor')
+    s = s.replace(' role="img" aria-label="Keyday"', ' aria-hidden="true" focusable="false"')
+    return s.replace('<svg ', '<svg style="color:#174C63" ', 1)
+
+
+# ---------- images ----------
+MANIFEST_PATH = os.path.join(OUT, 'assets', 'img', 'manifest.json')
+
+
+def images():
+    if not os.path.exists(MANIFEST_PATH):
+        raise SystemExit('run tools/images.py first (no %s)' % MANIFEST_PATH)
+    return json.load(open(MANIFEST_PATH, encoding='utf-8'))
+
+
+IMG = None
+
+
+def img(key, alt, sizes, lazy=True, high=False, cls=''):
+    m = IMG[key]
+    srcset = ', '.join('/assets/img/%s %dw' % (f, w) for f, w in m['files'])
+    largest = m['files'][-1][0]
+    attrs = ['src="/assets/img/%s"' % largest, 'srcset="%s"' % srcset, 'sizes="%s"' % sizes,
+             'width="%d"' % m['w'], 'height="%d"' % m['h'], 'alt="%s"' % e(alt)]
+    if lazy:
+        attrs.append('loading="lazy"')
+    attrs.append('decoding="async"')
+    if high:
+        attrs.append('fetchpriority="high"')
+    if cls:
+        attrs.append('class="%s"' % cls)
+    return '<img %s>' % ' '.join(attrs)
+
+
+# ---------- links ----------
+def page_url(lang, page):
+    prefix = '/ar' if lang == 'ar' else ''
+    return prefix + {'home': '/', 'privacy': '/privacy/'}[page]
+
+
+def play_url(lang, place):
+    ref = 'utm_source%%3Dkeydayapp.com%%26utm_medium%%3Dwebsite%%26utm_campaign%%3D%s' % place
+    url = 'https://play.google.com/store/apps/details?id=%s&referrer=%s' % (C.PLAY_ID, ref)
+    if lang == 'ar':
+        url += '&hl=ar'
+    return url
+
+
+def get_app(lang, place, big=True):
+    """The main call to action: Google's badge once live, a plain 'coming soon' label before."""
+    if C.LAUNCHED:
+        badge = '/assets/img/play-badge-%s.png' % lang
+        return ('<a class="play" href="%s"><img src="%s" alt="%s" width="%d" height="56"></a>'
+                % (e(play_url(lang, place)), badge, e(T(C.UI['play_alt'], lang)), 188 if lang == 'en' else 188))
+    return '<span class="soon">%s<span>%s</span></span>' % (icon('clock'), e(T(C.UI['soon'], lang)))
+
+
+# ---------- page shell ----------
+CSS = None
+
+
+def minify_css(s):
+    s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
+    s = re.sub(r'\s+', ' ', s)
+    s = re.sub(r'\s*([{};:,>])\s*', r'\1', s)
+    return s.replace(';}', '}').strip()
+
+
+def head(lang, page, title, desc, extra=''):
+    other = 'ar' if lang == 'en' else 'en'
+    canonical = BASE + page_url(lang, page)
+    fonts = (['IBMPlexSans-SemiBold', 'IBMPlexSans-Regular'] if lang == 'en'
+             else ['IBMPlexSansArabic-SemiBold', 'IBMPlexSansArabic-Regular'])
+    pre = ''.join('<link rel="preload" href="/assets/fonts/%s.woff2" as="font" type="font/woff2" crossorigin>' % f
+                  for f in fonts)
+    og_img = BASE + '/og-%s.png' % lang
+    alt_links = ''.join('<link rel="alternate" hreflang="%s" href="%s">' % (l, BASE + page_url(l, page))
+                        for l in LANGS)
+    alt_links += '<link rel="alternate" hreflang="x-default" href="%s">' % (BASE + page_url('en', page))
+    return ('<!doctype html>\n<html lang="%s" dir="%s">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>%s</title>\n<meta name="description" content="%s">\n'
+            '<link rel="canonical" href="%s">%s\n'
+            '<meta name="color-scheme" content="light"><meta name="theme-color" content="#F5F1E8">\n'
+            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+            '<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">'
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n%s\n'
+            '<meta property="og:type" content="website"><meta property="og:site_name" content="Keyday">'
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s">'
+            '<meta property="og:url" content="%s"><meta property="og:image" content="%s">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta property="og:image:alt" content="%s"><meta property="og:locale" content="%s">'
+            '<meta property="og:locale:alternate" content="%s"><meta name="twitter:card" content="summary_large_image">\n'
+            '<style>%s</style>\n%s</head>\n'
+            % (lang, 'rtl' if lang == 'ar' else 'ltr', e(title), e(desc), canonical, alt_links, pre,
+               e(title), e(desc), canonical, og_img, e(T(C.META['og_alt'], lang)),
+               'ar_AR' if lang == 'ar' else 'en_US', 'en_US' if lang == 'ar' else 'ar_AR', CSS, extra))
+
+
+def header(lang, page):
+    other = 'ar' if lang == 'en' else 'en'
+    u = C.UI
+    home = page_url(lang, 'home')
+    anchor = lambda a: (a if page == 'home' else home + a)
+    links = [('#features', u['nav_features']), ('#reports', u['nav_reports'])]
+    if C.LAUNCHED:
+        links.append(('#pricing', u['nav_pricing']))
+    links.append(('#faq', u['nav_faq']))
+    nav = ''.join('<a class="sec" href="%s">%s</a>' % (anchor(h), e(T(t, lang))) for h, t in links)
+    nav += ('<a class="lang-link" href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>'
+            % (page_url(other, page), other, other, e(T(u['lang_other_aria'], lang)), e(T(u['lang_other'], lang))))
+    if C.LAUNCHED:
+        nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (e(play_url(lang, 'header')),
+                                                                      e(T(u['header_cta_launched'], lang)))
+    else:
+        nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (anchor('#pricing'),
+                                                                      e(T(u['header_cta_soon'], lang)))
+    return ('<a class="skip" href="#main">%s</a>\n<header class="site-head"><div class="wrap">'
+            '<a class="brand" href="%s" dir="ltr">%s<span>Keyday</span></a>'
+            '<nav class="nav" aria-label="%s">%s</nav></div></header>\n'
+            % (e(T(u['skip'], lang)), home, mark_svg(), e(T(u['nav_aria'], lang)), nav))
+
+
+def footer(lang, page):
+    other = 'ar' if lang == 'en' else 'en'
+    u = C.UI
+    tm = '<p class="tm">%s</p>' % e(T(u['footer_tm'], lang)) if C.LAUNCHED else ''
+    return ('<footer class="site-foot"><div class="wrap"><p>%s</p><nav aria-label="%s">'
+            '<a href="%s">%s</a><a href="mailto:%s">%s</a>'
+            '<a href="%s" hreflang="%s" lang="%s">%s</a></nav><p>&copy; 2026 Tadbir Labs</p>%s</div></footer>\n'
+            % (e(T(u['footer_made'], lang)), e(T(u['foot_aria'], lang)),
+               page_url(lang, 'privacy'), e(T(u['footer_privacy'], lang)), C.SUPPORT_EMAIL,
+               e(T(u['footer_support'], lang)) + ' &middot; ' + C.SUPPORT_EMAIL,
+               page_url(other, page), other, other, e(T(u['lang_other'], lang)), tm))
+
+
+# ---------- home ----------
+def jsonld_home(lang):
+    org = {'@type': 'Organization', '@id': BASE + '/#org', 'name': 'Tadbir Labs', 'url': 'https://tadbirlabs.net/',
+           'email': C.SUPPORT_EMAIL}
+    app = {'@type': 'SoftwareApplication', '@id': BASE + '/#app', 'name': 'Keyday',
+           'operatingSystem': 'Android 8.0 or later', 'applicationCategory': 'BusinessApplication',
+           'description': T(C.META['home_desc'], lang), 'url': BASE + page_url(lang, 'home'),
+           'inLanguage': ['en', 'ar'], 'publisher': {'@id': BASE + '/#org'},
+           'offers': {'@type': 'Offer', 'price': C.PRICE_USD, 'priceCurrency': 'USD'},
+           'image': BASE + '/og-%s.png' % lang,
+           'screenshot': [BASE + '/assets/img/' + IMG[k]['files'][-1][0] for k in ('hero-' + lang, 'how1-' + lang)]}
+    if C.LAUNCHED:
+        app['downloadUrl'] = play_url(lang, 'schema')
+    site = {'@type': 'WebSite', '@id': BASE + '/#site', 'url': BASE + '/', 'name': 'Keyday',
+            'inLanguage': ['en', 'ar'], 'publisher': {'@id': BASE + '/#org'}}
+    data = {'@context': 'https://schema.org', '@graph': [org, site, app]}
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(data, ensure_ascii=False,
+                                                                           separators=(',', ':'))
+
+
+def sample_pdf(lang):
+    path = '/sample-report.pdf' if lang == 'en' else '/ar/sample-report.pdf'
+    size = os.path.getsize(os.path.join(OUT, path.lstrip('/'))) / 1e6
+    return path, size
+
+
+def home(lang):
+    H, HW, F, R, RL, W, P, Q, FN = (C.HERO, C.HOW, C.FEATURES, C.REPORTS, C.RELIABLE, C.WHO, C.PRICING, C.FAQ,
+                                    C.FINAL)
+    t = lambda x: e(T(x, lang))
+    out = [head(lang, 'home', T(C.META['home_title'], lang), T(C.META['home_desc'], lang), jsonld_home(lang)),
+           '<body>\n', header(lang, 'home'), '<main id="main">\n']
+    # hero
+    trust = ''.join('<li>%s%s</li>' % (icon('check'), t(x)) for x in H['trust'])
+    out.append('<section class="hero"><div class="wrap"><div class="copy">'
+               '<p class="eyebrow">%s</p><h1>%s</h1><p class="lead">%s</p>'
+               '<div class="cta-row">%s<a class="btn btn-ghost" href="#how">%s</a></div>'
+               '<p class="price-note"><strong>%s</strong>%s</p><ul class="trust">%s</ul></div>'
+               '<div class="stage"><figure class="sheet">%s</figure><div class="phone">%s</div></div>'
+               '</div></section>\n'
+               % (t(H['eyebrow']), t(H['h1']), t(H['lead']), get_app(lang, 'hero'), t(C.UI['see_how']),
+                  t(H['price']), t(H['price_rest']), trust,
+                  img('pdf-issues-' + lang, T(H['page_alt'], lang), '(max-width: 960px) 66vw, 440px', lazy=False),
+                  img('hero-' + lang, T(H['shot_alt'], lang), '(max-width: 960px) 52vw, 290px', lazy=False,
+                      high=True)))
+    # how it works
+    steps = ''.join('<li class="step"><div class="phone">%s</div><div><h3>%s</h3><p>%s</p></div></li>'
+                    % (img('how%d-%s' % (i + 1, lang), T(s['alt'], lang), '(max-width: 760px) 40vw, 240px'),
+                       t(s['t']), t(s['p'])) for i, s in enumerate(HW['steps']))
+    out.append('<section class="band surface" id="how"><div class="wrap"><div class="head">'
+               '<p class="kicker">%s</p><h2>%s</h2></div><ol class="steps">%s</ol>'
+               '<p class="proof">%s<span>%s</span></p></div></section>\n'
+               % (t(HW['kicker']), t(HW['h2']), steps, icon('timer'), t(HW['proof'])))
+    # features
+    cards = ''.join('<li class="card"><span class="ic">%s</span><h3>%s</h3><p>%s</p></li>'
+                    % (icon(f['icon']), t(f['t']), t(f['p'])) for f in F['items'])
+    out.append('<section class="band" id="features"><div class="wrap"><div class="head">'
+               '<p class="kicker">%s</p><h2>%s</h2></div><ul class="grid">%s</ul></div></section>\n'
+               % (t(F['kicker']), t(F['h2']), cards))
+    # reports
+    pdf, size = sample_pdf(lang)
+    size_txt = ('PDF, %.1f MB' % size) if lang == 'en' else ('PDF، %.1f ميغابايت' % size)
+    points = ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(p)) for p in R['points'])
+    out.append('<section class="band surface" id="reports"><div class="wrap split"><div>'
+               '<p class="kicker">%s</p><h2>%s</h2><p class="lead" style="margin-block-start:16px">%s</p>'
+               '<ul class="ticks">%s</ul><a class="btn btn-primary" href="%s" download>%s%s (%s)</a>'
+               '<p class="dl-note">%s</p></div><div class="papers">'
+               '<figure class="p1">%s</figure><figure class="p2">%s</figure></div></div></section>\n'
+               % (t(R['kicker']), t(R['h2']), t(R['lead']), points, pdf, icon('download'), t(R['download']),
+                  e(size_txt), t(R['note']),
+                  img('pdf-cover-' + lang, T(R['cover_alt'], lang), '(max-width: 860px) 60vw, 370px'),
+                  img('pdf-summary-' + lang, T(R['summary_alt'], lang), '(max-width: 860px) 60vw, 370px')))
+    # reliability
+    rel = ''.join('<li>%s<span>%s</span></li>' % (icon('save'), t(x)) for x in RL['items'])
+    out.append('<section class="band blue" id="reliability"><div class="wrap"><div class="head">'
+               '<p class="kicker">%s</p><h2>%s</h2></div><ul class="rel">%s</ul></div></section>\n'
+               % (t(RL['kicker']), t(RL['h2']), rel))
+    # who
+    out.append('<section class="band" id="who"><div class="wrap who"><h2>%s</h2><p>%s</p></div></section>\n'
+               % (t(W['h2']), t(W['p'])))
+    # pricing
+    plist = ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(x)) for x in P['list'])
+    out.append('<section class="band surface" id="pricing"><div class="wrap"><div class="head center">'
+               '<p class="kicker">%s</p><h2>%s</h2></div><div class="price-card"><p class="name">%s</p>'
+               '<p class="price"><b>%s</b><span>%s</span></p><p class="local">%s</p><ul class="ticks">%s</ul>'
+               '<p class="line">%s</p><div class="cta-row" style="justify-content:center">%s</div></div>'
+               '</div></section>\n'
+               % (t(P['kicker']), t(P['h2']), t(P['name']), t(P['price']), t(P['unit']), t(P['local']), plist,
+                  t(P['line']), get_app(lang, 'pricing')))
+    # faq
+    refund = ('https://support.google.com/googleplay/answer/2479637' + ('?hl=ar' if lang == 'ar' else '?hl=en'))
+    qa = ''.join('<details><summary>%s</summary><p>%s</p></details>'
+                 % (t(q), T(a, lang).format(refund_url=refund, email=C.SUPPORT_EMAIL)
+                    if '<a ' in T(a, lang) else t(a)) for q, a in Q['items'])
+    out.append('<section class="band" id="faq"><div class="wrap"><div class="head center">'
+               '<p class="kicker">%s</p><h2>%s</h2></div><div class="faq">%s</div></div></section>\n'
+               % (t(Q['kicker']), t(Q['h2']), qa))
+    # final
+    out.append('<section class="band surface final"><div class="wrap"><h2>%s</h2><p>%s</p>'
+               '<div class="cta-row">%s</div></div></section>\n'
+               % (t(FN['h2']), t(FN['p']), get_app(lang, 'final')))
+    out.append('</main>\n')
+    out.append(footer(lang, 'home'))
+    out.append('</body>\n</html>\n')
+    return ''.join(out)
+
+
+def privacy(lang):
+    body = open(os.path.join(SRC, 'privacy_%s.html' % lang), encoding='utf-8').read()
+    return (head(lang, 'privacy', T(C.META['privacy_title'], lang), T(C.META['privacy_desc'], lang))
+            + '<body>\n' + header(lang, 'privacy') + '<main id="main" class="wrap legal">\n' + body + '</main>\n'
+            + footer(lang, 'privacy') + '</body>\n</html>\n')
+
+
+def not_found():
+    N = C.NOT_FOUND
+    parts = []
+    for lang in LANGS:
+        tag = 'h1' if lang == 'en' else 'h2'          # one h1 per page; the Arabic heading looks the same
+        parts.append('<div lang="%s" dir="%s"><%s class="nf-h">%s</%s><p>%s</p><p><a href="%s">%s</a></p></div>'
+                     % (lang, 'rtl' if lang == 'ar' else 'ltr', tag, e(T(N['h1'], lang)), tag, e(T(N['p'], lang)),
+                        page_url(lang, 'home'), e(T(C.UI['back_home'], lang))))
+    return ('<!doctype html>\n<html lang="en" dir="ltr">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s</title>\n'
+            '<meta name="robots" content="noindex">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+            '<style>%s</style>\n</head>\n<body>\n<header class="site-head"><div class="wrap">'
+            '<a class="brand" href="/" dir="ltr">%s<span>Keyday</span></a></div></header>\n<main id="main" class="wrap nf">%s'
+            '</main>\n</body>\n</html>\n' % (e(T(N['title'], 'en')), CSS, mark_svg(), ''.join(parts)))
+
+
+def sitemap():
+    rows = []
+    for page in ('home', 'privacy'):
+        for lang in LANGS:
+            alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, BASE + page_url(l, page))
+                           for l in LANGS)
+            alts += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (BASE + page_url('en', page))
+            rows.append('<url><loc>%s</loc>%s<lastmod>%s</lastmod></url>' % (BASE + page_url(lang, page), alts,
+                                                                            LASTMOD))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s\n</urlset>\n' % '\n'.join(rows))
+
+
+def write(rel, text):
+    path = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+
+
+def main():
+    global CSS, IMG
+    CSS = minify_css(open(os.path.join(SRC, 'site.css'), encoding='utf-8').read())
+    IMG = images()
+    # fonts (lossless WOFF2 of the app's own IBM Plex files) + licence
+    fdir = os.path.join(OUT, 'assets', 'fonts')
+    os.makedirs(fdir, exist_ok=True)
+    for f in sorted(os.listdir(os.path.join(SRC, 'fonts'))):
+        shutil.copyfile(os.path.join(SRC, 'fonts', f), os.path.join(fdir, f))
+    for lang in LANGS:
+        prefix = 'ar/' if lang == 'ar' else ''
+        write(prefix + 'index.html', home(lang))
+        write(prefix + 'privacy/index.html', privacy(lang))
+    write('404.html', not_found())
+    write('sitemap.xml', sitemap())
+    write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)
+    write('CNAME', 'keydayapp.com\n')
+    write('.nojekyll', '')
+    print('built docs/ (%s)' % ('launched' if C.LAUNCHED else 'coming soon'))
+
+
+if __name__ == '__main__':
+    main()
