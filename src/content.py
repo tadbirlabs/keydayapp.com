@@ -16,6 +16,9 @@ PLAY_ID = 'com.tadbirlabs.keyday'
 # Flip to True on the day the app is live in Google Play production. Until then the site says
 # "Coming soon to Google Play" and shows no badge (the listing is not public yet).
 LAUNCHED = False
+# The tester giveaway (Sayed 2026-11-28): 20 promo codes for testers in the US, UK and Australia.
+# Set to False when the codes are gone or at launch.
+TESTERS_OPEN = True
 
 
 def L(en, ar):
@@ -270,6 +273,39 @@ FINAL = {
     'h2': L('Your next walkthrough, finished on site.', 'جولة الفحص القادمة، تنتهي في الموقع.'),
     'p': L('Pay once. Everything in the app is included. No account needed. Your data stays on your phone.',
            'ادفع مرة واحدة. كل ما في التطبيق مشمول. بلا حساب، وتبقى بياناتك على هاتفك.'),
+}
+
+TESTERS = {
+    'kicker': L('Tester program', 'برنامج المختبرين'),
+    'h2': L('Test Keyday free. 20 places.', 'جرّب Keyday مجاناً. 20 مكاناً فقط.'),
+    'p': L('Keyday launches on Google Play soon. Until then, 20 people in the United States, the United Kingdom or '
+           'Australia can join the test and get the full app free, with a promo code worth US$9.99.',
+           'سيُطرح Keyday قريباً على Google Play. وحتى ذلك الحين، يمكن لـ 20 شخصاً في الولايات المتحدة أو المملكة '
+           'المتحدة أو أستراليا الانضمام إلى الاختبار والحصول على التطبيق كاملاً مجاناً، برمز ترويجي قيمته 9.99 '
+           'دولار أمريكي.'),
+    'steps': [
+        L('Email us the Google account you use on Google Play, and your country.',
+          'راسلنا بحساب Google الذي تستخدمه على Google Play، وبلدك.'),
+        L('We add you to the test and send you the opt-in link and your promo code.',
+          'نضيفك إلى الاختبار ونرسل إليك رابط الانضمام ورمزك الترويجي.'),
+        L('Install Keyday with the code, stay in the test for at least 14 days, and send us your feedback once.',
+          'ثبّت Keyday بالرمز، وابقَ في الاختبار 14 يوماً على الأقل، وأرسل إلينا ملاحظاتك مرة واحدة.'),
+    ],
+    'cta': L('Apply by email', 'قدّم طلبك بالبريد'),
+    'fine': L('Open to people in the United States, the United Kingdom and Australia. One code per person, for the '
+              'first 20 accepted testers, while codes last. Codes are valid until February 28, 2027.',
+              'متاح للمقيمين في الولايات المتحدة والمملكة المتحدة وأستراليا. رمز واحد لكل شخص، لأول 20 مختبِراً '
+              'مقبولاً وحتى نفاد الرموز. والرموز صالحة حتى 28 فبراير 2027.'),
+    'subject': L('Keyday tester application', 'طلب الانضمام إلى اختبار Keyday'),
+    'body': L('Hi Keyday team,\n\nI would like to join the Keyday test.\n\nGoogle Play email:\n'
+              'Country (United States, United Kingdom or Australia):\nWhat I inspect (homes, new builds, offices...):'
+              '\n\nI will stay in the test for at least 14 days and send feedback once.\n',
+              'مرحباً فريق Keyday،\n\nأودّ الانضمام إلى اختبار Keyday.\n\nبريد Google Play:\n'
+              'البلد (الولايات المتحدة أو المملكة المتحدة أو أستراليا):\nما أفحصه (منازل، مبانٍ جديدة، مكاتب...):'
+              '\n\nسأبقى في الاختبار 14 يوماً على الأقل وأرسل ملاحظاتي مرة واحدة.\n'),
+    'hero_cta': L('Join the test, free', 'انضم إلى الاختبار مجاناً'),
+    'header_cta': L('Join the test', 'انضم إلى الاختبار'),
+    'or': L('Or test it free now', 'أو جرّبه مجاناً الآن'),
 }
 
 NOT_FOUND = {

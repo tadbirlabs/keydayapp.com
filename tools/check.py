@@ -149,7 +149,7 @@ def main():
                 href = a.get('href', '')
                 u = urlparse(href)
                 if href.startswith('mailto:'):
-                    if href[7:] != SUPPORT:
+                    if href[7:].split('?')[0] != SUPPORT:
                         fail('%s: mail link to %s' % (rel, href))
                 elif u.netloc:
                     if u.netloc not in ALLOWED_LINK_HOSTS:
