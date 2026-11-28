@@ -432,7 +432,7 @@ def main():
     write('404.html', not_found())
     write('sitemap.xml', sitemap())
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)
-    write('CNAME', 'keydayapp.com\n')
+    write('CNAME', 'keydayapp.com')  # no newline: GitHub writes it this way when the domain is set in Settings
     write('.nojekyll', '')
     print('built docs/ (%s)' % ('launched' if C.LAUNCHED else 'coming soon'))
 
