@@ -1,0 +1,214 @@
+{
+ "_inputs": {
+  "img/shots/ar/builder.png": "736257d3ae316299b5af04eb93d3bd21796898e6f335bc38b698255d2815eaef",
+  "img/shots/ar/issue.png": "b1144987842bd88cbc2a6bda3dae7663c7e76fe3755ce39d6a8b61a3bebb55cf",
+  "img/shots/ar/markup.png": "b785b2a24067fb3ab9a5803c5d3583d45d7db4fe51ef4d2ebe5bf669b150064e",
+  "img/shots/ar/preview.png": "5df0c1adad0cbd101828f2f84818ba43dccecb3af9c9dc3720df0d2a8dbc85ee",
+  "img/shots/ar/project.png": "f61dda13abe15d99acb85fac0f05f620c730cc729203ac7a53a4fb4231ace163",
+  "img/shots/en/builder.png": "062994fb948a621f3dc01f7d2952f76011ff7cab7cd50524ee79f9447e298170",
+  "img/shots/en/issue.png": "21623146633acd8b866766814c5bc688becdae2e1e81da531c0c50e9dad7bfb8",
+  "img/shots/en/markup.png": "e30a85a950a3afac6d72e6551ff2d5b6bcae4d0d55043e477a71567ce53564a4",
+  "img/shots/en/preview.png": "65b737b14b1041be5ec18d280e6e71cbf1a5a1e6e4bbe471bd0e8daa08fce78b",
+  "img/shots/en/project.png": "4f33496253f1b43372e3a780e7eceda84759581570c6727bad170addf72ed9de",
+  "launched": false,
+  "og_text": "112599f736bf19c7e772b4e0fad93837649b4020f56260f172a8ae8771531b35",
+  "pdf/sample-report-ar.pdf": "0149cef75fdb03de5e37d7bf4634b4069c63e6cd031d095528619ab1a792f563",
+  "pdf/sample-report-en.pdf": "6bea38e38c43da87f8eb348a4d3433e968b0df343298150e700df7a5eb1e4b61"
+ },
+ "hero-ar": {
+  "files": [
+   [
+    "hero-ar-360.webp",
+    360
+   ],
+   [
+    "hero-ar-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "hero-en": {
+  "files": [
+   [
+    "hero-en-360.webp",
+    360
+   ],
+   [
+    "hero-en-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how1-ar": {
+  "files": [
+   [
+    "how1-ar-360.webp",
+    360
+   ],
+   [
+    "how1-ar-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how1-en": {
+  "files": [
+   [
+    "how1-en-360.webp",
+    360
+   ],
+   [
+    "how1-en-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how2-ar": {
+  "files": [
+   [
+    "how2-ar-360.webp",
+    360
+   ],
+   [
+    "how2-ar-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how2-en": {
+  "files": [
+   [
+    "how2-en-360.webp",
+    360
+   ],
+   [
+    "how2-en-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how3-ar": {
+  "files": [
+   [
+    "how3-ar-360.webp",
+    360
+   ],
+   [
+    "how3-ar-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "how3-en": {
+  "files": [
+   [
+    "how3-en-360.webp",
+    360
+   ],
+   [
+    "how3-en-720.webp",
+    720
+   ]
+  ],
+  "h": 1600,
+  "w": 720
+ },
+ "pdf-cover-ar": {
+  "files": [
+   [
+    "pdf-cover-ar-480.webp",
+    480
+   ],
+   [
+    "pdf-cover-ar-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-cover-en": {
+  "files": [
+   [
+    "pdf-cover-en-480.webp",
+    480
+   ],
+   [
+    "pdf-cover-en-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-issues-ar": {
+  "files": [
+   [
+    "pdf-issues-ar-480.webp",
+    480
+   ],
+   [
+    "pdf-issues-ar-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-issues-en": {
+  "files": [
+   [
+    "pdf-issues-en-480.webp",
+    480
+   ],
+   [
+    "pdf-issues-en-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-summary-ar": {
+  "files": [
+   [
+    "pdf-summary-ar-480.webp",
+    480
+   ],
+   [
+    "pdf-summary-ar-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ },
+ "pdf-summary-en": {
+  "files": [
+   [
+    "pdf-summary-en-480.webp",
+    480
+   ],
+   [
+    "pdf-summary-en-960.webp",
+    960
+   ]
+  ],
+  "h": 1242,
+  "w": 960
+ }
+}

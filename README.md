@@ -27,5 +27,5 @@ python tools/check.py    # the gate: rebuilds, then checks links, headings, imag
 
 Set `LAUNCHED = True` in `src/content.py` once Keyday is live in Google Play production, put Google's official
 "Get it on Google Play" badges in `src/img/play-badge-en.png` and `src/img/play-badge-ar.png`, then run the three
-commands. The badge links carry `utm_source=keydayapp.com`, so Play Console's acquisition reports show the
+commands. Update `LASTMOD` in `tools/build.py` whenever the words change. The badge links carry `utm_source=keydayapp.com`, so Play Console's acquisition reports show the
 installs that came from the site.
