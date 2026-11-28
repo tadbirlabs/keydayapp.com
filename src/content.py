@@ -17,7 +17,7 @@ PLAY_ID = 'com.tadbirlabs.keyday'
 # "Coming soon to Google Play" and shows no badge (the listing is not public yet).
 LAUNCHED = False
 # The launch offer (Sayed 2026-11-28): no public testing. People email us, we tell them at launch, and the
-# first 20 in the US, UK and Australia get a promo code (a new promotion, made once the app is live).
+# first 20, in any country, get a promo code (a new promotion, made once the app is live).
 # It disappears by itself when LAUNCHED is True.
 LAUNCH_OFFER_OPEN = True
 
@@ -77,7 +77,7 @@ HERO = {
     'trust': [L('Works fully offline', 'يعمل دون اتصال بالكامل'),
               L('No account', 'بلا حساب'),
               L('No ads or tracking', 'بلا إعلانات ولا تتبع'),
-              L('English and Arabic', 'بالعربية والإنجليزية')],
+              L('Backup and restore', 'نسخ احتياطي واستعادة')],
     'shot_alt': L('Keyday on an Android phone: a handover inspection with issues grouped by room, each with a photo '
                   'and its status',
                   'تطبيق Keyday على هاتف أندرويد: فحص استلام بملاحظات مرتبة حسب الغرفة، لكل منها صورة وحالة'),
@@ -214,7 +214,7 @@ PRICING = {
     'list': [L('Every feature in the app', 'كل ميزات التطبيق'),
              L('No account and no ads', 'بلا حساب وبلا إعلانات'),
              L('Works fully offline', 'يعمل دون اتصال بالكامل'),
-             L('Reports in English or Arabic', 'تقارير بالعربية أو الإنجليزية')],
+             L('Your logo on every report', 'شعار شركتك في كل تقرير')],
     'line': L('Pay once. Everything in the app is included.', 'ادفع مرة واحدة. كل ما في التطبيق مشمول.'),
 }
 
@@ -279,12 +279,12 @@ FINAL = {
 LAUNCH = {
     'kicker': L('Launch offer', 'عرض الإطلاق'),
     'h2': L('Coming soon to Google Play.', 'قريباً على Google Play.'),
-    'p': L('Email us and we will tell you when Keyday is out. The first 20 people in the United States, the United '
-           'Kingdom or Australia to write get a free promo code for the full app, worth US$9.99.',
-           'راسلنا ونخبرك عند صدور Keyday. وأول 20 شخصاً يراسلوننا من الولايات المتحدة أو المملكة المتحدة أو '
-           'أستراليا يحصلون على رمز ترويجي مجاني للتطبيق كاملاً، قيمته 9.99 دولار أمريكي.'),
+    'p': L('Email us and we will tell you when Keyday is out. The first 20 people to write get a '
+           'free promo code for the full app, worth US$9.99.',
+           'راسلنا ونخبرك عند صدور Keyday. وأول 20 شخصاً يراسلوننا يحصلون على رمز ترويجي مجاني '
+           'للتطبيق كاملاً، قيمته 9.99 دولار أمريكي.'),
     'steps': [
-        L('Email us and tell us your country.', 'راسلنا واذكر بلدك.'),
+        L('Send us a short email.', 'أرسل إلينا رسالة قصيرة.'),
         L('When Keyday is out, we email you the Google Play link.',
           'عند صدور Keyday نرسل إليك رابطه على Google Play.'),
         L('If you are one of the first 20, your promo code is in the same email.',
@@ -296,8 +296,8 @@ LAUNCH = {
               'رمز واحد لكل شخص، دون شراء ودون أي مقابل. وبعد نفاد الرموز العشرين نخبرك أيضاً عند صدور Keyday. '
               'نرسل هذه الرسالة وحدها، ولا نرسل نشرة بريدية.'),
     'subject': L('Tell me when Keyday is out', 'أخبروني عند صدور Keyday'),
-    'body': L('Hi Keyday team,\n\nPlease tell me when Keyday is out on Google Play.\n\nMy country:\n',
-              'مرحباً فريق Keyday،\n\nأرجو إخباري عند صدور Keyday على Google Play.\n\nبلدي:\n'),
+    'body': L('Hi Keyday team,\n\nPlease tell me when Keyday is out on Google Play.\n',
+              'مرحباً فريق Keyday،\n\nأرجو إخباري عند صدور Keyday على Google Play.\n'),
     'hero_cta': L('Tell me at launch', 'أخبرني عند الإطلاق'),
     'header_cta': L('Launch offer', 'عرض الإطلاق'),
     'or': L('Get told at launch', 'أخبرني عند الإطلاق'),
