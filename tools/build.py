@@ -51,7 +51,7 @@ def check_pairs(node, path='content'):
 
 
 for name in ('META', 'UI', 'HERO', 'HOW', 'FEATURES', 'REPORTS', 'RELIABLE', 'WHO', 'PRICING', 'FAQ', 'FINAL',
-             'NOT_FOUND', 'TESTERS'):
+             'NOT_FOUND', 'LAUNCH'):
     check_pairs(getattr(C, name), name)
 
 e = html.escape
@@ -144,14 +144,14 @@ def badge_width(lang):
     return round(w * 56 / h)
 
 
-def testers_open():
-    return C.TESTERS_OPEN and not C.LAUNCHED
+def offer_open():
+    return C.LAUNCH_OFFER_OPEN and not C.LAUNCHED
 
 
-def tester_mailto(lang):
+def launch_mailto(lang):
     from urllib.parse import quote
-    return 'mailto:%s?subject=%s&body=%s' % (C.SUPPORT_EMAIL, quote(T(C.TESTERS['subject'], lang)),
-                                              quote(T(C.TESTERS['body'], lang)))
+    return 'mailto:%s?subject=%s&body=%s' % (C.SUPPORT_EMAIL, quote(T(C.LAUNCH['subject'], lang)),
+                                              quote(T(C.LAUNCH['body'], lang)))
 
 
 def get_app(lang, place, big=True):
@@ -221,9 +221,9 @@ def header(lang, page):
     if C.LAUNCHED:
         nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (e(play_url(lang, 'header')),
                                                                       e(T(u['header_cta_launched'], lang)))
-    elif testers_open():
-        nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (anchor('#testers'),
-                                                                      e(T(C.TESTERS['header_cta'], lang)))
+    elif offer_open():
+        nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (anchor('#launch'),
+                                                                      e(T(C.LAUNCH['header_cta'], lang)))
     else:
         nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (anchor('#pricing'),
                                                                       e(T(u['header_cta_soon'], lang)))
@@ -287,8 +287,8 @@ def home(lang):
                '<div class="stage"><figure class="sheet">%s</figure><div class="phone">%s</div></div>'
                '</div></section>\n'
                % (t(H['eyebrow']), t(H['h1']), t(H['lead']),
-                  ('<a class="btn btn-primary" href="#testers">%s</a>' % t(C.TESTERS['hero_cta']))
-                  if testers_open() else get_app(lang, 'hero'), t(C.UI['see_how']),
+                  ('<a class="btn btn-primary" href="#launch">%s</a>' % t(C.LAUNCH['hero_cta']))
+                  if offer_open() else get_app(lang, 'hero'), t(C.UI['see_how']),
                   t(H['price']), t(H['price_rest']), trust,
                   img('pdf-issues-' + lang, T(H['page_alt'], lang), '(max-width: 960px) 66vw, 440px', lazy=False),
                   img('hero-' + lang, T(H['shot_alt'], lang), '(max-width: 960px) 52vw, 290px', lazy=False,
@@ -337,16 +337,16 @@ def home(lang):
                '</div></section>\n'
                % (t(P['kicker']), t(P['h2']), t(P['name']), t(P['price']), t(P['unit']), t(P['local']), plist,
                   t(P['line']), get_app(lang, 'pricing'),
-                  ('<p class="or-test"><a href="#testers">%s</a></p>' % t(C.TESTERS['or']))
-                  if testers_open() else ''))
-    # tester program (before launch only)
-    if testers_open():
-        TS = C.TESTERS
+                  ('<p class="or-launch"><a href="#launch">%s</a></p>' % t(C.LAUNCH['or']))
+                  if offer_open() else ''))
+    # launch offer (before launch only)
+    if offer_open():
+        TS = C.LAUNCH
         steps = ''.join('<li>%s</li>' % t(x) for x in TS['steps'])
-        out.append('<section class="band" id="testers"><div class="wrap"><div class="tester-card">'
-                   '<p class="kicker">%s</p><h2>%s</h2><p class="lead">%s</p><ol class="tsteps">%s</ol>'
+        out.append('<section class="band" id="launch"><div class="wrap"><div class="launch-card">'
+                   '<p class="kicker">%s</p><h2>%s</h2><p class="lead">%s</p><ol class="lsteps">%s</ol>'
                    '<a class="btn btn-primary" href="%s">%s</a><p class="fine">%s</p></div></div></section>\n'
-                   % (t(TS['kicker']), t(TS['h2']), t(TS['p']), steps, e(tester_mailto(lang)), t(TS['cta']),
+                   % (t(TS['kicker']), t(TS['h2']), t(TS['p']), steps, e(launch_mailto(lang)), t(TS['cta']),
                       t(TS['fine'])))
     # faq
     refund = ('https://support.google.com/googleplay/answer/2479637' + ('?hl=ar' if lang == 'ar' else '?hl=en'))
@@ -358,8 +358,8 @@ def home(lang):
                % (t(Q['kicker']), t(Q['h2']), qa))
     # final
     final_cta = get_app(lang, 'final')
-    if testers_open():
-        final_cta = '<a class="btn btn-primary" href="#testers">%s</a>' % t(C.TESTERS['hero_cta']) + final_cta
+    if offer_open():
+        final_cta = '<a class="btn btn-primary" href="#launch">%s</a>' % t(C.LAUNCH['hero_cta']) + final_cta
     out.append('<section class="band surface final"><div class="wrap"><h2>%s</h2><p>%s</p>'
                '<div class="cta-row">%s</div></div></section>\n'
                % (t(FN['h2']), t(FN['p']), final_cta))

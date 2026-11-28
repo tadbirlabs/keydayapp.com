@@ -16,9 +16,10 @@ PLAY_ID = 'com.tadbirlabs.keyday'
 # Flip to True on the day the app is live in Google Play production. Until then the site says
 # "Coming soon to Google Play" and shows no badge (the listing is not public yet).
 LAUNCHED = False
-# The tester giveaway (Sayed 2026-11-28): 20 promo codes for testers in the US, UK and Australia.
-# Set to False when the codes are gone or at launch.
-TESTERS_OPEN = True
+# The launch offer (Sayed 2026-11-28): no public testing. People email us, we tell them at launch, and the
+# first 20 in the US, UK and Australia get a promo code (a new promotion, made once the app is live).
+# It disappears by itself when LAUNCHED is True.
+LAUNCH_OFFER_OPEN = True
 
 
 def L(en, ar):
@@ -275,37 +276,31 @@ FINAL = {
            'ادفع مرة واحدة. كل ما في التطبيق مشمول. بلا حساب، وتبقى بياناتك على هاتفك.'),
 }
 
-TESTERS = {
-    'kicker': L('Tester program', 'برنامج المختبرين'),
-    'h2': L('Test Keyday free. 20 places.', 'جرّب Keyday مجاناً. 20 مكاناً فقط.'),
-    'p': L('Keyday launches on Google Play soon. Until then, 20 people in the United States, the United Kingdom or '
-           'Australia can join the test and get the full app free, with a promo code worth US$9.99.',
-           'سيُطرح Keyday قريباً على Google Play. وحتى ذلك الحين، يمكن لـ 20 شخصاً في الولايات المتحدة أو المملكة '
-           'المتحدة أو أستراليا الانضمام إلى الاختبار والحصول على التطبيق كاملاً مجاناً، برمز ترويجي قيمته 9.99 '
-           'دولار أمريكي.'),
+LAUNCH = {
+    'kicker': L('Launch offer', 'عرض الإطلاق'),
+    'h2': L('Coming soon to Google Play.', 'قريباً على Google Play.'),
+    'p': L('Email us and we will tell you when Keyday is out. The first 20 people in the United States, the United '
+           'Kingdom or Australia to write get a free promo code for the full app, worth US$9.99.',
+           'راسلنا ونخبرك عند صدور Keyday. وأول 20 شخصاً يراسلوننا من الولايات المتحدة أو المملكة المتحدة أو '
+           'أستراليا يحصلون على رمز ترويجي مجاني للتطبيق كاملاً، قيمته 9.99 دولار أمريكي.'),
     'steps': [
-        L('Email us the Google account you use on Google Play, and your country.',
-          'راسلنا بحساب Google الذي تستخدمه على Google Play، وبلدك.'),
-        L('We add you to the test and send you the opt-in link and your promo code.',
-          'نضيفك إلى الاختبار ونرسل إليك رابط الانضمام ورمزك الترويجي.'),
-        L('Install Keyday with the code, stay in the test for at least 14 days, and send us your feedback once.',
-          'ثبّت Keyday بالرمز، وابقَ في الاختبار 14 يوماً على الأقل، وأرسل إلينا ملاحظاتك مرة واحدة.'),
+        L('Email us and tell us your country.', 'راسلنا واذكر بلدك.'),
+        L('When Keyday is out, we email you the Google Play link.',
+          'عند صدور Keyday نرسل إليك رابطه على Google Play.'),
+        L('If you are one of the first 20, your promo code is in the same email.',
+          'وإن كنت من أول 20 شخصاً، تجد رمزك الترويجي في الرسالة نفسها.'),
     ],
-    'cta': L('Apply by email', 'قدّم طلبك بالبريد'),
-    'fine': L('Open to people in the United States, the United Kingdom and Australia. One code per person, for the '
-              'first 20 accepted testers, while codes last. Codes are valid until February 28, 2027.',
-              'متاح للمقيمين في الولايات المتحدة والمملكة المتحدة وأستراليا. رمز واحد لكل شخص، لأول 20 مختبِراً '
-              'مقبولاً وحتى نفاد الرموز. والرموز صالحة حتى 28 فبراير 2027.'),
-    'subject': L('Keyday tester application', 'طلب الانضمام إلى اختبار Keyday'),
-    'body': L('Hi Keyday team,\n\nI would like to join the Keyday test.\n\nGoogle Play email:\n'
-              'Country (United States, United Kingdom or Australia):\nWhat I inspect (homes, new builds, offices...):'
-              '\n\nI will stay in the test for at least 14 days and send feedback once.\n',
-              'مرحباً فريق Keyday،\n\nأودّ الانضمام إلى اختبار Keyday.\n\nبريد Google Play:\n'
-              'البلد (الولايات المتحدة أو المملكة المتحدة أو أستراليا):\nما أفحصه (منازل، مبانٍ جديدة، مكاتب...):'
-              '\n\nسأبقى في الاختبار 14 يوماً على الأقل وأرسل ملاحظاتي مرة واحدة.\n'),
-    'hero_cta': L('Join the test, free', 'انضم إلى الاختبار مجاناً'),
-    'header_cta': L('Join the test', 'انضم إلى الاختبار'),
-    'or': L('Or test it free now', 'أو جرّبه مجاناً الآن'),
+    'cta': L('Email us', 'راسلنا'),
+    'fine': L('One code per person, with nothing to buy and nothing to do in return. When the 20 codes are taken, we '
+              'still tell you when Keyday is out. We send that one email and no newsletter.',
+              'رمز واحد لكل شخص، دون شراء ودون أي مقابل. وبعد نفاد الرموز العشرين نخبرك أيضاً عند صدور Keyday. '
+              'نرسل هذه الرسالة وحدها، ولا نرسل نشرة بريدية.'),
+    'subject': L('Tell me when Keyday is out', 'أخبروني عند صدور Keyday'),
+    'body': L('Hi Keyday team,\n\nPlease tell me when Keyday is out on Google Play.\n\nMy country:\n',
+              'مرحباً فريق Keyday،\n\nأرجو إخباري عند صدور Keyday على Google Play.\n\nبلدي:\n'),
+    'hero_cta': L('Tell me at launch', 'أخبرني عند الإطلاق'),
+    'header_cta': L('Launch offer', 'عرض الإطلاق'),
+    'or': L('Get told at launch', 'أخبرني عند الإطلاق'),
 }
 
 NOT_FOUND = {
