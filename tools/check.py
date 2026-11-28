@@ -22,7 +22,8 @@ PAGES = {'/': 'index.html', '/ar/': 'ar/index.html', '/privacy/': 'privacy/index
 ALLOWED_LINK_HOSTS = {'play.google.com', 'support.google.com', 'policies.google.com', 'docs.github.com',
                       'tadbirlabs.net'}
 BANNED = [r'KeyDay', r'no subscription', r'never uses the internet', r'unlimited', r'in-app purchase',
-          r'\bnever\s+(?:need|needs)\s+(?:the\s+)?internet']
+          r'\bnever\s+(?:need|needs)\s+(?:the\s+)?internet',
+          'اشتراك', 'مشتريات داخل التطبيق', 'غير محدود', 'لا يستخدم الإنترنت']
 SUPPORT = 'support@keydayapp.com'
 problems = []
 
@@ -192,10 +193,12 @@ def main():
                     if node.get('name') != 'Keyday':
                         fail('%s: structured name %s' % (rel, node.get('name')))
         # words
+        raw = re.sub(r'<style>.*?</style>', ' ', open(os.path.join(DOCS, rel), encoding='utf-8').read(),
+                     flags=re.S)
         text = ' '.join(p.text)
         for pat in BANNED:
             flags = 0 if pat == r'KeyDay' else re.I      # the wrong spelling is case-sensitive
-            if re.search(pat, text, flags):
+            if re.search(pat, raw, flags):
                 fail('%s: banned wording /%s/' % (rel, pat))
         if 'Keyday' not in text:
             fail('%s: the name Keyday is missing' % rel)
@@ -203,6 +206,33 @@ def main():
         size = os.path.getsize(os.path.join(DOCS, rel))
         if size > 70_000:
             fail('%s: %d bytes of HTML (budget 70 KB)' % (rel, size))
+
+    # 404 page: wording too
+    raw404 = re.sub(r'<style>.*?</style>', ' ', open(os.path.join(DOCS, '404.html'), encoding='utf-8').read(),
+                    flags=re.S)
+    for pat in BANNED:
+        if re.search(pat, raw404, 0 if pat == r'KeyDay' else re.I):
+            fail('404.html: banned wording /%s/' % pat)
+
+    # images.py output is not stale, and docs/ holds nothing unexpected
+    import images
+    man = json.load(open(os.path.join(DOCS, 'assets', 'img', 'manifest.json'), encoding='utf-8'))
+    if man.get('_inputs') != images.input_hashes(C):
+        fail('images are stale: a screenshot, sample PDF or the share-image text changed; run tools/images.py')
+    expected = set(PAGES.values()) | {'404.html', 'sitemap.xml', 'robots.txt', 'CNAME', '.nojekyll',
+                                      'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og-en.png',
+                                      'og-ar.png', 'sample-report.pdf', 'ar/sample-report.pdf',
+                                      'assets/img/manifest.json'}
+    expected |= {'assets/fonts/' + f for f in os.listdir(os.path.join(ROOT, 'src', 'fonts'))}
+    expected |= {'assets/img/' + f for k, v in man.items() if k != '_inputs' for f, w in v['files']}
+    if C.LAUNCHED:
+        expected |= {'assets/img/play-badge-en.png', 'assets/img/play-badge-ar.png'}
+    stray = sorted(set(after) - expected)
+    missing = sorted(expected - set(after))
+    if stray:
+        fail('unexpected files in docs/ (delete them): %s' % ', '.join(stray[:10]))
+    if missing:
+        fail('missing files in docs/: %s' % ', '.join(missing[:10]))
 
     # sitemap
     sm = open(os.path.join(DOCS, 'sitemap.xml'), encoding='utf-8').read()

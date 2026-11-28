@@ -27,7 +27,7 @@ IMG_OUT = os.path.join(OUT, 'assets', 'img')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
-CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+CHROME = os.environ.get('CHROME', 'C:/Program Files/Google/Chrome/Application/chrome.exe')
 LANGS = ('en', 'ar')
 SHOT_WIDTHS = (360, 720)
 PAGE_WIDTHS = (480, 960)
@@ -128,6 +128,21 @@ def og_images(C):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def input_hashes(C):
+    """What every generated image depends on; tools/check.py recomputes it to catch a stale run."""
+    import hashlib
+    out = {}
+    for sub in ('img', 'pdf'):
+        for dp, dn, fn in os.walk(os.path.join(SRC, sub)):
+            for f in sorted(fn):
+                path = os.path.join(dp, f)
+                out[os.path.relpath(path, SRC).replace(os.sep, '/')] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    text = '|'.join(C.HERO['h1'][l] + '|' + C.META['og_line'][l] for l in LANGS)
+    out['og_text'] = hashlib.sha256(text.encode('utf-8')).hexdigest()
+    out['launched'] = bool(C.LAUNCHED)
+    return out
+
+
 def main():
     C = load_content()
     os.makedirs(IMG_OUT, exist_ok=True)
@@ -146,8 +161,12 @@ def main():
         print(lang, 'pdf pages:', n)
     if C.LAUNCHED:
         for lang in LANGS:
+            badge = os.path.join(SRC, 'img', 'play-badge-%s.png' % lang)
+            if not os.path.exists(badge):
+                raise SystemExit("LAUNCHED is True but %s is missing: add Google's official badge" % badge)
             shutil.copyfile(os.path.join(SRC, 'img', 'play-badge-%s.png' % lang),
                             os.path.join(IMG_OUT, 'play-badge-%s.png' % lang))
+    manifest['_inputs'] = input_hashes(C)
     json.dump(manifest, open(os.path.join(IMG_OUT, 'manifest.json'), 'w', encoding='utf-8', newline='\n'),
               indent=1, sort_keys=True)
     favicons()

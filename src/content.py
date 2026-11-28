@@ -25,8 +25,8 @@ def L(en, ar):
 META = {
     'home_title': L('Keyday: snag list and punch list app with PDF reports',
                     'Keyday | تطبيق فحص العقارات وتقارير الاستلام بصيغة PDF'),
-    'home_desc': L('Inspect room by room, mark up photos and send a branded PDF report in English or Arabic. '
-                   'Works offline, no account. One-time purchase: US$9.99.',
+    'home_desc': L('Snag list, punch list and handover inspection app. Log defects with photos, mark them up, '
+                   'send a branded PDF in English or Arabic. Works offline. US$9.99.',
                    'افحص الوحدة غرفة غرفة، وحدّد العيوب على الصور، وأرسل تقرير PDF يحمل شعارك بالعربية أو '
                    'الإنجليزية. يعمل دون اتصال وبلا حساب. شراء لمرة واحدة بسعر 9.99 دولار.'),
     'privacy_title': L('Privacy policy | Keyday', 'سياسة الخصوصية | Keyday'),
@@ -39,7 +39,6 @@ META = {
 
 UI = {
     'skip': L('Skip to content', 'انتقل إلى المحتوى'),
-    'home_aria': L('Keyday home', 'الصفحة الرئيسية لـ Keyday'),
     'nav_aria': L('Main', 'القائمة الرئيسية'),
     'foot_aria': L('Footer', 'روابط أسفل الصفحة'),
     'nav_features': L('Features', 'الميزات'),
@@ -52,7 +51,7 @@ UI = {
     'header_cta_soon': L('Pricing', 'السعر'),
     'soon': L('Coming soon to Google Play', 'قريباً على Google Play'),
     'play_alt': L('Get it on Google Play', 'احصل عليه من Google Play'),
-    'see_how': L('See how it works', 'شاهد طريقة العمل'),
+    'see_how': L('See how it works', 'تعرّف على طريقة العمل'),
     'footer_made': L('Keyday is made by Tadbir Labs.', 'Keyday من تطوير Tadbir Labs.'),
     'footer_privacy': L('Privacy policy', 'سياسة الخصوصية'),
     'footer_support': L('Support', 'الدعم'),
@@ -64,9 +63,9 @@ UI = {
 HERO = {
     'eyebrow': L('Snag list and punch list app for Android', 'تطبيق أندرويد لفحص العقارات وقوائم الملاحظات'),
     'h1': L('Walk the unit. Send the report before you leave.', 'افحص الوحدة، وأرسل التقرير قبل أن تغادر.'),
-    'lead': L('Keyday turns your walk-through into a clean, branded PDF report. Log each defect with a photo in '
+    'lead': L('Keyday turns your walkthrough into a clean, branded PDF report. Log a defect with a photo in '
               'under 30 seconds, mark it up, and share the report in three taps.',
-              'يحوّل Keyday جولة الفحص إلى تقرير PDF أنيق يحمل شعار شركتك. سجّل كل ملاحظة مع صورتها في أقل '
+              'يحوّل Keyday جولة الفحص إلى تقرير PDF أنيق يحمل شعار شركتك. سجّل ملاحظة مع صورتها في أقل '
               'من 30 ثانية، وحدّد العيب على الصورة، ثم شارك التقرير بثلاث نقرات.'),
     'price': L('US$9.99', '9.99 دولار أمريكي'),
     'price_rest': L(', one-time purchase. Everything in the app is included.',
@@ -78,8 +77,9 @@ HERO = {
     'shot_alt': L('Keyday on an Android phone: a handover inspection with issues grouped by room, each with a photo '
                   'and its status',
                   'تطبيق Keyday على هاتف أندرويد: فحص استلام بملاحظات مرتبة حسب الغرفة، لكل منها صورة وحالة'),
-    'page_alt': L('A page of a Keyday PDF report: defects with photos, mark-up, priority and the party responsible',
-                  'صفحة من تقرير Keyday بصيغة PDF: عيوب مع صورها والعلامات عليها وأولويتها والجهة المسؤولة'),
+    'page_alt': L('A page of a Keyday PDF report: Before and After photos of a defect side by side, with its '
+                  'priority and status',
+                  'صفحة من تقرير Keyday بصيغة PDF: صورتا «قبل» و«بعد» لعيب جنباً إلى جنب، مع الأولوية والحالة'),
 }
 
 HOW = {
@@ -112,7 +112,7 @@ HOW = {
 
 FEATURES = {
     'kicker': L('Features', 'الميزات'),
-    'h2': L('Everything a walk-through needs', 'كل ما تحتاجه جولة الفحص'),
+    'h2': L('Everything a walkthrough needs', 'كل ما تحتاجه جولة الفحص'),
     'items': [
         {'icon': 'camera', 't': L('Fast capture', 'تسجيل سريع'),
          'p': L('Start from a template for an apartment, villa, office or shop. Pick from about 100 defect phrases by '
@@ -132,18 +132,18 @@ FEATURES = {
         {'icon': 'recheck', 't': L('Re-inspections', 'إعادة الفحص'),
          'p': L('Show only the open items, mark each fix resolved with an After photo, and send the re-inspection '
                 'report.',
-                'اعرض الملاحظات المفتوحة فقط، وسجّل كل إصلاح كمُعالَج مع صورة «بعد»، ثم أرسل تقرير إعادة '
-                'الفحص.')},
+                'اعرض الملاحظات المفتوحة فقط، وعلِّم كل ملاحظة أُصلحت بأنها «مُعالَجة» مع صورة «بعد»، ثم أرسل '
+                'تقرير إعادة الفحص.')},
         {'icon': 'language', 't': L('English and Arabic', 'بالعربية والإنجليزية'),
          'p': L('A full Arabic interface with right-to-left layout. The report language is separate: work in Arabic '
                 'and deliver in English, or the reverse.',
                 'واجهة عربية كاملة من اليمين إلى اليسار، ولغة التقرير مستقلة: اعمل بالعربية وسلّم '
                 'بالإنجليزية، أو العكس.')},
-        {'icon': 'save', 't': L('Never lose work', 'لا تفقد عملك'),
-         'p': L('Everything saves as you type and reopens where you left off, even after the phone closes the app. '
+        {'icon': 'save', 't': L('Your work is saved', 'عملك محفوظ'),
+         'p': L('Everything saves as you type, even if the phone kills the app, and reopens where you left off. '
                 'Deleted items wait 30 days in Trash.',
-                'يُحفظ كل شيء أثناء الكتابة، ويعود التطبيق إلى حيث توقفت حتى لو أغلقه الهاتف. وتبقى العناصر '
-                'المحذوفة 30 يوماً في سلة المهملات.')},
+                'يُحفظ كل شيء أثناء الكتابة حتى لو أغلق الهاتف التطبيق فجأة، ويعود إلى حيث توقفت. وتبقى '
+                'العناصر المحذوفة 30 يوماً في سلة المهملات.')},
         {'icon': 'lock', 't': L('Private by design', 'الخصوصية أولاً'),
          'p': L('No account, no ads, no tracking. Your projects stay on your phone, and location data is removed '
                 'from photos in your reports.',
@@ -172,7 +172,7 @@ REPORTS = {
           'أظهر أو أخفِ كل جزء: الغلاف والملخص والفهرس والملاحظات والتوقيعات وإخلاء المسؤولية'),
         L('The date and time a photo was taken, printed with it', 'تاريخ التقاط الصورة ووقته مطبوعان معها'),
         L('A separate report for each contractor', 'تقرير مستقل لكل مقاول'),
-        L('Too big for email? Make a smaller copy in one tap', 'التقرير كبير على البريد؟ أنشئ نسخة أصغر بنقرة واحدة'),
+        L('Too big for email? Make a smaller copy', 'التقرير كبير على البريد؟ أنشئ نسخة أصغر منه'),
     ],
     'download': L('Download the sample report', 'حمّل نموذج التقرير'),
     'note': L('Made in Keyday from the app\'s sample project.', 'أُنشئ في Keyday من المشروع النموذجي في التطبيق.'),
@@ -193,10 +193,10 @@ RELIABLE = {
 }
 
 WHO = {
-    'h2': L('Made for the people who walk the site', 'صُمّم لمن يتجوّل في الموقع'),
+    'h2': L('Made for the people who walk the site', 'صُمّم لمن يعمل في الموقع'),
     'p': L('Property inspectors, snagging surveyors, engineers, property managers, builders and contractors: anyone '
            'who hands over, inspects or fixes a home or an office.',
-           'مفتشو العقارات، ومهندسو الاستلام والفحص، ومديرو العقارات، والمقاولون: كل من يسلّم منزلاً أو '
+           'مفتشو العقارات، ومهندسو الاستلام والفحص، ومديرو العقارات، وشركات البناء والمقاولون: كل من يسلّم منزلاً أو '
            'مكتباً أو يفحصه أو يصلحه.'),
 }
 
@@ -204,7 +204,7 @@ PRICING = {
     'kicker': L('Pricing', 'السعر'),
     'h2': L('One price. Everything included.', 'سعر واحد. كل شيء مشمول.'),
     'name': L('Keyday for Android', 'Keyday لأندرويد'),
-    'price': L('US$9.99', '9.99 دولار'),
+    'price': L('US$9.99', '9.99 دولار أمريكي'),
     'unit': L('one-time purchase', 'شراء لمرة واحدة'),
     'local': L('Google Play shows the price in your local currency.', 'يعرض Google Play السعر بعملتك المحلية.'),
     'list': [L('Every feature in the app', 'كل ميزات التطبيق'),
@@ -267,7 +267,7 @@ FAQ = {
 }
 
 FINAL = {
-    'h2': L('Your next walk-through, finished on site.', 'جولة الفحص القادمة، تنتهي في الموقع.'),
+    'h2': L('Your next walkthrough, finished on site.', 'جولة الفحص القادمة، تنتهي في الموقع.'),
     'p': L('Pay once. Everything in the app is included. No account needed. Your data stays on your phone.',
            'ادفع مرة واحدة. كل ما في التطبيق مشمول. بلا حساب، وتبقى بياناتك على هاتفك.'),
 }

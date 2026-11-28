@@ -99,7 +99,9 @@ MANIFEST_PATH = os.path.join(OUT, 'assets', 'img', 'manifest.json')
 def images():
     if not os.path.exists(MANIFEST_PATH):
         raise SystemExit('run tools/images.py first (no %s)' % MANIFEST_PATH)
-    return json.load(open(MANIFEST_PATH, encoding='utf-8'))
+    m = json.load(open(MANIFEST_PATH, encoding='utf-8'))
+    m.pop('_inputs', None)
+    return m
 
 
 IMG = None
@@ -135,12 +137,19 @@ def play_url(lang, place):
     return url
 
 
+def badge_width(lang):
+    """Width at 56 px height, read from the badge file itself."""
+    from PIL import Image
+    w, h = Image.open(os.path.join(OUT, 'assets', 'img', 'play-badge-%s.png' % lang)).size
+    return round(w * 56 / h)
+
+
 def get_app(lang, place, big=True):
     """The main call to action: Google's badge once live, a plain 'coming soon' label before."""
     if C.LAUNCHED:
         badge = '/assets/img/play-badge-%s.png' % lang
         return ('<a class="play" href="%s"><img src="%s" alt="%s" width="%d" height="56"></a>'
-                % (e(play_url(lang, place)), badge, e(T(C.UI['play_alt'], lang)), 188 if lang == 'en' else 188))
+                % (e(play_url(lang, place)), badge, e(T(C.UI['play_alt'], lang)), badge_width(lang)))
     return '<span class="soon">%s<span>%s</span></span>' % (icon('clock'), e(T(C.UI['soon'], lang)))
 
 
@@ -151,7 +160,8 @@ CSS = None
 def minify_css(s):
     s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
     s = re.sub(r'\s+', ' ', s)
-    s = re.sub(r'\s*([{};:,>])\s*', r'\1', s)
+    s = re.sub(r'\s*([{};,>])\s*', r'\1', s)
+    s = re.sub(r':\s+', ':', s)
     return s.replace(';}', '}').strip()
 
 
