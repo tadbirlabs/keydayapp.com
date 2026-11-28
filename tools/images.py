@@ -101,7 +101,7 @@ def og_images(C):
                    "body{background:#174C63;color:#fff;font-family:'%s';position:relative}"
                    '.txt{position:absolute;top:0;bottom:0;inset-inline-start:0;width:640px;padding:62px 70px;'
                    'box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}'
-                   '.brand{display:flex;align-items:center;gap:14px;font-size:40px;font-weight:600}'
+                   '.brand{display:inline-flex;align-self:flex-start;align-items:center;gap:14px;font-size:40px;font-weight:600}'
                    'h1{margin:0;font-size:%dpx;line-height:%s;font-weight:600;letter-spacing:%s}'
                    'p{margin:0;font-size:26px;color:#DDE8EA}'
                    '.sheet{position:absolute;inset-inline-end:60px;top:70px;width:360px;border-radius:6px;'

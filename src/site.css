@@ -67,6 +67,7 @@ p{margin:0}
 .soon{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:10px;background:transparent;color:var(--ink);border:1.5px dashed var(--line-strong);font-weight:600}
 .soon svg{color:var(--blue)}
 .soon svg{width:20px;height:20px}
+.play{display:inline-flex;border-radius:8px}
 .play img{height:56px;width:auto}
 
 /* hero */

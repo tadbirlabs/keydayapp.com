@@ -239,7 +239,7 @@ def footer(lang, page):
     tm = '<p class="tm">%s</p>' % e(T(u['footer_tm'], lang)) if C.LAUNCHED else ''
     return ('<footer class="site-foot"><div class="wrap"><p>%s</p><nav aria-label="%s">'
             '<a href="%s">%s</a><a href="mailto:%s">%s</a>'
-            '<a href="%s" hreflang="%s" lang="%s">%s</a></nav><p>&copy; 2026 Tadbir Labs</p>%s</div></footer>\n'
+            '<a href="%s" hreflang="%s" lang="%s">%s</a></nav><p dir="ltr">&copy; 2026 Tadbir Labs</p>%s</div></footer>\n'
             % (e(T(u['footer_made'], lang)), e(T(u['foot_aria'], lang)),
                page_url(lang, 'privacy'), e(T(u['footer_privacy'], lang)), C.SUPPORT_EMAIL,
                e(T(u['footer_support'], lang)) + ' &middot; ' + C.SUPPORT_EMAIL,
@@ -309,7 +309,7 @@ def home(lang):
                % (t(F['kicker']), t(F['h2']), cards))
     # reports
     pdf, size = sample_pdf(lang)
-    size_txt = ('PDF, %.1f MB' % size) if lang == 'en' else ('PDF، %.1f ميغابايت' % size)
+    size_txt = ('PDF, %.1f MB' % size) if lang == 'en' else ('PDF\u200f، %.1f ميغابايت' % size)
     points = ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(p)) for p in R['points'])
     out.append('<section class="band surface" id="reports"><div class="wrap split"><div>'
                '<p class="kicker">%s</p><h2>%s</h2><p class="lead" style="margin-block-start:16px">%s</p>'
@@ -342,12 +342,16 @@ def home(lang):
     # launch offer (before launch only)
     if offer_open():
         TS = C.LAUNCH
-        steps = ''.join('<li>%s</li>' % t(x) for x in TS['steps'])
+        left = C.PROMO_CODES_LEFT
+        steps = ''.join('<li>%s</li>' % t(x) for x in (TS['steps'] if left else TS['steps'][:2]))
         out.append('<section class="band" id="launch"><div class="wrap"><div class="launch-card">'
                    '<p class="kicker">%s</p><h2>%s</h2><p class="lead">%s</p><ol class="lsteps">%s</ol>'
-                   '<a class="btn btn-primary" href="%s">%s</a><p class="fine">%s</p></div></div></section>\n'
-                   % (t(TS['kicker']), t(TS['h2']), t(TS['p']), steps, e(launch_mailto(lang)), t(TS['cta']),
-                      t(TS['fine'])))
+                   '<a class="btn btn-primary" href="%s">%s</a>'
+                   '<p class="dl-note">%s <a href="mailto:%s" dir="ltr">%s</a></p>'
+                   '<p class="fine">%s <a href="%s#launch-email">%s</a></p></div></div></section>\n'
+                   % (t(TS['kicker']), t(TS['h2']), t(TS['p'] if left else TS['p_gone']), steps,
+                      e(launch_mailto(lang)), t(TS['cta']), t(TS['direct']), C.SUPPORT_EMAIL, C.SUPPORT_EMAIL,
+                      t(TS['fine'] if left else TS['fine_gone']), page_url(lang, 'privacy'), t(TS['privacy'])))
     # faq
     refund = ('https://support.google.com/googleplay/answer/2479637' + ('?hl=ar' if lang == 'ar' else '?hl=en'))
     qa = ''.join('<details><summary>%s</summary><p>%s</p></details>'

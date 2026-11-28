@@ -20,6 +20,8 @@ LAUNCHED = False
 # first 20, in any country, get a promo code (a new promotion, made once the app is live).
 # It disappears by itself when LAUNCHED is True.
 LAUNCH_OFFER_OPEN = True
+# Set to False as soon as 20 people have written: the page then offers the launch email only.
+PROMO_CODES_LEFT = True
 
 
 def L(en, ar):
@@ -95,8 +97,8 @@ HOW = {
                 'who fixes it, and Save & next opens the camera again.',
                 'التقط صورة فتُنشأ الملاحظة في الغرفة الصحيحة. اختر عبارة جاهزة، وحدّد الأولوية والجهة '
                 'المسؤولة، ثم يفتح زر «حفظ والتالي» الكاميرا من جديد.'),
-         'alt': L('The issue editor: a photo of a wall crack with its title, room, priority and responsible party',
-                  'شاشة الملاحظة: صورة شرخ في الجدار مع العنوان والغرفة والأولوية والجهة المسؤولة')},
+         'alt': L('The issue editor: a photo of a wall crack with its title, room, trade, priority and status',
+                  'شاشة الملاحظة: صورة شرخ في الجدار مع العنوان والغرفة والتخصص والأولوية والحالة')},
         {'t': L('Mark up', 'حدّد'),
          'p': L('Point at the problem with arrows, circles, boxes, freehand and text. Your original photo is never '
                 'changed.',
@@ -130,9 +132,11 @@ FEATURES = {
                 'تعديلها في أي وقت.')},
         {'icon': 'report', 't': L('Reports you control', 'تقارير بخياراتك'),
          'p': L('Group by room, trade or responsible party. Choose 1, 2, 4 or 6 photos per page, Before and After '
-                'side by side, Letter or A4, and up to two sign-off lines.',
-                'رتّب حسب الغرفة أو التخصص أو الجهة المسؤولة. اختر صورة أو 2 أو 4 أو 6 في الصفحة، وقبل وبعد '
-                'جنباً إلى جنب، ومقاس Letter أو A4، وحتى سطرين للتوقيع.')},
+                'side by side, Letter or A4, and up to two sign-off lines. Call the items snags, punch items, defects '
+               'or issues.',
+                'رتّب حسب الغرفة أو التخصص أو الجهة المسؤولة. اختر صورة أو 2 أو 4 أو 6 في الصفحة، وصورتَي «قبل» '
+                'و«بعد» جنباً إلى جنب، ومقاس Letter أو A4، وما يصل إلى سطرين للتوقيع. وسمِّ البنود ملاحظات أو '
+                'عيوباً أو عيوب تشطيب.')},
         {'icon': 'recheck', 't': L('Re-inspections', 'إعادة الفحص'),
          'p': L('Show only the open items, mark each fix resolved with an After photo, and send the re-inspection '
                 'report.',
@@ -173,7 +177,7 @@ REPORTS = {
               'والعلامات عليه وأولويته والجهة المسؤولة عنه.'),
     'points': [
         L('Turn each part on or off: cover, summary, index, issues, sign-offs and disclaimer',
-          'أظهر أو أخفِ كل جزء: الغلاف والملخص والفهرس والملاحظات والتوقيعات وإخلاء المسؤولية'),
+          'أظهر كل جزء أو أخفِه: الغلاف والملخص والفهرس والملاحظات والتوقيعات وإخلاء المسؤولية'),
         L('The date and time a photo was taken, printed with it', 'تاريخ التقاط الصورة ووقته مطبوعان معها'),
         L('A separate report for each contractor', 'تقرير مستقل لكل مقاول'),
         L('Too big for email? Make a smaller copy', 'التقرير كبير على البريد؟ أنشئ نسخة أصغر منه'),
@@ -281,7 +285,7 @@ LAUNCH = {
     'h2': L('Coming soon to Google Play.', 'قريباً على Google Play.'),
     'p': L('Email us and we will tell you when Keyday is out. The first 20 people to write get a '
            'free promo code for the full app, worth US$9.99.',
-           'راسلنا ونخبرك عند صدور Keyday. وأول 20 شخصاً يراسلوننا يحصلون على رمز ترويجي مجاني '
+           'راسلنا لنخبرك عند صدور Keyday. وأول 20 شخصاً يراسلوننا يحصلون على رمز ترويجي مجاني '
            'للتطبيق كاملاً، قيمته 9.99 دولار أمريكي.'),
     'steps': [
         L('Send us a short email.', 'أرسل إلينا رسالة قصيرة.'),
@@ -291,16 +295,24 @@ LAUNCH = {
           'وإن كنت من أول 20 شخصاً، تجد رمزك الترويجي في الرسالة نفسها.'),
     ],
     'cta': L('Email us', 'راسلنا'),
-    'fine': L('One code per person, with nothing to buy and nothing to do in return. When the 20 codes are taken, we '
-              'still tell you when Keyday is out. We send that one email and no newsletter.',
-              'رمز واحد لكل شخص، دون شراء ودون أي مقابل. وبعد نفاد الرموز العشرين نخبرك أيضاً عند صدور Keyday. '
+    'direct': L('Or write to', 'أو اكتب إلى'),
+    'privacy': L('How we use your email', 'كيف نستخدم بريدك'),
+    # shown instead of 'p', 'steps' and 'fine' once the 20 codes are taken (PROMO_CODES_LEFT = False)
+    'p_gone': L('Email us and we will tell you when Keyday is out.', 'راسلنا لنخبرك عند صدور Keyday.'),
+    'fine_gone': L('The 20 launch promo codes are taken. We send one email and no newsletter.',
+                   'نفدت رموز الإطلاق العشرون. نرسل رسالة واحدة، ولا نرسل نشرة بريدية.'),
+    'fine': L('One code per person, with nothing to buy and nothing to do in return. You redeem it on Google Play, '
+              'wherever Keyday is sold, before the date in our email. When the 20 codes are taken, we still '
+              'tell you when Keyday is out. We send that one email and no newsletter.',
+              'رمز واحد لكل شخص، دون شراء ودون أي مقابل. تستخدمه على Google Play حيث يُباع Keyday، قبل التاريخ '
+              'المذكور في رسالتنا. وبعد نفاد الرموز العشرين نخبرك أيضاً عند صدور Keyday. '
               'نرسل هذه الرسالة وحدها، ولا نرسل نشرة بريدية.'),
     'subject': L('Tell me when Keyday is out', 'أخبروني عند صدور Keyday'),
     'body': L('Hi Keyday team,\n\nPlease tell me when Keyday is out on Google Play.\n',
               'مرحباً فريق Keyday،\n\nأرجو إخباري عند صدور Keyday على Google Play.\n'),
     'hero_cta': L('Tell me at launch', 'أخبرني عند الإطلاق'),
     'header_cta': L('Launch offer', 'عرض الإطلاق'),
-    'or': L('Get told at launch', 'أخبرني عند الإطلاق'),
+    'or': L('Get notified at launch', 'أخبرني عند الإطلاق'),
 }
 
 NOT_FOUND = {
