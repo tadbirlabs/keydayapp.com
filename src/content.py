@@ -265,10 +265,11 @@ FAQ = {
          L('The app is in English and Arabic, with a full right-to-left layout. You choose each report\'s language '
            'separately.',
            'التطبيق بالعربية والإنجليزية بواجهة كاملة من اليمين إلى اليسار، وتختار لغة كل تقرير على حدة.')),
-        (L('Can I get a refund?', 'هل يمكنني استرداد المبلغ؟'),
-         L('You buy Keyday on Google Play, so refunds follow <a href="{refund_url}">Google Play\'s refund policy</a>.',
-           'تشتري Keyday من Google Play، لذا يخضع استرداد المبلغ <a href="{refund_url}">لسياسة الاسترداد في '
-           'Google Play</a>.')),
+        (L('Who handles refunds?', 'من يتولى استرداد المبلغ؟'),
+         L('Google Play handles every payment and refund for Keyday, under '
+           '<a href="{refund_url}">Google Play\'s refund policy</a>.',
+           'يتولى Google Play كل المدفوعات وطلبات الاسترداد الخاصة بتطبيق Keyday، وفق '
+           '<a href="{refund_url}">سياسة الاسترداد في Google Play</a>.')),
         (L('How do I contact support?', 'كيف أتواصل مع الدعم؟'),
          L('Email <a href="mailto:{email}">{email}</a>.', 'راسلنا على <a href="mailto:{email}">{email}</a>.')),
     ],
