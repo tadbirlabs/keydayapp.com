@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
 BASE = 'https://keydayapp.com'
-LASTMOD = '2026-11-28'
+LASTMOD = '2026-11-29'
 LANGS = ('en', 'ar')
 
 
@@ -51,7 +51,7 @@ def check_pairs(node, path='content'):
 
 
 for name in ('META', 'UI', 'HERO', 'HOW', 'FEATURES', 'REPORTS', 'RELIABLE', 'WHO', 'PRICING', 'FAQ', 'FINAL',
-             'NOT_FOUND', 'LAUNCH'):
+             'NOT_FOUND', 'LAUNCH', 'SNAG'):
     check_pairs(getattr(C, name), name)
 
 e = html.escape
@@ -126,7 +126,7 @@ def img(key, alt, sizes, lazy=True, high=False, cls=''):
 # ---------- links ----------
 def page_url(lang, page):
     prefix = '/ar' if lang == 'ar' else ''
-    return prefix + {'home': '/', 'privacy': '/privacy/'}[page]
+    return prefix + {'home': '/', 'privacy': '/privacy/', 'snagging': '/snagging-checklist/'}[page]
 
 
 def play_url(lang, place):
@@ -238,9 +238,10 @@ def footer(lang, page):
     u = C.UI
     tm = '<p class="tm">%s</p>' % e(T(u['footer_tm'], lang)) if C.LAUNCHED else ''
     return ('<footer class="site-foot"><div class="wrap"><p>%s</p><nav aria-label="%s">'
-            '<a href="%s">%s</a><a href="mailto:%s">%s</a>'
+            '<a href="%s">%s</a><a href="%s">%s</a><a href="mailto:%s">%s</a>'
             '<a href="%s" hreflang="%s" lang="%s">%s</a></nav><p dir="ltr">&copy; 2026 Tadbir Labs</p>%s</div></footer>\n'
             % (e(T(u['footer_made'], lang)), e(T(u['foot_aria'], lang)),
+               page_url(lang, 'snagging'), e(T(u['footer_snagging'], lang)),
                page_url(lang, 'privacy'), e(T(u['footer_privacy'], lang)), C.SUPPORT_EMAIL,
                e(T(u['footer_support'], lang)) + ' &middot; ' + C.SUPPORT_EMAIL,
                page_url(other, page), other, other, e(T(u['lang_other'], lang)), tm))
@@ -267,9 +268,10 @@ def jsonld_home(lang):
 
 
 def sample_pdf(lang):
+    """The sample report's link and its size label, e.g. "PDF, 1.2 MB"."""
     path = '/sample-report.pdf' if lang == 'en' else '/ar/sample-report.pdf'
     size = os.path.getsize(os.path.join(OUT, path.lstrip('/'))) / 1e6
-    return path, size
+    return path, ('PDF, %.1f MB' % size) if lang == 'en' else ('PDF‏، %.1f ميغابايت' % size)
 
 
 def home(lang):
@@ -308,8 +310,7 @@ def home(lang):
                '<p class="kicker">%s</p><h2>%s</h2></div><ul class="grid">%s</ul></div></section>\n'
                % (t(F['kicker']), t(F['h2']), cards))
     # reports
-    pdf, size = sample_pdf(lang)
-    size_txt = ('PDF, %.1f MB' % size) if lang == 'en' else ('PDF\u200f، %.1f ميغابايت' % size)
+    pdf, size_txt = sample_pdf(lang)
     points = ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(p)) for p in R['points'])
     out.append('<section class="band surface" id="reports"><div class="wrap split"><div>'
                '<p class="kicker">%s</p><h2>%s</h2><p class="lead" style="margin-block-start:16px">%s</p>'
@@ -373,6 +374,44 @@ def home(lang):
     return ''.join(out)
 
 
+def snagging(lang):
+    """The free snagging checklist: general advice, then what Keyday does (proven lines only)."""
+    S = C.SNAG
+    t = lambda x: e(T(x, lang))
+
+    def labelled(x):
+        label, sep, rest = T(x, lang).partition(': ')
+        return '<strong>%s:</strong> %s' % (e(label), e(rest)) if sep else e(label)
+
+    out = [head(lang, 'snagging', T(C.META['snag_title'], lang), T(C.META['snag_desc'], lang)), '<body>\n',
+           header(lang, 'snagging'), '<main id="main" class="guide"><div class="wrap guide-wrap">\n']
+    out.append('<div class="guide-head"><p class="eyebrow">%s</p><h1>%s</h1><p class="lead">%s</p></div>\n'
+               % (t(S['eyebrow']), t(S['h1']), t(S['lead'])))
+    out.append('<section class="guide-sec" id="before"><h2>%s</h2><ul class="ticks">%s</ul></section>\n'
+               % (t(S['before_h2']), ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(x))
+                                              for x in S['before'])))
+    for sec in S['sections']:
+        out.append('<section class="guide-sec" id="%s"><h2>%s</h2><ul class="checklist">%s</ul></section>\n'
+                   % (sec['id'], t(sec['h']), ''.join('<li><span>%s</span></li>' % labelled(x)
+                                                     for x in sec['items'])))
+    out.append('<section class="guide-sec" id="record"><h2>%s</h2><ol class="numbered">%s</ol></section>\n'
+               % (t(S['record_h2']), ''.join('<li>%s</li>' % t(x) for x in S['record'])))
+    pdf, size_txt = sample_pdf(lang)
+    cta = (('<a class="btn btn-primary" href="%s#launch">%s</a>' % (page_url(lang, 'home'), t(C.LAUNCH['hero_cta'])))
+           if offer_open() else get_app(lang, 'snagging'))
+    out.append('<section class="launch-card guide-app" id="keyday"><p class="kicker">%s</p><h2>%s</h2>'
+               '<p class="lead">%s</p><ul class="ticks">%s</ul><p class="price-note"><strong>%s</strong></p>'
+               '<div class="cta-row">%s<a class="btn btn-ghost" href="%s" download>%s%s (%s)</a></div></section>\n'
+               % (t(S['app_kicker']), t(S['app_h2']), t(S['app_p']),
+                  ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(x)) for x in S['app_points']),
+                  t(S['price']), cta, pdf, icon('download'), t(S['sample']), e(size_txt)))
+    out.append('<p class="dl-note guide-note">%s</p>\n' % t(S['note']))
+    out.append('</div></main>\n')
+    out.append(footer(lang, 'snagging'))
+    out.append('</body>\n</html>\n')
+    return ''.join(out)
+
+
 def privacy(lang):
     body = open(os.path.join(SRC, 'privacy_%s.html' % lang), encoding='utf-8').read()
     return (head(lang, 'privacy', T(C.META['privacy_title'], lang), T(C.META['privacy_desc'], lang))
@@ -398,7 +437,7 @@ def not_found():
 
 def sitemap():
     rows = []
-    for page in ('home', 'privacy'):
+    for page in ('home', 'snagging', 'privacy'):
         for lang in LANGS:
             alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, BASE + page_url(l, page))
                            for l in LANGS)
@@ -429,6 +468,7 @@ def main():
         prefix = 'ar/' if lang == 'ar' else ''
         write(prefix + 'index.html', home(lang))
         write(prefix + 'privacy/index.html', privacy(lang))
+        write(prefix + 'snagging-checklist/index.html', snagging(lang))
     write('404.html', not_found())
     write('sitemap.xml', sitemap())
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)

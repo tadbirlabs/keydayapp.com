@@ -212,6 +212,33 @@ p{margin:0}
 .glance b{display:block;color:var(--ink);margin-block-end:2px}
 .toc{columns:2;gap:24px;padding-inline-start:1.2em}
 @media (max-width:620px){.glance{grid-template-columns:1fr}.toc{columns:1}}
+/* guide pages (snagging checklist) */
+.guide{padding-block:clamp(40px,6vw,72px) 80px}
+.guide-wrap{max-width:860px}
+.guide-head{margin-block-end:clamp(28px,4vw,44px)}
+.guide-head h1{font-size:clamp(2rem,1.4rem + 2.4vw,3rem);line-height:1.12}
+.guide-head .lead{margin-block-start:18px}
+.guide-sec{padding-block:28px;border-block-start:1px solid var(--line)}
+.guide-sec h2{font-size:clamp(1.4rem,1.2rem + .8vw,1.8rem);margin-block-end:18px}
+.guide-sec .ticks{margin:0;color:var(--muted)}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checklist li{display:flex;gap:14px;align-items:flex-start;color:var(--muted)}
+.checklist li::before{content:"";flex:none;width:20px;height:20px;margin-block-start:.2em;border:2px solid var(--line-strong);border-radius:5px;background:var(--surface)}
+:lang(ar) .checklist li::before{margin-block-start:.4em}
+.checklist strong,.numbered strong{color:var(--ink);font-weight:600}
+.numbered{margin:0;padding-inline-start:1.4em;display:grid;gap:12px;color:var(--muted)}
+.numbered li::marker{color:var(--blue);font-weight:600}
+.guide-app{max-width:none;margin-block:clamp(36px,5vw,56px) 24px}
+.guide-app h2{font-size:clamp(1.5rem,1.25rem + 1vw,2rem)}
+.guide-app .ticks{margin-block:18px 20px}
+.guide-app .price-note{margin-block:0 22px}
+.guide-note{max-width:44em}
+@media print{
+  .skip,.site-head,.site-foot,.guide-app{display:none}
+  body{background:#fff}
+  .guide{padding-block:0}
+  .guide-sec{break-inside:avoid}
+}
 .nf{min-height:60vh;display:grid;place-content:center;text-align:center;gap:28px;padding-block:80px}
 .nf .nf-h{font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem);margin-block-end:8px}
 .nf [lang=ar]{font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.75}

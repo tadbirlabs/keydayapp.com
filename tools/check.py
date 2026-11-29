@@ -18,7 +18,8 @@ DOCS = os.path.join(ROOT, 'docs')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 PAGES = {'/': 'index.html', '/ar/': 'ar/index.html', '/privacy/': 'privacy/index.html',
-         '/ar/privacy/': 'ar/privacy/index.html'}
+         '/ar/privacy/': 'ar/privacy/index.html', '/snagging-checklist/': 'snagging-checklist/index.html',
+         '/ar/snagging-checklist/': 'ar/snagging-checklist/index.html'}
 ALLOWED_LINK_HOSTS = {'play.google.com', 'support.google.com', 'policies.google.com', 'docs.github.com',
                       'tadbirlabs.net'}
 BANNED = [r'KeyDay', r'no subscription', r'never uses the internet', r'unlimited', r'in-app purchase',
