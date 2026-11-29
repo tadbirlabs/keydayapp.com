@@ -41,6 +41,12 @@ META = {
     'og_alt': L('Keyday: walk the unit, send the report before you leave',
                 'Keyday: افحص الوحدة، وأرسل التقرير قبل أن تغادر'),
     'og_line': L('US$9.99 · one-time purchase · for Android', '9.99 دولار · شراء لمرة واحدة · لأندرويد'),
+    'snag_title': L('New-build snagging checklist, room by room | Keyday',
+                    'قائمة فحص المنزل الجديد قبل الاستلام | Keyday'),
+    'snag_desc': L('A free room-by-room snagging checklist for a new-build home: what to check outside and inside, '
+                   'and how to report snags so your builder fixes them.',
+                   'قائمة مجانية لفحص المنزل الجديد قبل الاستلام، غرفة غرفة: ما الذي تفحصه في الخارج والداخل، '
+                   'وكيف تسجّل الملاحظات ليصلحها المطوّر أو المقاول.'),
 }
 
 UI = {
@@ -61,6 +67,7 @@ UI = {
     'footer_made': L('Keyday is made by Tadbir Labs.', 'Keyday من تطوير Tadbir Labs.'),
     'footer_privacy': L('Privacy policy', 'سياسة الخصوصية'),
     'footer_support': L('Support', 'الدعم'),
+    'footer_snagging': L('Snagging checklist', 'قائمة فحص المنزل الجديد'),
     'footer_tm': L('Google Play and the Google Play logo are trademarks of Google LLC.',
                    'Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC.'),
     'back_home': L('Back to the home page', 'العودة إلى الصفحة الرئيسية'),
@@ -314,6 +321,152 @@ LAUNCH = {
     'hero_cta': L('Tell me at launch', 'أخبرني عند الإطلاق'),
     'header_cta': L('Launch offer', 'عرض الإطلاق'),
     'or': L('Get notified at launch', 'أخبرني عند الإطلاق'),
+}
+
+# /snagging-checklist/: a free guide for new-home buyers and inspectors (UK "snagging", US "punch list").
+# General building advice in our own words; the app lines reuse claims already proven above.
+SNAG = {
+    'eyebrow': L('Free checklist', 'قائمة مجانية'),
+    'h1': L('New-build snagging checklist: what to check, room by room',
+            'قائمة فحص المنزل الجديد قبل الاستلام، غرفة غرفة'),
+    'lead': L('Use this checklist to inspect a new home before you move in, or soon after. Go room by room, '
+              'photograph each snag, and send your builder one clear list.',
+              'استخدم هذه القائمة لفحص منزلك الجديد قبل أن تسكنه أو بعد استلامه بقليل. افحصه غرفة غرفة، وصوّر كل '
+              'ملاحظة، ثم أرسل إلى المطوّر أو المقاول قائمة واحدة واضحة.'),
+    'before_h2': L('Before you start', 'قبل أن تبدأ'),
+    'before': [
+        L('Go in daylight and allow a few hours. A careful check of a family home is slow work.',
+          'اذهب في وضح النهار وخصّص بضع ساعات، ففحص منزل عائلي بعناية يحتاج إلى وقت.'),
+        L('Bring a torch, a small spirit level and a charged phone. A plug-in socket tester helps too.',
+          'أحضر مصباحاً يدوياً وميزان ماء صغيراً وهاتفاً مشحوناً، ويفيدك أيضاً جهاز صغير لاختبار المقابس الكهربائية.'),
+        L('Read your contract or new-home warranty: it says how long the builder has to fix defects, and how to '
+          'report them.',
+          'اقرأ عقدك أو ضمان المنزل: فيه المدة التي يلتزم فيها المطوّر أو المقاول بإصلاح العيوب، وطريقة الإبلاغ '
+          'عنها.'),
+        L('Check every room in the same order: ceiling, walls, floor, then doors, windows and fittings.',
+          'افحص كل غرفة بالترتيب نفسه: السقف ثم الجدران ثم الأرضية، ثم الأبواب والنوافذ والتجهيزات.'),
+    ],
+    # Each item is "Label: what to look for"; build.py sets the label in bold.
+    'sections': [
+        {'id': 'outside', 'h': L('Outside', 'خارج المنزل'), 'items': [
+            L('Walls and cladding: no cracks, chips, stains or gaps in the mortar.',
+              'الجدران والواجهات: لا شروخ ولا كسور ولا بقع ولا فراغات في المونة بين الطوب.'),
+            L('Roof: from a safe spot, look for damaged or missing tiles and blocked rainwater outlets. Never climb '
+              'onto a pitched roof.',
+              'السطح: من مكان آمن، ابحث عن بلاط تالف أو ناقص وعن مصارف مطر مسدودة. ولا تصعد أبداً إلى سقف مائل.'),
+            L('Gutters and downpipes: fixed firmly, joined up and not leaking.',
+              'المزاريب وأنابيب تصريف المطر: مثبّتة جيداً ومتصلة ولا تسرّب.'),
+            L('Paths and driveway: level, with no loose slabs, and rainwater runs away from the house instead of '
+              'pooling.',
+              'الممرات ومدخل السيارات: مستوية بلا بلاط مخلخل، وتنصرف مياه المطر بعيداً عن المنزل ولا تتجمّع.'),
+            L('Garden: fences and gates firm, gates latch, and the ground is level and clear of building rubble.',
+              'الحديقة: الأسوار والبوابات ثابتة، والبوابات تُغلق جيداً، والأرض مستوية وخالية من مخلفات البناء.'),
+            L('Garage: the door opens, closes and locks smoothly; lights and sockets work.',
+              'المرآب: الباب يُفتح ويُغلق ويُقفل بسلاسة، والإنارة والمقابس تعمل.'),
+            L('Outside lights, taps and vents: all fitted, working and not blocked.',
+              'الإنارة الخارجية والصنابير وفتحات التهوية: كلها مركّبة وتعمل وغير مسدودة.'),
+        ]},
+        {'id': 'every-room', 'h': L('In every room', 'في كل غرفة'), 'items': [
+            L('Ceilings and walls: no cracks, holes, bumps or patchy paint. Hold a torch flat against the wall to '
+              'show up bumps.',
+              'الأسقف والجدران: لا شروخ ولا ثقوب ولا تموجات ولا دهان غير متساوٍ. سلّط المصباح موازياً للجدار لتظهر '
+              'التموجات.'),
+            L('Floors: level, with no creaks, gaps or lifting edges; tiles and carpets undamaged.',
+              'الأرضيات: مستوية، بلا صرير ولا فراغات ولا أطراف مرتفعة، والبلاط والسجاد بلا تلف.'),
+            L('Doors: open and close without catching, latch first time, and every lock has its key.',
+              'الأبواب: تُفتح وتُغلق دون احتكاك، وتنغلق من أول مرة، ولكل قفل مفتاحه.'),
+            L('Windows: open, close and lock; seals intact; no scratched or chipped glass.',
+              'النوافذ: تُفتح وتُغلق وتُقفل، والعوازل سليمة، والزجاج بلا خدوش ولا كسور.'),
+            L('Skirting boards and trims: fixed tight, joints filled and painted cleanly.',
+              'الوزرات والحواف: مثبّتة جيداً، ووصلاتها معبّأة ومدهونة بإتقان.'),
+            L('Sockets, switches and lights: straight, firmly fixed and all working.',
+              'المقابس والمفاتيح والإنارة: مستقيمة ومثبّتة جيداً وتعمل كلها.'),
+            L('Heating and cooling: every radiator, heater or air-conditioning unit works, and the controls '
+              'respond.',
+              'التدفئة والتكييف: كل مشعاع أو مدفأة أو وحدة تكييف تعمل، وأجهزة التحكم تستجيب.'),
+            L('Smoke alarms: fitted and working. Press the test button.',
+              'أجهزة إنذار الدخان: مركّبة وتعمل. اضغط زر الاختبار.'),
+            L('Sealant: neat, unbroken lines around baths, basins, worktops and window frames.',
+              'السيليكون: خطوط متصلة ونظيفة حول أحواض الاستحمام والمغاسل وأسطح المطبخ وإطارات النوافذ.'),
+        ]},
+        {'id': 'kitchen', 'h': L('Kitchen and utility room', 'المطبخ وغرفة الغسيل'), 'items': [
+            L('Cupboards and drawers: lined up, open fully, close properly and are not chipped.',
+              'الخزائن والأدراج: متناسقة، وتُفتح بالكامل، وتُغلق جيداً، وبلا كسور.'),
+            L('Worktops: no scratches or chips, tight joints, sealed along the wall.',
+              'أسطح العمل: بلا خدوش ولا كسور، ووصلاتها محكمة، ومعزولة عند الجدار.'),
+            L('Appliances: switch each one on, including the cooker hood.',
+              'الأجهزة: شغّل كل جهاز، ومنها شفاط المطبخ.'),
+            L('Sink and taps: hot and cold are the right way round, nothing drips, and the water drains quickly.',
+              'الحوض والصنابير: الساخن والبارد في مكانيهما الصحيحين، ولا تنقيط، والماء ينصرف بسرعة.'),
+            L('Under the sink: run the water for a minute, then look for leaks with a torch.',
+              'تحت الحوض: شغّل الماء دقيقة، ثم ابحث بالمصباح عن أي تسريب.'),
+            L('Washing machine space: water and waste connections in place and not leaking.',
+              'مكان الغسالة: توصيلات المياه والصرف موجودة ولا تسرّب.'),
+        ]},
+        {'id': 'bathrooms', 'h': L('Bathrooms, en suites and toilets', 'الحمامات ودورات المياه'), 'items': [
+            L('Bath, shower tray and basin: no chips, cracks or scratches.',
+              'حوض الاستحمام وقاعدة الدش والمغسلة: بلا كسور ولا شروخ ولا خدوش.'),
+            L('Taps and showers: good pressure, hot water arrives, no drips or leaks.',
+              'الصنابير والدش: ضغط جيد، ويصل الماء الساخن، بلا تنقيط ولا تسريب.'),
+            L('Drains: water clears quickly, with no gurgling or smells.',
+              'الصرف: ينصرف الماء بسرعة، بلا قرقرة ولا روائح.'),
+            L('Toilets: flush fully and refill, and the seat is secure.',
+              'المراحيض: يعمل السيفون جيداً ويمتلئ الخزان من جديد، والمقعد ثابت.'),
+            L('Tiles: even, with full grout lines. Tap them gently: a hollow sound can mean a poorly fixed tile.',
+              'البلاط: مستوٍ، وفواصله ممتلئة. انقر عليه برفق، فالصوت الأجوف قد يعني بلاطة غير مثبّتة جيداً.'),
+            L('Fan and shower screen: the extractor fan runs, and the screen or door keeps the water in.',
+              'الشفاط وحاجز الدش: شفاط الهواء يعمل، والحاجز أو الباب يمنع خروج الماء.'),
+        ]},
+        {'id': 'rooms', 'h': L('Bedrooms, living rooms and stairs', 'غرف النوم والمعيشة والدرج'), 'items': [
+            L('Built-in wardrobes: doors aligned and running smoothly; shelves and rails fixed.',
+              'الخزائن المدمجة: الأبواب متناسقة وتتحرك بسلاسة، والرفوف والقضبان مثبّتة.'),
+            L('Stairs: no creaks; handrail and balustrade firm along their full length.',
+              'الدرج: بلا صرير، والدرابزين ثابت على طوله كله.'),
+            L('Sockets, TV and data points: the number and positions match your plans.',
+              'المقابس ونقاط التلفاز والإنترنت: عددها ومواضعها مطابقة للمخططات.'),
+            L('Finishes: everything matches your specification, from flooring to door handles.',
+              'التشطيبات: كل شيء مطابق للمواصفات المتفق عليها، من الأرضيات إلى مقابض الأبواب.'),
+        ]},
+    ],
+    'record_h2': L('How to record a snag so it gets fixed', 'كيف تسجّل الملاحظة لكي تُصلَح'),
+    'record': [
+        L('Say exactly where it is: the room, the wall or fitting, and the spot. For example: "Main bedroom, window '
+          'wall, left of the window".',
+          'حدّد مكانها بدقة: الغرفة، ثم الجدار أو القطعة، ثم الموضع. مثلاً: «غرفة النوم الرئيسية، جدار النافذة، '
+          'يسار النافذة».'),
+        L('Take two photos: a wide one that shows where, and a close one that shows the problem. Mark the problem '
+          'on the photo.',
+          'التقط صورتين: واحدة واسعة تُظهر المكان، وأخرى قريبة تُظهر العيب. ثم حدّد العيب على الصورة.'),
+        L('Describe the problem, not the fix: "Paint missing on the skirting board, 20 cm", not "Repaint".',
+          'صِف العيب لا طريقة إصلاحه: «دهان ناقص على الوزرة بطول 20 سم»، لا «أعِد الدهان».'),
+        L('Number every snag and send the whole list in writing. Keep a copy and note the date you sent it.',
+          'رقّم كل ملاحظة وأرسل القائمة كاملة كتابةً، واحتفظ بنسخة منها وبتاريخ إرسالها.'),
+        L('When the builder says a snag is fixed, check it again and photograph the result.',
+          'عندما يخبرك المطوّر أو المقاول بإصلاح ملاحظة، افحصها مجدداً وصوّر النتيجة.'),
+    ],
+    'app_kicker': L('Do it on your phone', 'افحص بهاتفك'),
+    'app_h2': L('Keep your snag list in Keyday', 'سجّل ملاحظاتك في Keyday'),
+    'app_p': L('Keyday is a snag list app for Android. Start a project from a house template and the rooms are '
+               'ready, from the entrance to the exterior. You can add or rename any room.',
+               'Keyday تطبيق أندرويد لتسجيل ملاحظات الفحص. ابدأ مشروعاً من قالب الفيلا فتجد الغرف جاهزة، من المدخل '
+               'إلى الواجهات الخارجية، ويمكنك إضافة أي غرفة أو تغيير اسمها.'),
+    'app_points': [
+        L('Log a snag with a photo in under 30 seconds, in the right room.',
+          'سجّل ملاحظة مع صورتها في أقل من 30 ثانية، في الغرفة الصحيحة.'),
+        L('Point at the problem with arrows, circles and text. Your original photo is never changed.',
+          'أشِر إلى العيب بسهم أو دائرة أو نص، ولا تتغير صورتك الأصلية أبداً.'),
+        L('Share a PDF report in 3 taps, with the date and time each photo was taken.',
+          'شارك تقرير PDF بثلاث نقرات، مع تاريخ التقاط كل صورة ووقته.'),
+        L('After the fixes, mark each snag resolved with an After photo and send a re-inspection report.',
+          'بعد الإصلاح، علِّم كل ملاحظة بأنها «مُعالَجة» مع صورة «بعد»، وأرسل تقرير إعادة الفحص.'),
+        L('Works offline, with no account.', 'يعمل دون اتصال وبلا حساب.'),
+    ],
+    'price': L('US$9.99, one-time purchase. Everything in the app is included.',
+               '9.99 دولار أمريكي تدفعها مرة واحدة، وكل ما في التطبيق مشمول.'),
+    'sample': L('See a sample report', 'اطّلع على نموذج تقرير'),
+    'note': L('This checklist is general guidance, not a professional survey. For a full inspection, hire a '
+              'qualified snagging inspector.',
+              'هذه القائمة إرشادات عامة، وليست فحصاً مهنياً. وللفحص الكامل، استعن بمهندس فحص مؤهل.'),
 }
 
 NOT_FOUND = {
