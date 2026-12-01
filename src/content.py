@@ -38,6 +38,11 @@ META = {
     'privacy_title': L('Privacy policy | Keyday', 'سياسة الخصوصية | Keyday'),
     'privacy_desc': L('How Keyday handles your information: fully offline, no account, no ads, no tracking.',
                       'كيف يتعامل Keyday مع معلوماتك: يعمل دون اتصال، بلا حساب ولا إعلانات ولا تتبع.'),
+    'contact_title': L('Contact and support | Keyday', 'التواصل والدعم | Keyday'),
+    'contact_desc': L('How to reach Keyday support by email, what to include so we can help quickly, and where '
+                      'refunds are handled.',
+                      'كيف تتواصل مع دعم Keyday بالبريد الإلكتروني، وما الذي ترسله لنساعدك بسرعة، ومن يتولى '
+                      'استرداد المبلغ.'),
     'og_alt': L('Keyday: walk the unit, send the report before you leave',
                 'Keyday: افحص الوحدة، وأرسل التقرير قبل أن تغادر'),
     'og_line': L('US$9.99 · one-time purchase · for Android', '9.99 دولار · شراء لمرة واحدة · لأندرويد'),
@@ -67,6 +72,7 @@ UI = {
     'footer_made': L('Keyday is made by Tadbir Labs.', 'Keyday من تطوير Tadbir Labs.'),
     'footer_privacy': L('Privacy policy', 'سياسة الخصوصية'),
     'footer_support': L('Support', 'الدعم'),
+    'footer_contact': L('Contact', 'تواصل معنا'),
     'footer_snagging': L('Snagging checklist', 'قائمة فحص المنزل الجديد'),
     'footer_tm': L('Google Play and the Google Play logo are trademarks of Google LLC.',
                    'Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC.'),
@@ -467,6 +473,38 @@ SNAG = {
     'note': L('This checklist is general guidance, not a professional survey. For a full inspection, hire a '
               'qualified snagging inspector.',
               'هذه القائمة إرشادات عامة، وليست فحصاً مهنياً. وللفحص الكامل، استعن بمهندس فحص مؤهل.'),
+}
+
+CONTACT = {
+    'h1': L('Contact and support', 'التواصل والدعم'),
+    'lead': L('Questions, problems, ideas or a report that looks wrong: email us. A person at Tadbir Labs, the '
+              'maker of Keyday, reads every message.',
+              'سؤال أو مشكلة أو فكرة، أو تقرير لا يظهر كما تتوقع: راسلنا. يقرأ كل رسالة شخص من فريق Tadbir Labs، '
+              'مطوّر Keyday.'),
+    'email_label': L('Email', 'البريد الإلكتروني'),
+    'include_h2': L('Help us help you faster', 'لنساعدك بشكل أسرع'),
+    'include': [
+        L('What you were doing, what you expected and what happened instead.',
+          'ما الذي كنت تفعله، وما الذي توقعته، وما الذي حدث بدلاً منه.'),
+        L('Your phone model and Android version.', 'طراز هاتفك وإصدار أندرويد.'),
+        L('The diagnostics file: in Keyday, open Settings, then Export diagnostics, and attach the file. It holds '
+          'the app version, phone model, counts, settings and recent error types, and no project names, clients, '
+          'addresses, notes or photos.',
+          'ملف التشخيص: في Keyday افتح الإعدادات ثم «تصدير ملف التشخيص»، وأرفق الملف. يحتوي على إصدار التطبيق وطراز '
+          'الهاتف والأعداد والإعدادات وأنواع الأخطاء الأخيرة، ولا يحتوي على أسماء المشاريع أو العملاء أو العناوين '
+          'أو الملاحظات أو الصور.'),
+        L('A screenshot, if it shows the problem. Please hide anything private about your clients first.',
+          'لقطة شاشة إن كانت توضّح المشكلة. يُرجى إخفاء أي بيانات خاصة بعملائك قبل إرسالها.'),
+    ],
+    'more_h2': L('Refunds and privacy', 'الاسترداد والخصوصية'),
+    'refund': L('You buy Keyday on Google Play, so refunds follow <a href="{refund_url}">Google Play\'s refund '
+                'policy</a>.',
+                'تشتري Keyday من Google Play، لذا يخضع استرداد المبلغ <a href="{refund_url}">لسياسة الاسترداد في '
+                'Google Play</a>.'),
+    'privacy': L('To ask about your data or to have something you sent us deleted, email us too. The '
+                 '<a href="{privacy_url}">privacy policy</a> explains what Keyday keeps and where.',
+                 'للسؤال عن بياناتك أو لحذف شيء أرسلته إلينا، راسلنا أيضاً. وتشرح <a href="{privacy_url}">سياسة '
+                 'الخصوصية</a> ما يحفظه Keyday وأين يحفظه.'),
 }
 
 NOT_FOUND = {
