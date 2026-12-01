@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
 BASE = 'https://keydayapp.com'
-LASTMOD = '2026-11-29'
+LASTMOD = '2026-12-01'
 LANGS = ('en', 'ar')
 
 
@@ -126,7 +126,8 @@ def img(key, alt, sizes, lazy=True, high=False, cls=''):
 # ---------- links ----------
 def page_url(lang, page):
     prefix = '/ar' if lang == 'ar' else ''
-    return prefix + {'home': '/', 'privacy': '/privacy/', 'snagging': '/snagging-checklist/'}[page]
+    return prefix + {'home': '/', 'privacy': '/privacy/', 'snagging': '/snagging-checklist/',
+                     'contact': '/contact/'}[page]
 
 
 def play_url(lang, place):
@@ -238,11 +239,12 @@ def footer(lang, page):
     u = C.UI
     tm = '<p class="tm">%s</p>' % e(T(u['footer_tm'], lang)) if C.LAUNCHED else ''
     return ('<footer class="site-foot"><div class="wrap"><p>%s</p><nav aria-label="%s">'
-            '<a href="%s">%s</a><a href="%s">%s</a><a href="mailto:%s">%s</a>'
+            '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="mailto:%s">%s</a>'
             '<a href="%s" hreflang="%s" lang="%s">%s</a></nav><p dir="ltr">&copy; 2026 Tadbir Labs</p>%s</div></footer>\n'
             % (e(T(u['footer_made'], lang)), e(T(u['foot_aria'], lang)),
                page_url(lang, 'snagging'), e(T(u['footer_snagging'], lang)),
-               page_url(lang, 'privacy'), e(T(u['footer_privacy'], lang)), C.SUPPORT_EMAIL,
+               page_url(lang, 'privacy'), e(T(u['footer_privacy'], lang)),
+               page_url(lang, 'contact'), e(T(u['footer_contact'], lang)), C.SUPPORT_EMAIL,
                e(T(u['footer_support'], lang)) + ' &middot; ' + C.SUPPORT_EMAIL,
                page_url(other, page), other, other, e(T(u['lang_other'], lang)), tm))
 
@@ -354,7 +356,7 @@ def home(lang):
                       e(launch_mailto(lang)), t(TS['cta']), t(TS['direct']), C.SUPPORT_EMAIL, C.SUPPORT_EMAIL,
                       t(TS['fine'] if left else TS['fine_gone']), page_url(lang, 'privacy'), t(TS['privacy'])))
     # faq
-    refund = ('https://support.google.com/googleplay/answer/2479637' + ('?hl=ar' if lang == 'ar' else '?hl=en'))
+    refund = refund_url(lang)
     qa = ''.join('<details><summary>%s</summary><p>%s</p></details>'
                  % (t(q), T(a, lang).format(refund_url=refund, email=C.SUPPORT_EMAIL)
                     if '<a ' in T(a, lang) else t(a)) for q, a in Q['items'])
@@ -412,6 +414,26 @@ def snagging(lang):
     return ''.join(out)
 
 
+def refund_url(lang):
+    return 'https://support.google.com/googleplay/answer/2479637' + ('?hl=ar' if lang == 'ar' else '?hl=en')
+
+
+def contact(lang):
+    """Contact and support: the email, what to send so we can help, refunds and privacy requests."""
+    K = C.CONTACT
+    t = lambda x: e(T(x, lang))
+    links = dict(refund_url=refund_url(lang), privacy_url=page_url(lang, 'privacy'))
+    body = ('<h1>%s</h1>\n<p class="lead">%s</p>\n'
+            '<p class="contact-email">%s: <a href="mailto:%s" dir="ltr">%s</a></p>\n'
+            '<h2>%s</h2>\n<ul>%s</ul>\n<h2>%s</h2>\n<p>%s</p>\n<p>%s</p>\n'
+            % (t(K['h1']), t(K['lead']), t(K['email_label']), C.SUPPORT_EMAIL, C.SUPPORT_EMAIL,
+               t(K['include_h2']), ''.join('<li>%s</li>' % t(x) for x in K['include']),
+               t(K['more_h2']), T(K['refund'], lang).format(**links), T(K['privacy'], lang).format(**links)))
+    return (head(lang, 'contact', T(C.META['contact_title'], lang), T(C.META['contact_desc'], lang))
+            + '<body>\n' + header(lang, 'contact') + '<main id="main" class="wrap legal">\n' + body + '</main>\n'
+            + footer(lang, 'contact') + '</body>\n</html>\n')
+
+
 def privacy(lang):
     body = open(os.path.join(SRC, 'privacy_%s.html' % lang), encoding='utf-8').read()
     return (head(lang, 'privacy', T(C.META['privacy_title'], lang), T(C.META['privacy_desc'], lang))
@@ -437,7 +459,7 @@ def not_found():
 
 def sitemap():
     rows = []
-    for page in ('home', 'snagging', 'privacy'):
+    for page in ('home', 'snagging', 'contact', 'privacy'):
         for lang in LANGS:
             alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, BASE + page_url(l, page))
                            for l in LANGS)
@@ -469,6 +491,7 @@ def main():
         write(prefix + 'index.html', home(lang))
         write(prefix + 'privacy/index.html', privacy(lang))
         write(prefix + 'snagging-checklist/index.html', snagging(lang))
+        write(prefix + 'contact/index.html', contact(lang))
     write('404.html', not_found())
     write('sitemap.xml', sitemap())
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)

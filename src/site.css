@@ -242,3 +242,6 @@ p{margin:0}
 .nf{min-height:60vh;display:grid;place-content:center;text-align:center;gap:28px;padding-block:80px}
 .nf .nf-h{font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem);margin-block-end:8px}
 .nf [lang=ar]{font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.75}
+.legal .lead{margin-block:14px 0}
+.contact-email{font-size:1.125rem;margin-block:22px 0;color:var(--ink)}
+.contact-email a{font-weight:600}
