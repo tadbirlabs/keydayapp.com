@@ -76,6 +76,8 @@ UI = {
     'play_alt': L('Get it on Google Play', 'احصل عليه من Google Play'),
     'see_how': L('See how it works', 'تعرّف على طريقة العمل'),
     'footer_made': L('Keyday is made by Tadbir Labs.', 'Keyday من تطوير Tadbir Labs.'),
+    'foot_guides': L('Free guides', 'أدلة مجانية'),
+    'foot_company': L('Company', 'الشركة'),
     'footer_privacy': L('Privacy policy', 'سياسة الخصوصية'),
     'footer_support': L('Support', 'الدعم'),
     'footer_contact': L('Contact', 'تواصل معنا'),
