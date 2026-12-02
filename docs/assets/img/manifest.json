@@ -3,7 +3,7 @@
   "img/shots/ar/builder.png": "736257d3ae316299b5af04eb93d3bd21796898e6f335bc38b698255d2815eaef",
   "img/shots/ar/issue.png": "47626b41206d33ccda7cc21d154755dfce24d69b810fbc4bb31fff8f524fcd29",
   "img/shots/ar/markup.png": "441e979e5606120f90af8d115636ca378efaf7cf16072b2ed044f8ae74874e7e",
-  "img/shots/ar/preview.png": "6696f90091438474f52d5818c515abed6eb8ca9be16ab44915f9858a7d60a01b",
+  "img/shots/ar/preview.png": "b2cac245af902a99fbea5b7167668f5a2454c0832958a31513fdd2e602774298",
   "img/shots/ar/project.png": "5ee37b3951fe72da720ffa962424ec396472054c107805c090f913e278454c13",
   "img/shots/en/builder.png": "062994fb948a621f3dc01f7d2952f76011ff7cab7cd50524ee79f9447e298170",
   "img/shots/en/issue.png": "e4dedea47c18bbc45643a2ebcfbda9360c4dfd44e3d105bd3448f9b246ece321",
@@ -12,7 +12,7 @@
   "img/shots/en/project.png": "66fd1a2c91b8202466f8dfb37a938ba9b386930061256559e2621c320242b4da",
   "launched": false,
   "og_text": "112599f736bf19c7e772b4e0fad93837649b4020f56260f172a8ae8771531b35",
-  "pdf/sample-report-ar.pdf": "0149cef75fdb03de5e37d7bf4634b4069c63e6cd031d095528619ab1a792f563",
+  "pdf/sample-report-ar.pdf": "1bfdc07091db055f0bb13be7c1fe526b173da91ef9728ca1f3c4c119ed4e1b0d",
   "pdf/sample-report-en.pdf": "193152da5d7d9cd99f61f0763b99dadf67f9790ee94a1a6c2a358f91ed465546"
  },
  "hero-ar": {
@@ -138,7 +138,7 @@
     960
    ]
   ],
-  "h": 1242,
+  "h": 1358,
   "w": 960
  },
  "pdf-cover-en": {
@@ -166,7 +166,7 @@
     960
    ]
   ],
-  "h": 1242,
+  "h": 1358,
   "w": 960
  },
  "pdf-issues-en": {
@@ -194,7 +194,7 @@
     960
    ]
   ],
-  "h": 1242,
+  "h": 1358,
   "w": 960
  },
  "pdf-summary-en": {

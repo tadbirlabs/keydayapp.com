@@ -34,7 +34,7 @@ PAGE_WIDTHS = (480, 960)
 SHOTS = {'hero': 'project', 'how1': 'issue', 'how2': 'markup', 'how3': 'preview'}
 # PDF page numbers (0-based) for each picture; set after looking at the sample reports.
 PAGES = {'en': {'pdf-cover': 0, 'pdf-summary': 1, 'pdf-issues': 12},
-         'ar': {'pdf-cover': 0, 'pdf-summary': 1, 'pdf-issues': 2}}
+         'ar': {'pdf-cover': 0, 'pdf-summary': 1, 'pdf-issues': 6}}
 BLUE = (23, 76, 99)
 
 

@@ -107,7 +107,7 @@ HERO = {
                   'تطبيق Keyday على هاتف أندرويد: فحص استلام بملاحظات مرتبة حسب الغرفة، لكل منها صورة وحالة'),
     'page_alt': L('A page of a Keyday PDF report: Before and After photos of a defect side by side, with its '
                   'priority and status',
-                  'صفحة من تقرير Keyday بصيغة PDF: صورتا «قبل» و«بعد» لعيب جنباً إلى جنب، مع الأولوية والحالة'),
+                  'صفحة من تقرير Keyday بصيغة PDF: عيبان في غرفة المعيشة، لكل منهما صورته والأولوية والحالة'),
 }
 
 HOW = {
@@ -205,7 +205,7 @@ REPORTS = {
         L('Too big for email? Make a smaller copy', 'التقرير كبير على البريد؟ أنشئ نسخة أصغر منه'),
     ],
     'download': L('Download the sample report', 'حمّل نموذج التقرير'),
-    'note': L('Made in Keyday 1.0 from a demo punch list. The address, client and company are made up.', 'أُنشئ في Keyday من المشروع النموذجي في التطبيق.'),
+    'note': L('Made in Keyday 1.0 from a demo punch list. The address, client and company are made up.', 'أُنشئ في Keyday 1.0 من قائمة عيوب تجريبية. العنوان والعميل والشركة أسماء غير حقيقية.'),
     'cover_alt': L('The cover of a Keyday report with the company logo, project and client',
                    'غلاف تقرير Keyday مع شعار الشركة والمشروع والعميل'),
     'summary_alt': L('The report summary: issue counts by room and status',
