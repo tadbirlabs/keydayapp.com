@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
 BASE = 'https://keydayapp.com'
-LASTMOD = '2026-12-01'
+LASTMOD = '2026-12-02'
 LANGS = ('en', 'ar')
 
 
@@ -51,7 +51,7 @@ def check_pairs(node, path='content'):
 
 
 for name in ('META', 'UI', 'HERO', 'HOW', 'FEATURES', 'REPORTS', 'RELIABLE', 'WHO', 'PRICING', 'FAQ', 'FINAL',
-             'NOT_FOUND', 'LAUNCH', 'SNAG'):
+             'NOT_FOUND', 'LAUNCH', 'SNAG', 'PUNCH'):
     check_pairs(getattr(C, name), name)
 
 e = html.escape
@@ -127,7 +127,7 @@ def img(key, alt, sizes, lazy=True, high=False, cls=''):
 def page_url(lang, page):
     prefix = '/ar' if lang == 'ar' else ''
     return prefix + {'home': '/', 'privacy': '/privacy/', 'snagging': '/snagging-checklist/',
-                     'contact': '/contact/'}[page]
+                     'punch': '/punch-list/', 'contact': '/contact/'}[page]
 
 
 def play_url(lang, place):
@@ -239,10 +239,11 @@ def footer(lang, page):
     u = C.UI
     tm = '<p class="tm">%s</p>' % e(T(u['footer_tm'], lang)) if C.LAUNCHED else ''
     return ('<footer class="site-foot"><div class="wrap"><p>%s</p><nav aria-label="%s">'
-            '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="mailto:%s">%s</a>'
+            '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="mailto:%s">%s</a>'
             '<a href="%s" hreflang="%s" lang="%s">%s</a></nav><p dir="ltr">&copy; 2026 Tadbir Labs</p>%s</div></footer>\n'
             % (e(T(u['footer_made'], lang)), e(T(u['foot_aria'], lang)),
                page_url(lang, 'snagging'), e(T(u['footer_snagging'], lang)),
+               page_url(lang, 'punch'), e(T(u['footer_punch'], lang)),
                page_url(lang, 'privacy'), e(T(u['footer_privacy'], lang)),
                page_url(lang, 'contact'), e(T(u['footer_contact'], lang)), C.SUPPORT_EMAIL,
                e(T(u['footer_support'], lang)) + ' &middot; ' + C.SUPPORT_EMAIL,
@@ -376,17 +377,22 @@ def home(lang):
     return ''.join(out)
 
 
-def snagging(lang):
-    """The free snagging checklist: general advice, then what Keyday does (proven lines only)."""
-    S = C.SNAG
+GUIDES = {'snagging': ('SNAG', 'snag', 'punch'), 'punch': ('PUNCH', 'punch', 'snagging')}
+
+
+def guide(lang, page):
+    """A free checklist page (UK snagging, US/AU punch list): general advice, then what Keyday does (proven lines
+    only), then a link to the other checklist."""
+    name, meta, other = GUIDES[page]
+    S = getattr(C, name)
     t = lambda x: e(T(x, lang))
 
     def labelled(x):
         label, sep, rest = T(x, lang).partition(': ')
         return '<strong>%s:</strong> %s' % (e(label), e(rest)) if sep else e(label)
 
-    out = [head(lang, 'snagging', T(C.META['snag_title'], lang), T(C.META['snag_desc'], lang)), '<body>\n',
-           header(lang, 'snagging'), '<main id="main" class="guide"><div class="wrap guide-wrap">\n']
+    out = [head(lang, page, T(C.META[meta + '_title'], lang), T(C.META[meta + '_desc'], lang)), '<body>\n',
+           header(lang, page), '<main id="main" class="guide"><div class="wrap guide-wrap">\n']
     out.append('<div class="guide-head"><p class="eyebrow">%s</p><h1>%s</h1><p class="lead">%s</p></div>\n'
                % (t(S['eyebrow']), t(S['h1']), t(S['lead'])))
     out.append('<section class="guide-sec" id="before"><h2>%s</h2><ul class="ticks">%s</ul></section>\n'
@@ -400,7 +406,7 @@ def snagging(lang):
                % (t(S['record_h2']), ''.join('<li>%s</li>' % t(x) for x in S['record'])))
     pdf, size_txt = sample_pdf(lang)
     cta = (('<a class="btn btn-primary" href="%s#launch">%s</a>' % (page_url(lang, 'home'), t(C.LAUNCH['hero_cta'])))
-           if offer_open() else get_app(lang, 'snagging'))
+           if offer_open() else get_app(lang, page))
     out.append('<section class="launch-card guide-app" id="keyday"><p class="kicker">%s</p><h2>%s</h2>'
                '<p class="lead">%s</p><ul class="ticks">%s</ul><p class="price-note"><strong>%s</strong></p>'
                '<div class="cta-row">%s<a class="btn btn-ghost" href="%s" download>%s%s (%s)</a></div></section>\n'
@@ -408,8 +414,9 @@ def snagging(lang):
                   ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(x)) for x in S['app_points']),
                   t(S['price']), cta, pdf, icon('download'), t(S['sample']), e(size_txt)))
     out.append('<p class="dl-note guide-note">%s</p>\n' % t(S['note']))
+    out.append('<p class="guide-see">%s</p>\n' % T(S['see_also'], lang).format(url=page_url(lang, other)))
     out.append('</div></main>\n')
-    out.append(footer(lang, 'snagging'))
+    out.append(footer(lang, page))
     out.append('</body>\n</html>\n')
     return ''.join(out)
 
@@ -459,7 +466,7 @@ def not_found():
 
 def sitemap():
     rows = []
-    for page in ('home', 'snagging', 'contact', 'privacy'):
+    for page in ('home', 'snagging', 'punch', 'contact', 'privacy'):
         for lang in LANGS:
             alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, BASE + page_url(l, page))
                            for l in LANGS)
@@ -490,7 +497,8 @@ def main():
         prefix = 'ar/' if lang == 'ar' else ''
         write(prefix + 'index.html', home(lang))
         write(prefix + 'privacy/index.html', privacy(lang))
-        write(prefix + 'snagging-checklist/index.html', snagging(lang))
+        write(prefix + 'snagging-checklist/index.html', guide(lang, 'snagging'))
+        write(prefix + 'punch-list/index.html', guide(lang, 'punch'))
         write(prefix + 'contact/index.html', contact(lang))
     write('404.html', not_found())
     write('sitemap.xml', sitemap())

@@ -212,7 +212,7 @@ p{margin:0}
 .glance b{display:block;color:var(--ink);margin-block-end:2px}
 .toc{columns:2;gap:24px;padding-inline-start:1.2em}
 @media (max-width:620px){.glance{grid-template-columns:1fr}.toc{columns:1}}
-/* guide pages (snagging checklist) */
+/* guide pages (snagging checklist, punch list) */
 .guide{padding-block:clamp(40px,6vw,72px) 80px}
 .guide-wrap{max-width:860px}
 .guide-head{margin-block-end:clamp(28px,4vw,44px)}
@@ -233,8 +233,9 @@ p{margin:0}
 .guide-app .ticks{margin-block:18px 20px}
 .guide-app .price-note{margin-block:0 22px}
 .guide-note{max-width:44em}
+.guide-see{max-width:44em;margin-block-start:16px}
 @media print{
-  .skip,.site-head,.site-foot,.guide-app{display:none}
+  .skip,.site-head,.site-foot,.guide-app,.guide-see{display:none}
   body{background:#fff}
   .guide{padding-block:0}
   .guide-sec{break-inside:avoid}
