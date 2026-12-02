@@ -120,13 +120,13 @@ HOW = {
                 'التقط صورة فتُنشأ الملاحظة في الغرفة الصحيحة. اختر عبارة جاهزة، وحدّد الأولوية والجهة '
                 'المسؤولة، ثم يفتح زر «حفظ والتالي» الكاميرا من جديد.'),
          'alt': L('The issue editor: two photos of a chipped floor tile with its title, ready phrases, room, trade and priority',
-                  'شاشة الملاحظة: صورة شرخ في الجدار مع العنوان والغرفة والتخصص والأولوية والحالة')},
+                  'شاشة الملاحظة: صورة تطبيل في بلاط الأرضية مع العنوان والعبارات الجاهزة والمنطقة والتخصص والأولوية')},
         {'t': L('Mark up', 'حدّد'),
          'p': L('Point at the problem with arrows, circles, boxes, freehand and text. Your original photo is never '
                 'changed.',
                 'أشِر إلى العيب بسهم أو دائرة أو مستطيل أو بالقلم أو بنص، ولا تتغير صورتك الأصلية أبداً.'),
          'alt': L('The mark-up editor: a red arrow and a "Crack" label drawn on a photo of a wall crack',
-                  'محرر العلامات: سهم ودائرة باللون الأحمر على صورة عيب')},
+                  'محرر العلامات: سهم أحمر وكلمة «شرخ» على صورة شرخ في الجدار')},
         {'t': L('Send', 'أرسل'),
          'p': L('Generate a PDF with your logo, grouped by room, trade or contractor, and share it by email or any '
                 'app.',
