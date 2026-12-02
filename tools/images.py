@@ -3,7 +3,7 @@
     python tools/images.py
 
 Inputs (committed):
-  src/img/shots/<lang>/{project,issue,markup,preview}.png   real app screens (1080 x 2400, emulator, demo-mode bar)
+  src/img/shots/<lang>/{project,issue,markup,preview}.png   real app screens (1080 wide, emulator, demo-mode bar)
   src/pdf/sample-report-<lang>.pdf                           the sample report Keyday made from its sample project
 Outputs (committed, under docs/):
   assets/img/<key>-<width>.webp + assets/img/manifest.json, sample-report PDFs, favicons, og-en.png, og-ar.png
@@ -33,7 +33,7 @@ SHOT_WIDTHS = (360, 720)
 PAGE_WIDTHS = (480, 960)
 SHOTS = {'hero': 'project', 'how1': 'issue', 'how2': 'markup', 'how3': 'preview'}
 # PDF page numbers (0-based) for each picture; set after looking at the sample reports.
-PAGES = {'en': {'pdf-cover': 0, 'pdf-summary': 1, 'pdf-issues': 2},
+PAGES = {'en': {'pdf-cover': 0, 'pdf-summary': 1, 'pdf-issues': 12},
          'ar': {'pdf-cover': 0, 'pdf-summary': 1, 'pdf-issues': 2}}
 BLUE = (23, 76, 99)
 
