@@ -237,17 +237,27 @@ def header(lang, page):
 def footer(lang, page):
     other = 'ar' if lang == 'en' else 'en'
     u = C.UI
-    tm = '<p class="tm">%s</p>' % e(T(u['footer_tm'], lang)) if C.LAUNCHED else ''
-    return ('<footer class="site-foot"><div class="wrap"><p>%s</p><nav aria-label="%s">'
-            '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="mailto:%s">%s</a>'
-            '<a href="%s" hreflang="%s" lang="%s">%s</a></nav><p dir="ltr">&copy; 2026 Tadbir Labs</p>%s</div></footer>\n'
-            % (e(T(u['footer_made'], lang)), e(T(u['foot_aria'], lang)),
-               page_url(lang, 'snagging'), e(T(u['footer_snagging'], lang)),
-               page_url(lang, 'punch'), e(T(u['footer_punch'], lang)),
-               page_url(lang, 'privacy'), e(T(u['footer_privacy'], lang)),
-               page_url(lang, 'contact'), e(T(u['footer_contact'], lang)), C.SUPPORT_EMAIL,
-               e(T(u['footer_support'], lang)) + ' &middot; ' + C.SUPPORT_EMAIL,
-               page_url(other, page), other, other, e(T(u['lang_other'], lang)), tm))
+    t = lambda x: e(T(x, lang))
+    tm = '<p class="tm">%s</p>' % t(u['footer_tm']) if C.LAUNCHED else ''
+
+    def col(key, links):
+        return ('<div class="foot-col"><p class="foot-h" id="foot-%s">%s</p><ul aria-labelledby="foot-%s">%s</ul></div>'
+                % (key, t(u['foot_' + key]), key, ''.join('<li><a href="%s">%s</a></li>' % (h, t(x)) for h, x in links)))
+    guides = col('guides', [(page_url(lang, 'snagging'), u['footer_snagging']),
+                            (page_url(lang, 'punch'), u['footer_punch'])])
+    company = col('company', [(page_url(lang, 'contact'), u['footer_contact']),
+                              (page_url(lang, 'privacy'), u['footer_privacy']),
+                              ('mailto:' + C.SUPPORT_EMAIL, u['footer_support'])])
+    return ('<footer class="site-foot"><div class="wrap">'
+            '<div class="foot-top"><div class="foot-about"><a class="brand" href="%s" dir="ltr">%s<span>Keyday</span></a>'
+            '<p>%s</p><p><a class="foot-mail" href="mailto:%s" dir="ltr">%s</a></p></div>'
+            '<nav class="foot-nav" aria-label="%s">%s%s</nav></div>'
+            '<div class="foot-bottom"><p dir="ltr">&copy; 2026 Tadbir Labs</p>'
+            '<a class="foot-lang" href="%s" hreflang="%s" lang="%s">%s%s</a></div>%s</div></footer>\n'
+            % (page_url(lang, 'home'), mark_svg(), t(u['footer_made']), C.SUPPORT_EMAIL, C.SUPPORT_EMAIL,
+               t(u['foot_aria']), guides, company,
+               page_url(other, page), other, other, icon('language'),
+               e(T(u['lang_other'], lang)), tm))
 
 
 # ---------- home ----------
@@ -317,7 +327,7 @@ def home(lang):
     points = ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(p)) for p in R['points'])
     out.append('<section class="band surface" id="reports"><div class="wrap split"><div>'
                '<p class="kicker">%s</p><h2>%s</h2><p class="lead" style="margin-block-start:16px">%s</p>'
-               '<ul class="ticks">%s</ul><a class="btn btn-primary" href="%s" download>%s%s (%s)</a>'
+               '<ul class="ticks">%s</ul><a class="btn btn-primary" href="%s" download>%s<span>%s <span class="btn-meta">(%s)</span></span></a>'
                '<p class="dl-note">%s</p></div><div class="papers">'
                '<figure class="p1">%s</figure><figure class="p2">%s</figure></div></div></section>\n'
                % (t(R['kicker']), t(R['h2']), t(R['lead']), points, pdf, icon('download'), t(R['download']),
@@ -409,7 +419,7 @@ def guide(lang, page):
            if offer_open() else get_app(lang, page))
     out.append('<section class="launch-card guide-app" id="keyday"><p class="kicker">%s</p><h2>%s</h2>'
                '<p class="lead">%s</p><ul class="ticks">%s</ul><p class="price-note"><strong>%s</strong></p>'
-               '<div class="cta-row">%s<a class="btn btn-ghost" href="%s" download>%s%s (%s)</a></div></section>\n'
+               '<div class="cta-row">%s<a class="btn btn-ghost" href="%s" download>%s<span>%s <span class="btn-meta">(%s)</span></span></a></div></section>\n'
                % (t(S['app_kicker']), t(S['app_h2']), t(S['app_p']),
                   ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(x)) for x in S['app_points']),
                   t(S['price']), cta, pdf, icon('download'), t(S['sample']), e(size_txt)))
