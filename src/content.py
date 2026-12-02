@@ -102,7 +102,7 @@ HERO = {
               L('No account', 'بلا حساب'),
               L('No ads or tracking', 'بلا إعلانات ولا تتبع'),
               L('Backup and restore', 'نسخ احتياطي واستعادة')],
-    'shot_alt': L('Keyday on an Android phone: a handover inspection with issues grouped by room, each with a photo '
+    'shot_alt': L('Keyday on an Android phone: a new-home inspection with issues grouped by room, each with a photo '
                   'and its status',
                   'تطبيق Keyday على هاتف أندرويد: فحص استلام بملاحظات مرتبة حسب الغرفة، لكل منها صورة وحالة'),
     'page_alt': L('A page of a Keyday PDF report: Before and After photos of a defect side by side, with its '
@@ -119,13 +119,13 @@ HOW = {
                 'who fixes it, and Save & next opens the camera again.',
                 'التقط صورة فتُنشأ الملاحظة في الغرفة الصحيحة. اختر عبارة جاهزة، وحدّد الأولوية والجهة '
                 'المسؤولة، ثم يفتح زر «حفظ والتالي» الكاميرا من جديد.'),
-         'alt': L('The issue editor: a photo of a wall crack with its title, room, trade, priority and status',
+         'alt': L('The issue editor: two photos of a chipped floor tile with its title, ready phrases, room, trade and priority',
                   'شاشة الملاحظة: صورة شرخ في الجدار مع العنوان والغرفة والتخصص والأولوية والحالة')},
         {'t': L('Mark up', 'حدّد'),
          'p': L('Point at the problem with arrows, circles, boxes, freehand and text. Your original photo is never '
                 'changed.',
                 'أشِر إلى العيب بسهم أو دائرة أو مستطيل أو بالقلم أو بنص، ولا تتغير صورتك الأصلية أبداً.'),
-         'alt': L('The mark-up editor: a red arrow and circle drawn on a photo of a defect',
+         'alt': L('The mark-up editor: a red arrow and a "Crack" label drawn on a photo of a wall crack',
                   'محرر العلامات: سهم ودائرة باللون الأحمر على صورة عيب')},
         {'t': L('Send', 'أرسل'),
          'p': L('Generate a PDF with your logo, grouped by room, trade or contractor, and share it by email or any '
@@ -205,7 +205,7 @@ REPORTS = {
         L('Too big for email? Make a smaller copy', 'التقرير كبير على البريد؟ أنشئ نسخة أصغر منه'),
     ],
     'download': L('Download the sample report', 'حمّل نموذج التقرير'),
-    'note': L('Made in Keyday from the app\'s sample project.', 'أُنشئ في Keyday من المشروع النموذجي في التطبيق.'),
+    'note': L('Made in Keyday 1.0 from a demo punch list. The address, client and company are made up.', 'أُنشئ في Keyday من المشروع النموذجي في التطبيق.'),
     'cover_alt': L('The cover of a Keyday report with the company logo, project and client',
                    'غلاف تقرير Keyday مع شعار الشركة والمشروع والعميل'),
     'summary_alt': L('The report summary: issue counts by room and status',
