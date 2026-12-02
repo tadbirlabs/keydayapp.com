@@ -52,6 +52,12 @@ META = {
                    'and how to report snags so your builder fixes them.',
                    'قائمة مجانية لفحص المنزل الجديد قبل الاستلام، غرفة غرفة: ما الذي تفحصه في الخارج والداخل، '
                    'وكيف تسجّل الملاحظات ليصلحها المطوّر أو المقاول.'),
+    'punch_title': L('New construction punch list: final walkthrough | Keyday',
+                     'قائمة الجولة النهائية قبل استلام المنزل الجديد | Keyday'),
+    'punch_desc': L('A free punch list for the final walkthrough of a new home: what to check outside, room by room '
+                    'and in the systems, and how to write items your builder will fix.',
+                    'قائمة مجانية للجولة النهائية قبل استلام منزل جديد: ما الذي تفحصه في الخارج وفي كل غرفة وفي '
+                    'الأنظمة، وكيف تكتب الملاحظات ليصلحها المقاول.'),
 }
 
 UI = {
@@ -74,6 +80,7 @@ UI = {
     'footer_support': L('Support', 'الدعم'),
     'footer_contact': L('Contact', 'تواصل معنا'),
     'footer_snagging': L('Snagging checklist', 'قائمة فحص المنزل الجديد'),
+    'footer_punch': L('Punch list checklist', 'قائمة الجولة النهائية'),
     'footer_tm': L('Google Play and the Google Play logo are trademarks of Google LLC.',
                    'Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC.'),
     'back_home': L('Back to the home page', 'العودة إلى الصفحة الرئيسية'),
@@ -473,6 +480,172 @@ SNAG = {
     'note': L('This checklist is general guidance, not a professional survey. For a full inspection, hire a '
               'qualified snagging inspector.',
               'هذه القائمة إرشادات عامة، وليست فحصاً مهنياً. وللفحص الكامل، استعن بمهندس فحص مؤهل.'),
+    'see_also': L('Buying in the US or Australia? See the <a href="{url}">punch list for the final walkthrough</a>.',
+                  'تشتري في الولايات المتحدة أو أستراليا؟ اطّلع على <a href="{url}">قائمة الجولة النهائية قبل '
+                  'الاستلام</a>.'),
+}
+
+# /punch-list/: the same kind of free guide in US words ("punch list", "final walkthrough"), also naming the
+# Australian practical completion inspection. General building advice in our own words, hedged where practice
+# differs by builder or state; the app lines reuse claims already proven above.
+PUNCH = {
+    'eyebrow': L('Free checklist', 'قائمة مجانية'),
+    'h1': L('New construction punch list: your final walkthrough checklist',
+            'قائمة الجولة النهائية قبل استلام المنزل الجديد'),
+    'lead': L('Use this punch list on the final walkthrough of a newly built home, before closing or handover. '
+              'Check each area in turn, photograph every item, and give your builder one clear written list. In '
+              'Australia, the same check is often called the practical completion inspection (PCI) or handover '
+              'inspection.',
+              'استخدم هذه القائمة في الجولة النهائية على منزل جديد البناء، قبل توقيع الاستلام. افحص كل جزء بدوره، '
+              'وصوّر كل ملاحظة، ثم سلّم المقاول قائمة واحدة واضحة ومكتوبة. وفي أستراليا يُسمّى هذا الفحص غالباً '
+              'فحص الإنجاز العملي (PCI) أو فحص التسليم.'),
+    'before_h2': L('Before the walkthrough', 'قبل الجولة'),
+    'before': [
+        L('Ask for the walkthrough in daylight, with the power and water on, and allow at least two hours.',
+          'اطلب أن تكون الجولة في وضح النهار، والكهرباء والماء موصولان، وخصّص لها ساعتين على الأقل.'),
+        L('Bring a flashlight, a plug-in outlet tester, a phone charger and a roll of painter\'s tape. Ask your '
+          'builder before you put tape on anything.',
+          'أحضر مصباحاً يدوياً، وجهازاً صغيراً لاختبار المقابس، وشاحناً لهاتفك، وبكرة شريط لاصق للدهان. واستأذن '
+          'المقاول قبل أن تلصق الشريط على أي شيء.'),
+        L('Have your contract, plans and selections sheet with you, so you can check that what was built is what '
+          'you chose.',
+          'احمل معك العقد والمخططات وقائمة المواصفات التي اخترتها، لتتأكد أن ما بُني هو ما اخترته.'),
+        L('Read the builder\'s warranty: it says what is covered, for how long, and how to report problems. Many '
+          'builders also offer a walkthrough before the first year ends.',
+          'اقرأ ضمان المقاول: فيه ما يشمله ومدته وطريقة الإبلاغ عن المشكلات. ويعرض كثير من المقاولين أيضاً '
+          'جولة فحص قبل نهاية السنة الأولى.'),
+    ],
+    # Each item is "Label: what to look for"; build.py sets the label in bold.
+    'sections': [
+        {'id': 'exterior', 'h': L('Exterior, yard and garage', 'الواجهات والفناء والمرآب'), 'items': [
+            L('Siding, brick and stucco: no cracks, gaps, dents or missing caulk around windows and doors.',
+              'الواجهات والطوب والملاط الخارجي: لا شروخ ولا فراغات ولا انبعاجات، ولا مانع تسرّب ناقص حول '
+              'النوافذ والأبواب.'),
+            L('Roof and gutters: from the ground, no damaged or missing shingles; gutters fixed, joined and '
+              'draining away from the house.',
+              'السقف والمزاريب: من الأرض، لا ألواح سقف تالفة أو ناقصة، والمزاريب مثبّتة ومتصلة وتصرف الماء بعيداً '
+              'عن المنزل.'),
+            L('Grading and drainage: the ground slopes away from the foundation, with no low spots where water can '
+              'pool.',
+              'ميل الأرض والتصريف: تنحدر الأرض بعيداً عن الأساسات، ولا منخفضات يتجمّع فيها الماء.'),
+            L('Driveway, walks and patio: no wide cracks, chips or uneven slabs.',
+              'مدخل السيارات والممرات والفناء: لا شروخ واسعة ولا كسور ولا بلاطات غير مستوية.'),
+            L('Garage door: opens and closes smoothly, and reverses when something breaks the sensor beam.',
+              'باب المرآب: يُفتح ويُغلق بسلاسة، ويعود للارتفاع إذا قطع شيء شعاع الحساس.'),
+            L('Outdoor faucets, lights and outlets: all fitted and working.',
+              'الصنابير والإنارة والمقابس الخارجية: كلها مركّبة وتعمل.'),
+        ]},
+        {'id': 'interior', 'h': L('In every room', 'في كل غرفة'), 'items': [
+            L('Drywall and paint: no nail pops, cracks, dents, visible seams or missed spots. Shine a flashlight '
+              'along the wall to show them.',
+              'الجدران الجبسية والدهان: لا رؤوس مسامير بارزة ولا شروخ ولا انبعاجات ولا فواصل ظاهرة ولا مواضع بلا '
+              'دهان. سلّط المصباح موازياً للجدار لتظهر.'),
+            L('Floors: no scratches, gaps, squeaks or lifting edges; carpet seams tight and tiles not cracked.',
+              'الأرضيات: بلا خدوش ولا فراغات ولا صرير ولا أطراف مرتفعة، ووصلات السجاد محكمة والبلاط غير مشروخ.'),
+            L('Doors and hardware: doors swing and latch without sticking, stops are fitted, and every lock has its '
+              'key.',
+              'الأبواب وملحقاتها: تُفتح وتنغلق دون احتكاك، ومصدّات الأبواب مركّبة، ولكل قفل مفتاحه.'),
+            L('Windows and screens: open, close and lock; no scratched glass or torn screens.',
+              'النوافذ وشبك الحشرات: تُفتح وتُغلق وتُقفل، والزجاج بلا خدوش، والشبك غير ممزّق.'),
+            L('Baseboards and trim: tight to the wall and floor, with nail holes filled and joints caulked.',
+              'الوزرات والحواف: ملاصقة للجدار والأرضية، وثقوب المسامير معبّأة، والوصلات معزولة.'),
+            L('Outlets and switches: test each outlet with the tester, and check that every switch works its '
+              'light or outlet.',
+              'المقابس والمفاتيح: اختبر كل مقبس بجهاز الاختبار، وتأكد أن كل مفتاح يشغّل الإنارة أو المقبس الخاص به.'),
+            L('Heating and cooling vents: air flows from every vent, and returns are not blocked.',
+              'فتحات التدفئة والتكييف: يخرج الهواء من كل فتحة، وفتحات سحب الهواء غير مسدودة.'),
+            L('Smoke and carbon monoxide alarms: fitted where your plans show them. Press each test button.',
+              'أجهزة إنذار الدخان وأول أكسيد الكربون: مركّبة حيث تُظهرها المخططات. اضغط زر الاختبار في كل جهاز.'),
+        ]},
+        {'id': 'kitchen', 'h': L('Kitchen and laundry', 'المطبخ وغرفة الغسيل'), 'items': [
+            L('Cabinets and drawers: aligned, open fully, soft-close where specified, and no chips or scratches.',
+              'الخزائن والأدراج: متناسقة وتُفتح بالكامل، والإغلاق الهادئ يعمل حيث نصّت المواصفات، وبلا كسور ولا '
+              'خدوش.'),
+            L('Countertops: no chips or cracks, tight seams, and caulked along the backsplash.',
+              'أسطح العمل: بلا كسور ولا شروخ، ووصلاتها محكمة، ومعزولة عند الجدار الخلفي.'),
+            L('Appliances: run each one, including the dishwasher, disposal and range hood.',
+              'الأجهزة: شغّل كل جهاز، ومنها غسالة الصحون وطاحونة الفضلات وشفاط المطبخ.'),
+            L('Sink and faucet: hot and cold on the correct sides, good pressure, and no leaks under the sink after '
+              'a minute of running water.',
+              'الحوض والصنبور: الساخن والبارد في جهتيهما الصحيحتين، والضغط جيد، ولا تسريب تحت الحوض بعد تشغيل الماء '
+              'دقيقة.'),
+            L('GFCI outlets near water: press TEST and the power goes off, press RESET and it comes back.',
+              'المقابس المحمية قرب الماء (GFCI): اضغط TEST فتنقطع الكهرباء، ثم RESET فتعود.'),
+            L('Laundry: water and drain hookups in place, a dryer vent that leads outside, and no leaks.',
+              'غرفة الغسيل: توصيلات المياه والصرف موجودة، وفتحة تهوية المجفف تخرج إلى الخارج، ولا تسريب.'),
+        ]},
+        {'id': 'bathrooms', 'h': L('Bathrooms', 'الحمامات'), 'items': [
+            L('Tub, shower and vanity: no chips, cracks or scratches; caulk is neat and unbroken.',
+              'حوض الاستحمام والدش والمغسلة: بلا كسور ولا شروخ ولا خدوش، ومانع التسرّب نظيف ومتصل.'),
+            L('Faucets and shower: good pressure, hot water arrives, and nothing drips.',
+              'الصنابير والدش: ضغط جيد، ويصل الماء الساخن، ولا تنقيط.'),
+            L('Drains and toilets: water clears quickly, toilets flush fully and refill, and the toilet does not '
+              'rock.',
+              'الصرف والمراحيض: ينصرف الماء بسرعة، والسيفون يعمل جيداً ويمتلئ الخزان، والمرحاض ثابت لا يتأرجح.'),
+            L('Tile and grout: even tiles, full grout lines, no cracked or hollow-sounding tiles.',
+              'البلاط والفواصل: بلاط مستوٍ وفواصل ممتلئة، بلا بلاط مشروخ ولا بلاط يصدر صوتاً أجوف.'),
+            L('Exhaust fan and mirrors: the fan runs and vents, and mirrors and towel bars are fixed firmly.',
+              'شفاط الهواء والمرايا: الشفاط يعمل ويسحب الهواء، والمرايا وحوامل المناشف مثبّتة جيداً.'),
+        ]},
+        {'id': 'systems', 'h': L('Systems and utilities', 'الأنظمة والمرافق'), 'items': [
+            L('Heating and air conditioning: both run from the thermostat, and the filter is clean.',
+              'التدفئة والتكييف: يعملان من منظّم الحرارة، والفلتر نظيف.'),
+            L('Water heater: installed, with hot water reaching the farthest faucet in a reasonable time.',
+              'سخان الماء: مركّب، ويصل الماء الساخن إلى أبعد صنبور في وقت معقول.'),
+            L('Electrical panel: every breaker is labeled.', 'لوحة الكهرباء: كل قاطع عليه اسم واضح.'),
+            L('Attic and crawl space: from the hatch only, insulation is in place and there are no signs of water. '
+              'Do not walk on the attic joists.',
+              'العلية والفراغ تحت المنزل: من فتحة الدخول فقط، العزل في مكانه ولا آثار للماء. ولا تمشِ على عوارض '
+              'العلية.'),
+            L('Manuals and keys: you have the appliance manuals, warranty papers, garage remotes and every key.',
+              'الأدلة والمفاتيح: استلمت أدلة الأجهزة وأوراق الضمان وأجهزة التحكم بباب المرآب وكل المفاتيح.'),
+        ]},
+    ],
+    'record_h2': L('How to write a punch list your builder will act on',
+                   'كيف تكتب قائمة يعمل بها المقاول'),
+    'record': [
+        L('Give each item one line, with the room and the exact spot. For example: "Primary bedroom, closet door, '
+          'top hinge".',
+          'اجعل لكل ملاحظة سطراً واحداً، مع الغرفة والموضع بدقة. مثلاً: «غرفة النوم الرئيسية، باب الخزانة، '
+          'المفصّلة العليا».'),
+        L('Take a wide photo that shows where, and a close photo that shows the problem. Mark the problem on the '
+          'photo.',
+          'التقط صورة واسعة تُظهر المكان، وأخرى قريبة تُظهر العيب، ثم حدّد العيب على الصورة.'),
+        L('Describe what is wrong, not how to fix it: "Nail pop on ceiling above the stairs", not "Repair ceiling".',
+          'صِف الخلل لا طريقة إصلاحه: «رأس مسمار بارز في السقف فوق الدرج»، لا «أصلِح السقف».'),
+        L('Number the items and send the list to your builder in writing before closing. Keep a copy with the date.',
+          'رقّم الملاحظات وأرسل القائمة إلى المقاول كتابةً قبل توقيع الاستلام، واحتفظ بنسخة مؤرّخة.'),
+        L('Walk the list again when the builder says the work is done, and photograph each fix.',
+          'راجع القائمة مرة أخرى عندما يخبرك المقاول بانتهاء العمل، وصوّر كل إصلاح.'),
+    ],
+    'app_kicker': L('Do it on your phone', 'افحص بهاتفك'),
+    'app_h2': L('Keep your punch list in Keyday', 'سجّل قائمتك في Keyday'),
+    'app_p': L('Keyday is a punch list app for Android. Start a project from a house template and the rooms are '
+               'ready, from the entrance to the exterior. You can add or rename any room.',
+               'Keyday تطبيق أندرويد لتسجيل ملاحظات الفحص. ابدأ مشروعاً من قالب الفيلا فتجد الغرف جاهزة، من المدخل '
+               'إلى الواجهات الخارجية، ويمكنك إضافة أي غرفة أو تغيير اسمها.'),
+    'app_points': [
+        L('Log a punch item with a photo in under 30 seconds, in the right room.',
+          'سجّل ملاحظة مع صورتها في أقل من 30 ثانية، في الغرفة الصحيحة.'),
+        L('Point at the problem with arrows, circles and text. Your original photo is never changed.',
+          'أشِر إلى العيب بسهم أو دائرة أو نص، ولا تتغير صورتك الأصلية أبداً.'),
+        L('Share a PDF report in 3 taps, on Letter or A4, with the date and time each photo was taken.',
+          'شارك تقرير PDF بثلاث نقرات، بمقاس Letter أو A4، مع تاريخ التقاط كل صورة ووقته.'),
+        L('Call the items punch items, snags, defects or issues in the report.',
+          'سمِّ البنود في التقرير ملاحظات أو عيوباً أو عيوب تشطيب.'),
+        L('After the fixes, mark each item resolved with an After photo and send a re-inspection report.',
+          'بعد الإصلاح، علِّم كل ملاحظة بأنها «مُعالَجة» مع صورة «بعد»، وأرسل تقرير إعادة الفحص.'),
+        L('Works offline, with no account.', 'يعمل دون اتصال وبلا حساب.'),
+    ],
+    'price': L('US$9.99, one-time purchase. Everything in the app is included.',
+               '9.99 دولار أمريكي تدفعها مرة واحدة، وكل ما في التطبيق مشمول.'),
+    'sample': L('See a sample report', 'اطّلع على نموذج تقرير'),
+    'note': L('This checklist is general guidance, not a professional inspection, and builders\' warranties differ. '
+              'For a full inspection, hire a licensed home inspector.',
+              'هذه القائمة إرشادات عامة، وليست فحصاً مهنياً، وتختلف ضمانات المقاولين من واحد لآخر. وللفحص الكامل، '
+              'استعن بمفتش عقارات مرخّص.'),
+    'see_also': L('Buying a new build in the UK? See the <a href="{url}">snagging checklist</a>.',
+                  'تشتري منزلاً جديداً في المملكة المتحدة؟ اطّلع على <a href="{url}">قائمة فحص المنزل الجديد</a>.'),
 }
 
 CONTACT = {
