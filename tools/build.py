@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
 BASE = 'https://keydayapp.com'
-LASTMOD = '2026-12-02'
+LASTMOD = '2026-12-23'
 LANGS = ('en', 'ar')
 
 
@@ -265,7 +265,7 @@ def jsonld_home(lang):
     org = {'@type': 'Organization', '@id': BASE + '/#org', 'name': 'Tadbir Labs', 'url': 'https://tadbirlabs.net/',
            'email': C.SUPPORT_EMAIL}
     app = {'@type': 'SoftwareApplication', '@id': BASE + '/#app', 'name': 'Keyday',
-           'operatingSystem': 'Android 8.0 or later', 'applicationCategory': 'BusinessApplication',
+           'operatingSystem': 'iOS, Android', 'applicationCategory': 'BusinessApplication',
            'description': T(C.META['home_desc'], lang), 'url': BASE + page_url(lang, 'home'),
            'inLanguage': ['en', 'ar'], 'publisher': {'@id': BASE + '/#org'},
            'offers': {'@type': 'Offer', 'price': C.PRICE_USD, 'priceCurrency': 'USD'},
@@ -368,8 +368,9 @@ def home(lang):
                       t(TS['fine'] if left else TS['fine_gone']), page_url(lang, 'privacy'), t(TS['privacy'])))
     # faq
     refund = refund_url(lang)
+    apple_refund = apple_refund_url(lang)
     qa = ''.join('<details><summary>%s</summary><p>%s</p></details>'
-                 % (t(q), T(a, lang).format(refund_url=refund, email=C.SUPPORT_EMAIL)
+                 % (t(q), T(a, lang).format(refund_url=refund, apple_refund_url=apple_refund, email=C.SUPPORT_EMAIL)
                     if '<a ' in T(a, lang) else t(a)) for q, a in Q['items'])
     out.append('<section class="band" id="faq"><div class="wrap"><div class="head center">'
                '<p class="kicker">%s</p><h2>%s</h2></div><div class="faq">%s</div></div></section>\n'
@@ -435,11 +436,16 @@ def refund_url(lang):
     return 'https://support.google.com/googleplay/answer/2479637' + ('?hl=ar' if lang == 'ar' else '?hl=en')
 
 
+def apple_refund_url(lang):
+    return 'https://support.apple.com/ar-ae/118223' if lang == 'ar' else 'https://support.apple.com/en-us/118223'
+
+
 def contact(lang):
     """Contact and support: the email, what to send so we can help, refunds and privacy requests."""
     K = C.CONTACT
     t = lambda x: e(T(x, lang))
-    links = dict(refund_url=refund_url(lang), privacy_url=page_url(lang, 'privacy'))
+    links = dict(refund_url=refund_url(lang), apple_refund_url=apple_refund_url(lang),
+                 privacy_url=page_url(lang, 'privacy'))
     body = ('<h1>%s</h1>\n<p class="lead">%s</p>\n'
             '<p class="contact-email">%s: <a href="mailto:%s" dir="ltr">%s</a></p>\n'
             '<h2>%s</h2>\n<ul>%s</ul>\n<h2>%s</h2>\n<p>%s</p>\n<p>%s</p>\n'
