@@ -9,10 +9,10 @@ complete second language, never a lesser copy.
   store/STORE.md) and test-backed lines only. Never promise "no subscription ever", "no in-app purchases" or
   "never uses the internet" (a paid cloud add-on may come later). The name is "Keyday", never "KeyDay".
 - English and Arabic stay in step: every string lives in `src/content.py` as `L(en, ar)`; the privacy pages are
-  edited together (same sections, same facts, same date and version).
+  edited together (same sections, same facts, same date and version). Arabic spelling: always `مسئول` / `مسئولة` / `المسئولية`, never `مسؤول`.
 - Privacy: no cookies, analytics, trackers, third-party fonts, scripts, embeds or images. Fonts are the app's own
   IBM Plex files (SIL OFL 1.1, lossless WOFF2, never subset: "Plex" is a Reserved Font Name).
-- The privacy policy is the Play Store policy URL (https://keydayapp.com/privacy/). A change to it means a new
+- The privacy policy is the App Store and Play Store policy URL (https://keydayapp.com/privacy/). A change to it means a new
   version line and date in both languages.
 - Accessibility: WCAG 2.2 AA (contrast 4.5:1 for text, headings in order, alt text, visible focus, reduced motion).
 
