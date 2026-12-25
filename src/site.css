@@ -77,6 +77,14 @@ p{margin:0}
 .hero h1{max-width:13em}
 .hero .lead{margin-block:22px 30px}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+/* official store badges: equal height, a quarter of it clear around each (Apple's rule); Google's file has 41 px of
+   clear space around a 168 px badge, taken back here with a negative margin */
+.stores{--b:52px;display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--b)*.3);margin-block-end:18px}
+.stores a{display:block;border-radius:8px}
+.stores img{height:var(--b);width:auto;max-width:none}
+.stores .play img{height:calc(var(--b)*250/168);margin:calc(var(--b)*-41/168)}
+@media (max-width:420px){.stores{--b:46px}.guide-app .stores{--b:40px}}
+@media (max-width:359px){.stores{--b:40px}}
 .price-note{margin-block-start:16px;color:var(--muted);font-size:.96875rem}
 .price-note strong{color:var(--ink)}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;padding:0;color:var(--muted);font-size:.9375rem}
@@ -167,6 +175,7 @@ p{margin:0}
 .price-card .local{color:var(--soft);font-size:.9375rem}
 .price-card .ticks{text-align:start;max-width:330px;margin-inline:auto}
 .price-card .line{font-weight:600;margin-block-end:22px}
+.price-card .btn{padding-inline:16px}   /* both store buttons fit on one line */
 
 /* faq */
 .faq{max-width:820px;margin-inline:auto}
