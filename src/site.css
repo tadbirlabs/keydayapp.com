@@ -53,7 +53,7 @@ p{margin:0}
 .lang-link{font-weight:600}
 .nav .lang-link:lang(ar){font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 @media (max-width:860px){.nav .sec{display:none}}
-@media (max-width:480px){.nav .btn .pre{display:none}}
+@media (max-width:560px){.nav .btn .pre{display:none}}
 @media (max-width:400px){.site-head .wrap{gap:10px}.brand{font-size:1.2rem}.brand svg{width:26px;height:26px}.nav a:not(.btn){padding:10px 8px}.nav .btn{margin-inline-start:2px;padding:8px 12px}}
 @media (max-width:340px){.site-head .wrap{gap:6px;padding-inline:14px}.brand{gap:7px}.nav{gap:2px}.nav a:not(.btn){padding:10px 6px}.nav .btn{padding:8px 10px;font-size:.875rem}}
 
