@@ -25,9 +25,10 @@ python tools/check.py    # the gate: rebuilds, then checks links, headings, imag
 
 `docs/` is committed. `tools/check.py` fails if it differs from a fresh build.
 
-## Launch day
+## Stores
 
-Set `LAUNCHED = True` in `src/content.py` once Keyday is live in Google Play production, put Google's official
-"Get it on Google Play" badges in `src/img/play-badge-en.png` and `src/img/play-badge-ar.png`, then run the three
-commands. Update `LASTMOD` in `tools/build.py` whenever the words change. The badge links carry `utm_source=keydayapp.com`, so Play Console's acquisition reports show the
-installs that came from the site.
+Keyday is live on Google Play, so every main button leads there. Set `APP_STORE_LIVE = True` in `src/content.py`
+once Keyday is publicly live on the App Store: the App Store buttons appear and the "iPhone is coming soon" lines and
+email button go away. Then run the three commands (the share images change too). Update `LASTMOD` in `tools/build.py`
+whenever the words change. The Google Play links carry `utm_source=keydayapp.com`, so Play Console's acquisition
+reports show the installs that came from the site.

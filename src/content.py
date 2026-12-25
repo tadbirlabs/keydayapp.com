@@ -14,39 +14,46 @@ PRICE_USD = '11.99'
 SUPPORT_EMAIL = 'support@keydayapp.com'
 PLAY_ID = 'com.tadbirlabs.keyday'
 APP_STORE_ID = '6842147290'
-# Flip to True once Keyday is publicly live on the App Store and Google Play.
-LAUNCHED = False
-# Launch offer: people email us, we tell them at launch, and the first 20 get a promo code.
-# It disappears automatically when LAUNCHED is True.
-LAUNCH_OFFER_OPEN = True
-PROMO_CODES_LEFT = True
+# Keyday is live on Google Play. Flip this to True once it is publicly live on the App Store too: the site then
+# offers both stores, and the "iPhone is coming soon" lines and email button disappear.
+APP_STORE_LIVE = False
 
 
 def L(en, ar):
     return {'en': en, 'ar': ar}
 
 
+def S(android_only, both):
+    """Words that depend on the App Store: before Keyday is out on iPhone, and after."""
+    return both if APP_STORE_LIVE else android_only
+
+
 META = {
     'home_title': L('Keyday: Punch List & Snagging App with PDF Reports',
                     'Keyday | تطبيق فحص العقارات وتقارير الاستلام بصيغة PDF'),
-    'home_desc': L('Punch list, snagging and handover inspection app for iPhone and Android. Mark up photos, '
-                   'compare Before & After, send branded PDFs offline. US$11.99.',
-                   'تطبيق فحص العقارات وقوائم الملاحظات للآيفون وأندرويد. وضّح الصور، قارن قبل وبعد، '
-                   'وأرسل تقرير PDF بشعار شركتك دون اتصال. 11.99 دولار.'),
+    'home_desc': S(L('Punch list, snagging and handover inspection app for Android. Mark up photos, compare '
+                     'Before & After, send branded PDFs offline. US$11.99. iPhone coming soon.',
+                     'تطبيق فحص العقارات وقوائم الملاحظات لأندرويد. وضّح الصور، قارن قبل وبعد، وأرسل تقرير PDF '
+                     'بشعار شركتك دون اتصال. 11.99 دولار. الآيفون قريباً.'),
+                   L('Punch list, snagging and handover inspection app for iPhone and Android. Mark up photos, '
+                     'compare Before & After, send branded PDFs offline. US$11.99.',
+                     'تطبيق فحص العقارات وقوائم الملاحظات للآيفون وأندرويد. وضّح الصور، قارن قبل وبعد، '
+                     'وأرسل تقرير PDF بشعار شركتك دون اتصال. 11.99 دولار.')),
     'privacy_title': L('Privacy policy | Keyday', 'سياسة الخصوصية | Keyday'),
     'privacy_desc': L('How Keyday for iPhone and Android handles your data: fully offline, no account, '
                       'no ads and no tracking.',
                       'كيف يتعامل Keyday للآيفون وأندرويد مع بياناتك: يعمل دون اتصال بالكامل، بلا حساب ولا إعلانات '
                       'ولا تتبع.'),
     'contact_title': L('Contact and support | Keyday', 'التواصل والدعم | Keyday'),
-    'contact_desc': L('How to reach Keyday support by email, what to include so we can help quickly, and where '
-                      'App Store and Google Play refunds are handled.',
+    'contact_desc': L('How to reach Keyday support by email, what to include so we can help quickly, and who '
+                      'handles refunds.',
                       'كيف تتواصل مع دعم Keyday بالبريد الإلكتروني، وما الذي ترسله لنساعدك بسرعة، ومن يتولى '
-                      'الاسترداد في App Store وGoogle Play.'),
+                      'استرداد المبلغ.'),
     'og_alt': L('Keyday: walk the site, send the report before you leave',
                 'Keyday: افحص الموقع، وأرسل التقرير قبل أن تغادر'),
-    'og_line': L('US$11.99 · one-time purchase · iPhone & Android',
-                 '11.99 دولار · شراء لمرة واحدة · آيفون وأندرويد'),
+    'og_line': S(L('US$11.99 · one-time purchase · Android', '11.99 دولار · شراء لمرة واحدة · أندرويد'),
+                 L('US$11.99 · one-time purchase · iPhone & Android',
+                   '11.99 دولار · شراء لمرة واحدة · آيفون وأندرويد')),
     'snag_title': L('New-build snagging checklist, room by room | Keyday',
                     'قائمة فحص المنزل الجديد قبل الاستلام | Keyday'),
     'snag_desc': L('A free room-by-room snagging checklist for a new-build home: what to check outside and inside, '
@@ -71,10 +78,10 @@ UI = {
     'nav_faq': L('FAQ', 'الأسئلة'),
     'lang_other': L('العربية', 'English'),
     'lang_other_aria': L('اقرأ هذه الصفحة بالعربية', 'Read this page in English'),
-    'header_cta_launched': L('Get the app', 'حمّل التطبيق'),
-    'header_cta_soon': L('Pricing', 'السعر'),
-    'soon': L('Coming soon to iPhone & Android', 'قريباً على آيفون وأندرويد'),
-    'play_alt': L('Get it on Google Play', 'احصل عليه من Google Play'),
+    'header_cta': L('Get the app', 'حمّل التطبيق'),       # with both stores: leads to the price card
+    'play_pre': L('Get it on ', 'احصل عليه من '),          # hidden in the header on small phones
+    'play': L('Google Play', 'Google Play'),
+    'app_store': L('Download on the App Store', 'حمّله من App Store'),
     'see_how': L('See how it works', 'تعرّف على طريقة العمل'),
     'footer_made': L('Keyday is made by Tadbir Labs.', 'Keyday من تطوير Tadbir Labs.'),
     'foot_guides': L('Free guides', 'أدلة مجانية'),
@@ -92,8 +99,10 @@ UI = {
 }
 
 HERO = {
-    'eyebrow': L('Punch list & snagging app for iPhone and Android',
-                 'تطبيق فحص العقارات وقوائم الملاحظات للآيفون وأندرويد'),
+    'eyebrow': S(L('Punch list & snagging app for Android',
+                   'تطبيق فحص العقارات وقوائم الملاحظات لأندرويد'),
+                 L('Punch list & snagging app for iPhone and Android',
+                   'تطبيق فحص العقارات وقوائم الملاحظات للآيفون وأندرويد')),
     'h1': L('Walk the site. Send the report before you leave.',
             'افحص الموقع، وأرسل التقرير قبل أن تغادر.'),
     'lead': L('Keyday turns your walkthrough into an organized punch list and a clean, branded PDF report. '
@@ -104,12 +113,12 @@ HERO = {
     'price_rest': L(', one-time purchase. Everything in the app is included.',
                     ' تدفعها مرة واحدة، وكل ما في التطبيق مشمول.'),
     'trust': [L('Works fully offline', 'يعمل دون اتصال بالكامل'),
-              L('iPhone & Android', 'آيفون وأندرويد'),
+              S(L('English & Arabic', 'بالعربية والإنجليزية'), L('iPhone & Android', 'آيفون وأندرويد')),
               L('No account or ads', 'بلا حساب وبلا إعلانات'),
               L('One-file backup & restore', 'نسخ احتياطي واستعادة بملف واحد')],
-    'shot_alt': L('Keyday on iPhone: a punch list project with numbered issues, photos, assignees, priority '
+    'shot_alt': L('A Keyday project screen: a punch list with numbered issues, photos, assignees, priority '
                   'and completion status',
-                  'تطبيق Keyday على آيفون: مشروع فحص بقائمة ملاحظات مرقّمة مع الصور والجهة المسئولة والأولوية '
+                  'شاشة مشروع في Keyday: قائمة ملاحظات مرقّمة مع الصور والجهة المسئولة والأولوية '
                   'وحالة المعالجة'),
     'page_alt': L('A Formal Keyday PDF report page showing Before and After shower grout photos side by side, '
                   'with status, priority, tags and timestamps',
@@ -149,9 +158,8 @@ HOW = {
                   'معاينة تقرير PDF الرسمي على الشاشة، مع شعار الشركة وصورة غلاف العقار وتفاصيل المشروع وزر '
                   'المشاركة')},
     ],
-    'proof': L('Works completely offline on iPhone and Android — generate and share your finished PDF before '
-               'leaving site.',
-               'يعمل دون اتصال بالكامل على آيفون وأندرويد — أنشئ تقريرك بصيغة PDF وشاركه قبل مغادرة الموقع.'),
+    'proof': L('Works completely offline — generate and share your finished PDF before leaving site.',
+               'يعمل دون اتصال بالكامل — أنشئ تقريرك بصيغة PDF وشاركه قبل مغادرة الموقع.'),
 }
 
 FEATURES = {
@@ -185,13 +193,14 @@ FEATURES = {
                 'أضف مقدمة وخلاصة ختامية وصفحة بيانات الجهات المسئولة وإخلاء المسئولية، وحتى توقيعين بخط اليد '
                 '(المُعِدّ والمُستلِم) مباشرة على الشاشة.')},
         {'icon': 'language', 't': L('English & Arabic (full RTL)', 'العربية والإنجليزية بالكامل'),
-         'p': L('Complete English and Arabic right-to-left interface. Choose each report\'s language separately: '
-                'work in Arabic and deliver in English, or the reverse.',
-                'واجهة عربية كاملة من اليمين إلى اليسار وإنجليزية كاملة، مع اختيار لغة التقرير بشكل مستقل: اعمل '
-                'بالعربية وسلّم بالإنجليزية، أو العكس.')},
+         'p': L('Complete English and Arabic right-to-left interface. The report follows the '
+                'app\'s language: switch the app to English or Arabic before you share, and the headings and '
+                'labels follow. What you type stays as you wrote it.',
+                'واجهة عربية كاملة من اليمين إلى اليسار وإنجليزية كاملة. يصدر التقرير بلغة التطبيق: بدّل لغة '
+                'التطبيق قبل المشاركة لتصدر العناوين والتسميات بالعربية أو الإنجليزية، ويبقى ما كتبته كما هو.')},
         {'icon': 'save', 't': L('Auto-save & 30-day recovery', 'حفظ تلقائي واستعادة خلال 30 يوماً'),
-         'p': L('Projects and issues save automatically as you work and reopen where you left off, even if iOS '
-                'or Android closes the app. Deleted projects wait 30 days in Recently deleted.',
+         'p': L('Projects and issues save automatically as you work and reopen where you left off, even if '
+                'the phone closes the app. Deleted projects wait 30 days in Recently deleted.',
                 'تُحفظ مشاريعك وملاحظاتك تلقائياً أثناء عملك ويعود التطبيق من حيث توقفت حتى لو أغلقه النظام. '
                 'وتبقى المشاريع المحذوفة 30 يوماً في المحذوفة مؤخراً.')},
         {'icon': 'lock', 't': L('Private & offline by design', 'الخصوصية والعمل دون إنترنت'),
@@ -201,10 +210,10 @@ FEATURES = {
                 'الموقع (EXIF) من الصور في تقارير PDF وملف ZIP لصور CSV.')},
         {'icon': 'archive', 't': L('One-file backup & CSV export', 'نسخ احتياطي بملف واحد وتصدير CSV'),
          'p': L('Back up one project or all projects (with photos, mark-up, signatures and branding) to a single '
-                '.keyday file and restore on any iPhone or Android phone — or export CSV + photos ZIP for Excel, '
-                'Numbers or Google Sheets.',
+                '.keyday file and restore it on your next phone — or export CSV + photos ZIP for Excel, Numbers or '
+                'Google Sheets.',
                 'انسخ مشروعاً واحداً أو كل مشاريعك (بالصور والعلامات والتواقيع وبيانات الشركة) في ملف ‎.keyday واحد '
-                'واستعدها على أي آيفون أو هاتف أندرويد، أو صدّر ملف CSV مع ZIP للصور لبرامج الجداول.')},
+                'واستعدها على هاتفك الجديد، أو صدّر ملف CSV مع ZIP للصور لبرامج الجداول.')},
     ],
 }
 
@@ -246,8 +255,8 @@ RELIABLE = {
     'kicker': L('Reliability', 'الموثوقية'),
     'h2': L('Built so your site work survives', 'مصمَّم ليحفظ عملك في الموقع'),
     'items': [
-        L('Your work saves automatically, even if iOS or Android closes the app.',
-          'يُحفظ عملك تلقائياً حتى لو أغلق نظام iOS أو أندرويد التطبيق فجأة.'),
+        L('Your work saves automatically, even if the phone closes the app.',
+          'يُحفظ عملك تلقائياً حتى لو أغلق الهاتف التطبيق فجأة.'),
         L('Your mark-up stays exactly where you drew it, while originals stay unchanged.',
           'تبقى العلامات على الصورة حيث رسمتها تماماً، وتبقى صورك الأصلية دون تغيير.'),
         L('One-file backups preserve every photo, mark-up, signature and brand setting.',
@@ -267,11 +276,14 @@ WHO = {
 PRICING = {
     'kicker': L('Pricing', 'السعر'),
     'h2': L('One price. Everything included.', 'سعر واحد. كل شيء مشمول.'),
-    'name': L('Keyday for iPhone & Android', 'Keyday للآيفون وأندرويد'),
+    'name': S(L('Keyday for Android', 'Keyday لأندرويد'),
+              L('Keyday for iPhone & Android', 'Keyday للآيفون وأندرويد')),
     'price': L('US$11.99', '11.99 دولار أمريكي'),
     'unit': L('one-time purchase', 'شراء لمرة واحدة'),
-    'local': L('The App Store and Google Play show the price in your local currency.',
-               'يعرض App Store وGoogle Play السعر بعملتك المحلية.'),
+    'local': S(L('Google Play shows the price in your local currency.',
+                 'يعرض Google Play السعر بعملتك المحلية.'),
+               L('The App Store and Google Play show the price in your local currency.',
+                 'يعرض App Store وGoogle Play السعر بعملتك المحلية.')),
     'list': [L('Every feature in the app', 'كل ميزات التطبيق'),
              L('No account and no ads', 'بلا حساب وبلا إعلانات'),
              L('Works fully offline', 'يعمل دون اتصال بالكامل'),
@@ -284,15 +296,23 @@ FAQ = {
     'h2': L('Questions, answered', 'أسئلة وإجابات'),
     'items': [
         (L('How much does Keyday cost?', 'كم سعر Keyday؟'),
-         L('US$11.99, paid once on the App Store (iPhone) or Google Play (Android), which shows the price in your '
-           'local currency. That one purchase includes every feature in the app.',
-           '11.99 دولار أمريكي تدفعها مرة واحدة على App Store (آيفون) أو Google Play (أندرويد)، ويعرض المتجر '
-           'السعر بعملتك المحلية. وهذا الشراء الواحد يشمل كل ميزات التطبيق.')),
+         S(L('US$11.99, paid once on Google Play, which shows the price in your local currency. That one purchase '
+             'includes every feature in the app.',
+             '11.99 دولار أمريكي تدفعها مرة واحدة على Google Play، الذي يعرض السعر بعملتك المحلية. وهذا الشراء '
+             'الواحد يشمل كل ميزات التطبيق.'),
+           L('US$11.99, paid once on the App Store (iPhone) or Google Play (Android), which shows the price in your '
+             'local currency. That one purchase includes every feature in the app.',
+             '11.99 دولار أمريكي تدفعها مرة واحدة على App Store (آيفون) أو Google Play (أندرويد)، ويعرض المتجر '
+             'السعر بعملتك المحلية. وهذا الشراء الواحد يشمل كل ميزات التطبيق.'))),
         (L('Is Keyday available on both iPhone and Android?', 'هل يتوفر Keyday على آيفون وأندرويد؟'),
-         L('Yes. Keyday runs on iPhone (iOS) and Android with the same features, the same branded PDF reports, '
-           'and compatible one-file .keyday backups.',
-           'نعم. يعمل Keyday على آيفون (iOS) وأندرويد بالميزات نفسها، وتقارير PDF الاحترافية نفسها، وملفات '
-           'نسخ احتياطي ‎.keyday متوافقة بين النظامين.')),
+         S(L('Keyday is available now for Android on Google Play. The iPhone version is coming soon. Email '
+             '<a href="mailto:{email}">{email}</a> and we will tell you when it is on the App Store.',
+             'Keyday متاح الآن لأندرويد على Google Play، ونسخة الآيفون قادمة قريباً. راسلنا على '
+             '<a href="mailto:{email}">{email}</a> لنخبرك عند صدورها على App Store.'),
+           L('Yes. Keyday runs on iPhone (iOS) and Android with the same features, the same branded PDF reports, '
+             'and compatible one-file .keyday backups.',
+             'نعم. يعمل Keyday على آيفون (iOS) وأندرويد بالميزات نفسها، وتقارير PDF الاحترافية نفسها، وملفات '
+             'نسخ احتياطي ‎.keyday متوافقة بين النظامين.'))),
         (L('Does it work without internet?', 'هل يعمل دون إنترنت؟'),
          L('Yes. Keyday needs no connection at all: capture, mark-up, PDF reports, CSV exports and backups all '
            'work offline. To email or message a report, your email or messaging app uses its usual connection.',
@@ -309,12 +329,16 @@ FAQ = {
            'الاحتياطي تحفظ مشروعاً أو كل المشاريع في ملف ‎.keyday واحد يمكنك حفظه في iCloud Drive أو Google Drive '
            'أو إرساله إلى بريدك أو نسخه إلى حاسوب.')),
         (L('How do I move to a new phone?', 'كيف أنتقل إلى هاتف جديد؟'),
-         L('Back up all projects to one .keyday file on your old phone, install Keyday on the new phone, and '
-           'restore from Settings > Backup. With the same Apple Account on iPhone, or the same Google account on '
-           'Android, you do not pay again — and .keyday backups even move cleanly between iPhone and Android.',
-           'احفظ كل المشاريع في ملف ‎.keyday واحد على هاتفك القديم، ثم ثبّت Keyday على الهاتف الجديد واستعد '
-           'الملف من الإعدادات > النسخ الاحتياطي. ومع حساب Apple نفسه على آيفون أو حساب Google نفسه على أندرويد '
-           'لا تدفع مرة أخرى، كما تعمل ملفات ‎.keyday بسلاسة بين آيفون وأندرويد.')),
+         S(L('Back up all projects to one .keyday file on your old phone, install Keyday on the new phone, and '
+             'restore from Settings > Backup. With the same Google account you do not pay again.',
+             'احفظ كل المشاريع في ملف ‎.keyday واحد على هاتفك القديم، ثم ثبّت Keyday على الهاتف الجديد واستعد '
+             'الملف من الإعدادات > النسخ الاحتياطي. ومع حساب Google نفسه لا تدفع مرة أخرى.'),
+           L('Back up all projects to one .keyday file on your old phone, install Keyday on the new phone, and '
+             'restore from Settings > Backup. With the same Apple Account on iPhone, or the same Google account on '
+             'Android, you do not pay again — and .keyday backups even move cleanly between iPhone and Android.',
+             'احفظ كل المشاريع في ملف ‎.keyday واحد على هاتفك القديم، ثم ثبّت Keyday على الهاتف الجديد واستعد '
+             'الملف من الإعدادات > النسخ الاحتياطي. ومع حساب Apple نفسه على آيفون أو حساب Google نفسه على أندرويد '
+             'لا تدفع مرة أخرى، كما تعمل ملفات ‎.keyday بسلاسة بين آيفون وأندرويد.'))),
         (L('Can I add my company logo and sign-offs?', 'هل يمكنني إضافة شعار شركتي والتواقيع؟'),
          L('Yes. Add your company name, logo and contact details once in Settings, pick Classic or Formal report '
            'style, add a cover photo per project, and capture up to two handwritten sign-offs on screen.',
@@ -329,16 +353,21 @@ FAQ = {
            'نعم. صدّر ملف CSV مع ملف ZIP للصور (بعد إزالة بيانات الموقع EXIF)، جاهزاً لبرامج Excel وNumbers '
            'وGoogle Sheets.')),
         (L('Which languages does Keyday support?', 'ما اللغات المتاحة؟'),
-         L('The app is in English and Arabic, with a full right-to-left layout. You choose each report\'s language '
-           'separately.',
-           'التطبيق بالعربية والإنجليزية بواجهة كاملة من اليمين إلى اليسار، وتختار لغة كل تقرير على حدة.')),
+         L('The app is in English and Arabic, with a full right-to-left layout. Reports come out in '
+           'the app\'s language, so switch the app\'s language in Settings to deliver a report in the other one.',
+           'التطبيق بالعربية والإنجليزية بواجهة كاملة من اليمين إلى اليسار. ويصدر التقرير بلغة التطبيق، فإذا أردت '
+           'تسليمه باللغة الأخرى فبدّل لغة التطبيق من الإعدادات.')),
         (L('Who handles refunds?', 'من يتولى استرداد المبلغ؟'),
-         L('On iPhone, Apple handles every payment and refund under '
-           '<a href="{apple_refund_url}">Apple\'s refund policy</a>. On Android, Google Play handles payments and '
-           'refunds under <a href="{refund_url}">Google Play\'s refund policy</a>.',
-           'على آيفون، تتولى Apple كل المدفوعات وطلبات الاسترداد وفق '
-           '<a href="{apple_refund_url}">سياسة الاسترداد في Apple</a>. وعلى أندرويد، يتولى Google Play المدفوعات '
-           'والاسترداد وفق <a href="{refund_url}">سياسة الاسترداد في Google Play</a>.')),
+         S(L('Google Play handles every payment and refund under '
+             '<a href="{refund_url}">Google Play\'s refund policy</a>.',
+             'يتولى Google Play كل المدفوعات وطلبات الاسترداد وفق '
+             '<a href="{refund_url}">سياسة الاسترداد في Google Play</a>.'),
+           L('On iPhone, Apple handles every payment and refund under '
+             '<a href="{apple_refund_url}">Apple\'s refund policy</a>. On Android, Google Play handles payments and '
+             'refunds under <a href="{refund_url}">Google Play\'s refund policy</a>.',
+             'على آيفون، تتولى Apple كل المدفوعات وطلبات الاسترداد وفق '
+             '<a href="{apple_refund_url}">سياسة الاسترداد في Apple</a>. وعلى أندرويد، يتولى Google Play '
+             'المدفوعات والاسترداد وفق <a href="{refund_url}">سياسة الاسترداد في Google Play</a>.'))),
         (L('How do I contact support?', 'كيف أتواصل مع الدعم؟'),
          L('Email <a href="mailto:{email}">{email}</a>.', 'راسلنا على <a href="mailto:{email}">{email}</a>.')),
     ],
@@ -350,39 +379,21 @@ FINAL = {
            'ادفع مرة واحدة. كل ما في التطبيق مشمول. بلا حساب، وتبقى مشاريعك على هاتفك.'),
 }
 
-LAUNCH = {
-    'kicker': L('Launch offer', 'عرض الإطلاق'),
-    'h2': L('Coming soon to iPhone & Android.', 'قريباً على آيفون وأندرويد.'),
-    'p': L('Email us and we will tell you when Keyday is live on the App Store and Google Play. The first 20 '
-           'people to write get a free promo code for the full app, worth US$11.99.',
-           'راسلنا لنخبرك عند صدور Keyday على App Store وGoogle Play. وأول 20 شخصاً يراسلوننا يحصلون على رمز '
-           'ترويجي مجاني للتطبيق كاملاً، قيمته 11.99 دولار أمريكي.'),
-    'steps': [
-        L('Send us a short email and tell us whether you use iPhone or Android.',
-          'أرسل إلينا رسالة قصيرة وأخبرنا هل تستخدم آيفون أم أندرويد.'),
-        L('When Keyday is out, we email you the store link for your phone.',
-          'عند صدور Keyday نرسل إليك رابط المتجر الخاص بهاتفك.'),
-        L('If you are one of the first 20, your promo code is in the same email.',
-          'وإن كنت من أول 20 شخصاً، تجد رمزك الترويجي في الرسالة نفسها.'),
-    ],
-    'cta': L('Email us', 'راسلنا'),
+# Shown only until Keyday is on the App Store: one email, for iPhone users.
+IPHONE = {
+    'note': L('iPhone: coming soon.', 'نسخة الآيفون قريباً.'),
+    'note_link': L('Email me when it is out', 'أخبروني عند صدورها'),
+    'kicker': L('iPhone', 'آيفون'),
+    'h2': L('On iPhone? Keyday is coming soon.', 'تستخدم آيفون؟ Keyday قادم قريباً.'),
+    'p': L('Email us and we will tell you when Keyday is on the App Store.',
+           'راسلنا لنخبرك عند صدور Keyday على App Store.'),
+    'cta': L('Email me when it is out', 'أخبروني عند صدوره'),
     'direct': L('Or write to', 'أو اكتب إلى'),
+    'fine': L('We send that one email and no newsletter.', 'نرسل هذه الرسالة وحدها، ولا نرسل نشرة بريدية.'),
     'privacy': L('How we use your email', 'كيف نستخدم بريدك'),
-    'p_gone': L('Email us and we will tell you when Keyday is out.', 'راسلنا لنخبرك عند صدور Keyday.'),
-    'fine_gone': L('The 20 launch promo codes are taken. We send one email and no newsletter.',
-                   'نفدت رموز الإطلاق العشرون. نرسل رسالة واحدة، ولا نرسل نشرة بريدية.'),
-    'fine': L('One code per person, with nothing to buy and nothing to do in return. You redeem it on the App Store '
-              'or Google Play, wherever Keyday is sold, before the date in our email. When the 20 codes are taken, '
-              'we still tell you when Keyday is out. We send that one email and no newsletter.',
-              'رمز واحد لكل شخص، دون شراء ودون أي مقابل. تستخدمه على App Store أو Google Play حيث يُباع Keyday، '
-              'قبل التاريخ المذكور في رسالتنا. وبعد نفاد الرموز العشرين نخبرك أيضاً عند صدور Keyday. '
-              'نرسل هذه الرسالة وحدها، ولا نرسل نشرة بريدية.'),
-    'subject': L('Tell me when Keyday is out', 'أخبروني عند صدور Keyday'),
-    'body': L('Hi Keyday team,\n\nPlease tell me when Keyday is out (I use iPhone / Android).\n',
-              'مرحباً فريق Keyday،\n\nأرجو إخباري عند صدور Keyday (أستخدم آيفون / أندرويد).\n'),
-    'hero_cta': L('Tell me at launch', 'أخبرني عند الإطلاق'),
-    'header_cta': L('Launch offer', 'عرض الإطلاق'),
-    'or': L('Get notified at launch', 'أخبرني عند الإطلاق'),
+    'subject': L('Tell me when Keyday for iPhone is out', 'أخبروني عند صدور Keyday للآيفون'),
+    'body': L('Hi Keyday team,\n\nPlease tell me when Keyday is on the App Store.\n',
+              'مرحباً فريق Keyday،\n\nأرجو إخباري عند صدور Keyday على App Store.\n'),
 }
 
 # /snagging-checklist/: a free guide for new-home buyers and inspectors (UK "snagging", US "punch list").
@@ -506,11 +517,16 @@ SNAG = {
     ],
     'app_kicker': L('Do it on your phone', 'افحص بهاتفك'),
     'app_h2': L('Keep your snag list in Keyday', 'سجّل ملاحظاتك في Keyday'),
-    'app_p': L('Keyday is a snagging and punch list app for iPhone and Android. Organize properties in folders, '
-               'tag snags by room or trade, assign contractors and due dates, and turn your walkthrough into a '
-               'branded PDF report.',
-               'Keyday تطبيق للآيفون وأندرويد لتسجيل ملاحظات الفحص. نظّم مشاريعك في مجلدات، ووسم الملاحظات حسب '
-               'الغرفة أو التخصص، وحدّد الجهة المسئولة وموعد الإصلاح، ثم حوّل جولتك إلى تقرير PDF احترافي.'),
+    'app_p': S(L('Keyday is a snagging and punch list app for Android. Organize properties in folders, '
+                 'tag snags by room or trade, assign contractors and due dates, and turn your walkthrough into a '
+                 'branded PDF report.',
+                 'Keyday تطبيق لأندرويد لتسجيل ملاحظات الفحص. نظّم مشاريعك في مجلدات، ووسم الملاحظات حسب '
+                 'الغرفة أو التخصص، وحدّد الجهة المسئولة وموعد الإصلاح، ثم حوّل جولتك إلى تقرير PDF احترافي.'),
+                 L('Keyday is a snagging and punch list app for iPhone and Android. Organize properties in folders, '
+                 'tag snags by room or trade, assign contractors and due dates, and turn your walkthrough into a '
+                 'branded PDF report.',
+                 'Keyday تطبيق للآيفون وأندرويد لتسجيل ملاحظات الفحص. نظّم مشاريعك في مجلدات، ووسم الملاحظات حسب '
+                 'الغرفة أو التخصص، وحدّد الجهة المسئولة وموعد الإصلاح، ثم حوّل جولتك إلى تقرير PDF احترافي.')),
     'app_points': [
         L('Log snags with several photos each, or import many photos from your photo library at once.',
           'سجّل الملاحظات بعدة صور لكل منها، أو أضف عدة صور من مكتبة الصور دفعة واحدة.'),
@@ -665,11 +681,16 @@ PUNCH = {
     ],
     'app_kicker': L('Do it on your phone', 'افحص بهاتفك'),
     'app_h2': L('Keep your punch list in Keyday', 'سجّل قائمتك في Keyday'),
-    'app_p': L('Keyday is a punch list and defect inspection app for iPhone and Android. Organize properties in '
-               'folders, tag items by room or trade, assign who fixes each issue, and share a branded PDF report '
-               'right from site.',
-               'Keyday تطبيق للآيفون وأندرويد لقوائم الملاحظات وفحص العيوب. نظّم مشاريعك في مجلدات، ووسم '
-               'الملاحظات حسب الغرفة أو التخصص، وحدّد الجهة المسئولة، وشارك تقرير PDF احترافي مباشرة من الموقع.'),
+    'app_p': S(L('Keyday is a punch list and defect inspection app for Android. Organize properties in '
+                 'folders, tag items by room or trade, assign who fixes each issue, and share a branded PDF report '
+                 'right from site.',
+                 'Keyday تطبيق لأندرويد لقوائم الملاحظات وفحص العيوب. نظّم مشاريعك في مجلدات، ووسم '
+                 'الملاحظات حسب الغرفة أو التخصص، وحدّد الجهة المسئولة، وشارك تقرير PDF احترافي مباشرة من الموقع.'),
+                 L('Keyday is a punch list and defect inspection app for iPhone and Android. Organize properties in '
+                 'folders, tag items by room or trade, assign who fixes each issue, and share a branded PDF report '
+                 'right from site.',
+                 'Keyday تطبيق للآيفون وأندرويد لقوائم الملاحظات وفحص العيوب. نظّم مشاريعك في مجلدات، ووسم '
+                 'الملاحظات حسب الغرفة أو التخصص، وحدّد الجهة المسئولة، وشارك تقرير PDF احترافي مباشرة من الموقع.')),
     'app_points': [
         L('Log punch items with several photos each, or import many photos from your photo library at once.',
           'سجّل الملاحظات بعدة صور لكل منها، أو أضف عدة صور من مكتبة الصور دفعة واحدة.'),
@@ -717,12 +738,16 @@ CONTACT = {
           'لقطة شاشة إن كانت توضّح المشكلة. يُرجى إخفاء أي بيانات خاصة بعملائك قبل إرسالها.'),
     ],
     'more_h2': L('Refunds and privacy', 'الاسترداد والخصوصية'),
-    'refund': L('On iPhone, Apple handles payments and refunds under '
-                '<a href="{apple_refund_url}">Apple\'s refund policy</a>. On Android, Google Play handles payments '
-                'and refunds under <a href="{refund_url}">Google Play\'s refund policy</a>.',
-                'على آيفون، تتولى Apple المدفوعات والاسترداد وفق '
-                '<a href="{apple_refund_url}">سياسة الاسترداد في Apple</a>. وعلى أندرويد، يتولى Google Play '
-                'المدفوعات والاسترداد وفق <a href="{refund_url}">سياسة الاسترداد في Google Play</a>.'),
+    'refund': S(L('Google Play handles payments and refunds under '
+                  '<a href="{refund_url}">Google Play\'s refund policy</a>.',
+                  'يتولى Google Play المدفوعات والاسترداد وفق '
+                  '<a href="{refund_url}">سياسة الاسترداد في Google Play</a>.'),
+                L('On iPhone, Apple handles payments and refunds under '
+                  '<a href="{apple_refund_url}">Apple\'s refund policy</a>. On Android, Google Play handles payments '
+                  'and refunds under <a href="{refund_url}">Google Play\'s refund policy</a>.',
+                  'على آيفون، تتولى Apple المدفوعات والاسترداد وفق '
+                  '<a href="{apple_refund_url}">سياسة الاسترداد في Apple</a>. وعلى أندرويد، يتولى Google Play '
+                  'المدفوعات والاسترداد وفق <a href="{refund_url}">سياسة الاسترداد في Google Play</a>.')),
     'privacy': L('To ask about your data or to have something you sent us deleted, email us too. The '
                  '<a href="{privacy_url}">privacy policy</a> explains what Keyday keeps and where.',
                  'للسؤال عن بياناتك أو لحذف شيء أرسلته إلينا، راسلنا أيضاً. وتشرح <a href="{privacy_url}">سياسة '
