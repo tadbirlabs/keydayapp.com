@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
 BASE = 'https://keydayapp.com'
-LASTMOD = '2026-12-23'
+LASTMOD = '2026-12-25'
 LANGS = ('en', 'ar')
 
 
@@ -51,7 +51,7 @@ def check_pairs(node, path='content'):
 
 
 for name in ('META', 'UI', 'HERO', 'HOW', 'FEATURES', 'REPORTS', 'RELIABLE', 'WHO', 'PRICING', 'FAQ', 'FINAL',
-             'NOT_FOUND', 'LAUNCH', 'SNAG', 'PUNCH'):
+             'NOT_FOUND', 'IPHONE', 'SNAG', 'PUNCH'):
     check_pairs(getattr(C, name), name)
 
 e = html.escape
@@ -138,30 +138,38 @@ def play_url(lang, place):
     return url
 
 
-def badge_width(lang):
-    """Width at 56 px height, read from the badge file itself."""
-    from PIL import Image
-    w, h = Image.open(os.path.join(OUT, 'assets', 'img', 'play-badge-%s.png' % lang)).size
-    return round(w * 56 / h)
+def app_store_url(lang):
+    return 'https://apps.apple.com/app/id%s%s' % (C.APP_STORE_ID, '?l=ar' if lang == 'ar' else '')
 
 
-def offer_open():
-    return C.LAUNCH_OFFER_OPEN and not C.LAUNCHED
-
-
-def launch_mailto(lang):
+def iphone_mailto(lang):
     from urllib.parse import quote
-    return 'mailto:%s?subject=%s&body=%s' % (C.SUPPORT_EMAIL, quote(T(C.LAUNCH['subject'], lang)),
-                                              quote(T(C.LAUNCH['body'], lang)))
+    return 'mailto:%s?subject=%s&body=%s' % (C.SUPPORT_EMAIL, quote(T(C.IPHONE['subject'], lang)),
+                                              quote(T(C.IPHONE['body'], lang)))
 
 
-def get_app(lang, place, big=True):
-    """The main call to action: Google's badge once live, a plain 'coming soon' label before."""
-    if C.LAUNCHED:
-        badge = '/assets/img/play-badge-%s.png' % lang
-        return ('<a class="play" href="%s"><img src="%s" alt="%s" width="%d" height="56"></a>'
-                % (e(play_url(lang, place)), badge, e(T(C.UI['play_alt'], lang)), badge_width(lang)))
-    return '<span class="soon">%s<span>%s</span></span>' % (icon('clock'), e(T(C.UI['soon'], lang)))
+def play_button(lang, place, cls=''):
+    """A plain button in the site's own style; the first words can be hidden where space is short."""
+    return ('<a class="btn btn-primary%s" href="%s"><span><span class="pre">%s</span>%s</span></a>'
+            % (cls, e(play_url(lang, place)), e(T(C.UI['play_pre'], lang)), e(T(C.UI['play'], lang))))
+
+
+def get_app(lang, place):
+    """The main call to action: Google Play, plus the App Store once Keyday is live there."""
+    out = play_button(lang, place)
+    if C.APP_STORE_LIVE:
+        out += '<a class="btn btn-primary" href="%s">%s</a>' % (e(app_store_url(lang)),
+                                                                e(T(C.UI['app_store'], lang)))
+    return out
+
+
+def iphone_note(lang, page):
+    """One line under the Google Play button, for people on iPhone; empty once the App Store is live."""
+    if C.APP_STORE_LIVE:
+        return ''
+    target = ('' if page == 'home' else page_url(lang, 'home')) + '#iphone'
+    return ('<p class="ios-note">%s <a href="%s">%s</a></p>'
+            % (e(T(C.IPHONE['note'], lang)), target, e(T(C.IPHONE['note_link'], lang))))
 
 
 # ---------- page shell ----------
@@ -212,22 +220,15 @@ def header(lang, page):
     u = C.UI
     home = page_url(lang, 'home')
     anchor = lambda a: (a if page == 'home' else home + a)
-    links = [('#features', u['nav_features']), ('#reports', u['nav_reports'])]
-    if C.LAUNCHED:
-        links.append(('#pricing', u['nav_pricing']))
-    links.append(('#faq', u['nav_faq']))
+    links = [('#features', u['nav_features']), ('#reports', u['nav_reports']), ('#pricing', u['nav_pricing']),
+             ('#faq', u['nav_faq'])]
     nav = ''.join('<a class="sec" href="%s">%s</a>' % (anchor(h), e(T(t, lang))) for h, t in links)
     nav += ('<a class="lang-link" href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>'
             % (page_url(other, page), other, other, e(T(u['lang_other_aria'], lang)), e(T(u['lang_other'], lang))))
-    if C.LAUNCHED:
-        nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (e(play_url(lang, 'header')),
-                                                                      e(T(u['header_cta_launched'], lang)))
-    elif offer_open():
-        nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (anchor('#launch'),
-                                                                      e(T(C.LAUNCH['header_cta'], lang)))
+    if C.APP_STORE_LIVE:
+        nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (anchor('#pricing'), e(T(u['header_cta'], lang)))
     else:
-        nav += '<a class="btn btn-primary btn-sm" href="%s">%s</a>' % (anchor('#pricing'),
-                                                                      e(T(u['header_cta_soon'], lang)))
+        nav += play_button(lang, 'header', ' btn-sm')
     return ('<a class="skip" href="#main">%s</a>\n<header class="site-head"><div class="wrap">'
             '<a class="brand" href="%s" dir="ltr">%s<span>Keyday</span></a>'
             '<nav class="nav" aria-label="%s">%s</nav></div></header>\n'
@@ -238,7 +239,7 @@ def footer(lang, page):
     other = 'ar' if lang == 'en' else 'en'
     u = C.UI
     t = lambda x: e(T(x, lang))
-    tm = '<p class="tm">%s</p>' % t(u['footer_tm']) if C.LAUNCHED else ''
+    tm = '<p class="tm">%s</p>' % t(u['footer_tm'])
 
     def col(key, links):
         return ('<div class="foot-col"><p class="foot-h" id="foot-%s">%s</p><ul aria-labelledby="foot-%s">%s</ul></div>'
@@ -265,14 +266,13 @@ def jsonld_home(lang):
     org = {'@type': 'Organization', '@id': BASE + '/#org', 'name': 'Tadbir Labs', 'url': 'https://tadbirlabs.net/',
            'email': C.SUPPORT_EMAIL}
     app = {'@type': 'SoftwareApplication', '@id': BASE + '/#app', 'name': 'Keyday',
-           'operatingSystem': 'iOS, Android', 'applicationCategory': 'BusinessApplication',
+           'operatingSystem': 'iOS, Android' if C.APP_STORE_LIVE else 'Android', 'applicationCategory': 'BusinessApplication',
            'description': T(C.META['home_desc'], lang), 'url': BASE + page_url(lang, 'home'),
            'inLanguage': ['en', 'ar'], 'publisher': {'@id': BASE + '/#org'},
            'offers': {'@type': 'Offer', 'price': C.PRICE_USD, 'priceCurrency': 'USD'},
            'image': BASE + '/og-%s.png' % lang,
            'screenshot': [BASE + '/assets/img/' + IMG[k]['files'][-1][0] for k in ('hero-' + lang, 'how1-' + lang)]}
-    if C.LAUNCHED:
-        app['downloadUrl'] = play_url(lang, 'schema')
+    app['downloadUrl'] = play_url(lang, 'schema')
     site = {'@type': 'WebSite', '@id': BASE + '/#site', 'url': BASE + '/', 'name': 'Keyday',
             'inLanguage': ['en', 'ar'], 'publisher': {'@id': BASE + '/#org'}}
     data = {'@context': 'https://schema.org', '@graph': [org, site, app]}
@@ -297,13 +297,12 @@ def home(lang):
     trust = ''.join('<li>%s%s</li>' % (icon('check'), t(x)) for x in H['trust'])
     out.append('<section class="hero"><div class="wrap"><div class="copy">'
                '<p class="eyebrow">%s</p><h1>%s</h1><p class="lead">%s</p>'
-               '<div class="cta-row">%s<a class="btn btn-ghost" href="#how">%s</a></div>'
+               '<div class="cta-row">%s<a class="btn btn-ghost" href="#how">%s</a></div>%s'
                '<p class="price-note"><strong>%s</strong>%s</p><ul class="trust">%s</ul></div>'
                '<div class="stage"><figure class="sheet">%s</figure><div class="phone">%s</div></div>'
                '</div></section>\n'
                % (t(H['eyebrow']), t(H['h1']), t(H['lead']),
-                  ('<a class="btn btn-primary" href="#launch">%s</a>' % t(C.LAUNCH['hero_cta']))
-                  if offer_open() else get_app(lang, 'hero'), t(C.UI['see_how']),
+                  get_app(lang, 'hero'), t(C.UI['see_how']), iphone_note(lang, 'home'),
                   t(H['price']), t(H['price_rest']), trust,
                   img('pdf-issues-' + lang, T(H['page_alt'], lang), '(max-width: 960px) 66vw, 440px', lazy=False),
                   img('hero-' + lang, T(H['shot_alt'], lang), '(max-width: 960px) 52vw, 290px', lazy=False,
@@ -350,22 +349,17 @@ def home(lang):
                '<p class="line">%s</p><div class="cta-row" style="justify-content:center">%s</div>%s</div>'
                '</div></section>\n'
                % (t(P['kicker']), t(P['h2']), t(P['name']), t(P['price']), t(P['unit']), t(P['local']), plist,
-                  t(P['line']), get_app(lang, 'pricing'),
-                  ('<p class="or-launch"><a href="#launch">%s</a></p>' % t(C.LAUNCH['or']))
-                  if offer_open() else ''))
-    # launch offer (before launch only)
-    if offer_open():
-        TS = C.LAUNCH
-        left = C.PROMO_CODES_LEFT
-        steps = ''.join('<li>%s</li>' % t(x) for x in (TS['steps'] if left else TS['steps'][:2]))
-        out.append('<section class="band" id="launch"><div class="wrap"><div class="launch-card">'
-                   '<p class="kicker">%s</p><h2>%s</h2><p class="lead">%s</p><ol class="lsteps">%s</ol>'
-                   '<a class="btn btn-primary" href="%s">%s</a>'
+                  t(P['line']), get_app(lang, 'pricing'), iphone_note(lang, 'home')))
+    # iPhone users, until the App Store is live
+    if not C.APP_STORE_LIVE:
+        I = C.IPHONE
+        out.append('<section class="band" id="iphone"><div class="wrap"><div class="app-card">'
+                   '<p class="kicker">%s</p><h2>%s</h2><p class="lead">%s</p>'
+                   '<a class="btn btn-ghost" href="%s">%s</a>'
                    '<p class="dl-note">%s <a href="mailto:%s" dir="ltr">%s</a></p>'
                    '<p class="fine">%s <a href="%s#launch-email">%s</a></p></div></div></section>\n'
-                   % (t(TS['kicker']), t(TS['h2']), t(TS['p'] if left else TS['p_gone']), steps,
-                      e(launch_mailto(lang)), t(TS['cta']), t(TS['direct']), C.SUPPORT_EMAIL, C.SUPPORT_EMAIL,
-                      t(TS['fine'] if left else TS['fine_gone']), page_url(lang, 'privacy'), t(TS['privacy'])))
+                   % (t(I['kicker']), t(I['h2']), t(I['p']), e(iphone_mailto(lang)), t(I['cta']), t(I['direct']),
+                      C.SUPPORT_EMAIL, C.SUPPORT_EMAIL, t(I['fine']), page_url(lang, 'privacy'), t(I['privacy'])))
     # faq
     refund = refund_url(lang)
     apple_refund = apple_refund_url(lang)
@@ -376,12 +370,9 @@ def home(lang):
                '<p class="kicker">%s</p><h2>%s</h2></div><div class="faq">%s</div></div></section>\n'
                % (t(Q['kicker']), t(Q['h2']), qa))
     # final
-    final_cta = get_app(lang, 'final')
-    if offer_open():
-        final_cta = '<a class="btn btn-primary" href="#launch">%s</a>' % t(C.LAUNCH['hero_cta']) + final_cta
     out.append('<section class="band surface final"><div class="wrap"><h2>%s</h2><p>%s</p>'
-               '<div class="cta-row">%s</div></div></section>\n'
-               % (t(FN['h2']), t(FN['p']), final_cta))
+               '<div class="cta-row">%s</div>%s</div></section>\n'
+               % (t(FN['h2']), t(FN['p']), get_app(lang, 'final'), iphone_note(lang, 'home')))
     out.append('</main>\n')
     out.append(footer(lang, 'home'))
     out.append('</body>\n</html>\n')
@@ -416,14 +407,13 @@ def guide(lang, page):
     out.append('<section class="guide-sec" id="record"><h2>%s</h2><ol class="numbered">%s</ol></section>\n'
                % (t(S['record_h2']), ''.join('<li>%s</li>' % t(x) for x in S['record'])))
     pdf, size_txt = sample_pdf(lang)
-    cta = (('<a class="btn btn-primary" href="%s#launch">%s</a>' % (page_url(lang, 'home'), t(C.LAUNCH['hero_cta'])))
-           if offer_open() else get_app(lang, page))
-    out.append('<section class="launch-card guide-app" id="keyday"><p class="kicker">%s</p><h2>%s</h2>'
+    out.append('<section class="app-card guide-app" id="keyday"><p class="kicker">%s</p><h2>%s</h2>'
                '<p class="lead">%s</p><ul class="ticks">%s</ul><p class="price-note"><strong>%s</strong></p>'
-               '<div class="cta-row">%s<a class="btn btn-ghost" href="%s" download>%s<span>%s <span class="btn-meta">(%s)</span></span></a></div></section>\n'
+               '<div class="cta-row">%s<a class="btn btn-ghost" href="%s" download>%s<span>%s <span class="btn-meta">(%s)</span></span></a></div>%s</section>\n'
                % (t(S['app_kicker']), t(S['app_h2']), t(S['app_p']),
                   ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(x)) for x in S['app_points']),
-                  t(S['price']), cta, pdf, icon('download'), t(S['sample']), e(size_txt)))
+                  t(S['price']), get_app(lang, page), pdf, icon('download'), t(S['sample']), e(size_txt),
+                  iphone_note(lang, page)))
     out.append('<p class="dl-note guide-note">%s</p>\n' % t(S['note']))
     out.append('<p class="guide-see">%s</p>\n' % T(S['see_also'], lang).format(url=page_url(lang, other)))
     out.append('</div></main>\n')
@@ -521,7 +511,7 @@ def main():
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)
     write('CNAME', 'keydayapp.com')  # no newline: GitHub writes it this way when the domain is set in Settings
     write('.nojekyll', '')
-    print('built docs/ (%s)' % ('launched' if C.LAUNCHED else 'coming soon'))
+    print('built docs/ (%s)' % ('App Store and Google Play' if C.APP_STORE_LIVE else 'Google Play'))
 
 
 if __name__ == '__main__':

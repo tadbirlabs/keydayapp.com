@@ -100,13 +100,6 @@ def main():
     C = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(C)
 
-    # 0. the launch badges exist before the build needs them
-    if C.LAUNCHED:
-        missing = [l for l in ('en', 'ar')
-                   if not os.path.exists(os.path.join(DOCS, 'assets', 'img', 'play-badge-%s.png' % l))]
-        if missing:
-            raise SystemExit('check FAILED: LAUNCHED is True but docs/ has no Google Play badge (%s); add the '
-                             'badges to src/img/ and run tools/images.py' % ', '.join(missing))
     # 1. docs/ is exactly what the build makes
     before = tree_hash()
     import build
@@ -236,8 +229,6 @@ def main():
                                       'assets/img/manifest.json'}
     expected |= {'assets/fonts/' + f for f in os.listdir(os.path.join(ROOT, 'src', 'fonts'))}
     expected |= {'assets/img/' + f for k, v in man.items() if k != '_inputs' for f, w in v['files']}
-    if C.LAUNCHED:
-        expected |= {'assets/img/play-badge-en.png', 'assets/img/play-badge-ar.png'}
     stray = sorted(set(after) - expected)
     missing = sorted(expected - set(after))
     if stray:

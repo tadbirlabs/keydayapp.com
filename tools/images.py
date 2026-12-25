@@ -288,7 +288,6 @@ def input_hashes(C):
                 out[os.path.relpath(path, SRC).replace(os.sep, '/')] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
     text = '|'.join(C.HERO['h1'][l] + '|' + C.META['og_line'][l] for l in LANGS)
     out['og_text'] = hashlib.sha256(text.encode('utf-8')).hexdigest()
-    out['launched'] = bool(C.LAUNCHED)
     return out
 
 
@@ -333,13 +332,6 @@ def main():
         finally:
             shutil.rmtree(tmp_pdf, ignore_errors=True)
 
-    if C.LAUNCHED:
-        for lang in LANGS:
-            badge = os.path.join(SRC, 'img', 'play-badge-%s.png' % lang)
-            if not os.path.exists(badge):
-                raise SystemExit("LAUNCHED is True but %s is missing: add Google's official badge" % badge)
-            shutil.copyfile(os.path.join(SRC, 'img', 'play-badge-%s.png' % lang),
-                            os.path.join(IMG_OUT, 'play-badge-%s.png' % lang))
     manifest['_inputs'] = input_hashes(C)
     json.dump(manifest, open(os.path.join(IMG_OUT, 'manifest.json'), 'w', encoding='utf-8', newline='\n'),
               indent=1, sort_keys=True)
