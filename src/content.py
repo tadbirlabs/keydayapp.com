@@ -14,9 +14,9 @@ PRICE_USD = '11.99'
 SUPPORT_EMAIL = 'support@keydayapp.com'
 PLAY_ID = 'com.tadbirlabs.keyday'
 APP_STORE_ID = '6842147290'
-# Keyday is live on Google Play. Flip this to True once it is publicly live on the App Store too: the site then
-# offers both stores, and the "iPhone is coming soon" lines and email button disappear.
-APP_STORE_LIVE = False
+# Keyday is live on both stores (App Store since December 25, 2026). False would bring back the Google Play only
+# site, with its "iPhone is coming soon" lines and email button.
+APP_STORE_LIVE = True
 
 
 def L(en, ar):
@@ -82,6 +82,9 @@ UI = {
     'play_pre': L('Get it on ', 'احصل عليه من '),          # hidden in the header on small phones
     'play': L('Google Play', 'Google Play'),
     'app_store': L('Download on the App Store', 'حمّله من App Store'),
+    # what the official badges say, for screen readers
+    'app_store_badge': L('Download on the App Store', 'تنزيل من App Store'),
+    'play_badge': L('Get it on Google Play', 'احصل عليه من Google Play'),
     'see_how': L('See how it works', 'تعرّف على طريقة العمل'),
     'footer_made': L('Keyday is made by Tadbir Labs.', 'Keyday من تطوير Tadbir Labs.'),
     'foot_guides': L('Free guides', 'أدلة مجانية'),
@@ -91,9 +94,9 @@ UI = {
     'footer_contact': L('Contact', 'تواصل معنا'),
     'footer_snagging': L('Snagging checklist', 'قائمة فحص المنزل الجديد'),
     'footer_punch': L('Punch list checklist', 'قائمة الجولة النهائية'),
-    'footer_tm': L('Apple, iPhone and App Store are trademarks of Apple Inc. Google Play and the Google Play logo '
+    'footer_tm': L('Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc. Google Play and the Google Play logo '
                    'are trademarks of Google LLC.',
-                   'Apple وiPhone وApp Store علامات تجارية لشركة Apple Inc. وGoogle Play وشعار Google Play '
+                   'Apple وشعار Apple وiPhone وApp Store علامات تجارية لشركة Apple Inc. وGoogle Play وشعار Google Play '
                    'علامتان تجاريتان لشركة Google LLC.'),
     'back_home': L('Back to the home page', 'العودة إلى الصفحة الرئيسية'),
 }
@@ -113,7 +116,7 @@ HERO = {
     'price_rest': L(', one-time purchase. Everything in the app is included.',
                     ' تدفعها مرة واحدة، وكل ما في التطبيق مشمول.'),
     'trust': [L('Works fully offline', 'يعمل دون اتصال بالكامل'),
-              S(L('English & Arabic', 'بالعربية والإنجليزية'), L('iPhone & Android', 'آيفون وأندرويد')),
+              L('English & Arabic', 'بالعربية والإنجليزية'),
               L('No account or ads', 'بلا حساب وبلا إعلانات'),
               L('One-file backup & restore', 'نسخ احتياطي واستعادة بملف واحد')],
     'shot_alt': L('A Keyday project screen: a punch list with numbered issues, photos, assignees, priority '
@@ -309,10 +312,10 @@ FAQ = {
              '<a href="mailto:{email}">{email}</a> and we will tell you when it is on the App Store.',
              'Keyday متاح الآن لأندرويد على Google Play، ونسخة الآيفون قادمة قريباً. راسلنا على '
              '<a href="mailto:{email}">{email}</a> لنخبرك عند صدورها على App Store.'),
-           L('Yes. Keyday runs on iPhone (iOS) and Android with the same features, the same branded PDF reports, '
-             'and compatible one-file .keyday backups.',
-             'نعم. يعمل Keyday على آيفون (iOS) وأندرويد بالميزات نفسها، وتقارير PDF الاحترافية نفسها، وملفات '
-             'نسخ احتياطي ‎.keyday متوافقة بين النظامين.'))),
+           L('Yes. Keyday is on the App Store for iPhone (iOS 16 or later) and on Google Play for Android, with the '
+             'same features and the same branded PDF reports.',
+             'نعم. Keyday متاح على App Store للآيفون (iOS 16 أو أحدث) وعلى Google Play لأندرويد، بالميزات نفسها '
+             'وتقارير PDF الاحترافية نفسها.'))),
         (L('Does it work without internet?', 'هل يعمل دون إنترنت؟'),
          L('Yes. Keyday needs no connection at all: capture, mark-up, PDF reports, CSV exports and backups all '
            'work offline. To email or message a report, your email or messaging app uses its usual connection.',
@@ -335,10 +338,12 @@ FAQ = {
              'الملف من الإعدادات > النسخ الاحتياطي. ومع حساب Google نفسه لا تدفع مرة أخرى.'),
            L('Back up all projects to one .keyday file on your old phone, install Keyday on the new phone, and '
              'restore from Settings > Backup. With the same Apple Account on iPhone, or the same Google account on '
-             'Android, you do not pay again — and .keyday backups even move cleanly between iPhone and Android.',
+             'Android, you do not pay again. The App Store and Google Play are separate stores, so changing from one '
+             'to the other means a new purchase.',
              'احفظ كل المشاريع في ملف ‎.keyday واحد على هاتفك القديم، ثم ثبّت Keyday على الهاتف الجديد واستعد '
              'الملف من الإعدادات > النسخ الاحتياطي. ومع حساب Apple نفسه على آيفون أو حساب Google نفسه على أندرويد '
-             'لا تدفع مرة أخرى، كما تعمل ملفات ‎.keyday بسلاسة بين آيفون وأندرويد.'))),
+             'لا تدفع مرة أخرى. وApp Store وGoogle Play متجران منفصلان، فالانتقال من أحدهما إلى الآخر يحتاج إلى '
+             'شراء جديد.'))),
         (L('Can I add my company logo and sign-offs?', 'هل يمكنني إضافة شعار شركتي والتواقيع؟'),
          L('Yes. Add your company name, logo and contact details once in Settings, pick Classic or Formal report '
            'style, add a cover photo per project, and capture up to two handwritten sign-offs on screen.',

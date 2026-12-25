@@ -228,6 +228,7 @@ def main():
                                       'og-ar.png', 'sample-report.pdf', 'ar/sample-report.pdf',
                                       'assets/img/manifest.json'}
     expected |= {'assets/fonts/' + f for f in os.listdir(os.path.join(ROOT, 'src', 'fonts'))}
+    expected |= {'assets/badges/' + f for f in os.listdir(os.path.join(ROOT, 'src', 'badges'))}
     expected |= {'assets/img/' + f for k, v in man.items() if k != '_inputs' for f, w in v['files']}
     stray = sorted(set(after) - expected)
     missing = sorted(expected - set(after))

@@ -27,8 +27,9 @@ python tools/check.py    # the gate: rebuilds, then checks links, headings, imag
 
 ## Stores
 
-Keyday is live on Google Play, so every main button leads there. Set `APP_STORE_LIVE = True` in `src/content.py`
-once Keyday is publicly live on the App Store: the App Store buttons appear and the "iPhone is coming soon" lines and
-email button go away. Then run the three commands (the share images change too). Update `LASTMOD` in `tools/build.py`
-whenever the words change. The Google Play links carry `utm_source=keydayapp.com`, so Play Console's acquisition
-reports show the installs that came from the site.
+Keyday is live on the App Store (iPhone) and Google Play (Android). Each page shows the two official badges once
+(Apple's rule: one badge per layout, App Store first, artwork unchanged); other buttons are plain text. The badge files
+in `src/badges/` are the stores' own artwork: replace them only with newer files from Apple or Google.
+`APP_STORE_LIVE = False` in `src/content.py` would bring back the Google Play only site; run the three commands after a
+change (the share images change too). Update `LASTMOD` in `tools/build.py` whenever the words change. The Google Play
+links carry `utm_source=keydayapp.com`, so Play Console's acquisition reports show the installs that came from the site.
