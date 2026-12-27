@@ -250,6 +250,22 @@ p{margin:0}
 .checklist strong,.numbered strong{color:var(--ink);font-weight:600}
 .numbered{margin:0;padding-inline-start:1.4em;display:grid;gap:12px;color:var(--muted)}
 .numbered li::marker{color:var(--blue);font-weight:600}
+/* comparison table: three columns, and one card per row on phones */
+.versus{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+.versus th,.versus td{padding:14px 16px;text-align:start;vertical-align:top;border-block-start:1px solid var(--line)}
+.versus thead th{border-block-start:0;background:var(--mist);color:var(--ink);font-weight:600}
+.versus tbody th{width:34%;color:var(--ink);font-weight:600}
+.versus td{width:33%;color:var(--muted)}
+.versus td:nth-child(2){color:var(--ink)}
+@media (max-width:620px){
+  .versus thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .versus,.versus tbody,.versus tr,.versus tbody th,.versus td{display:block;width:auto}
+  .versus tr+tr{border-block-start:1px solid var(--line-strong)}
+  .versus tbody th{border-block-start:0;padding-block-end:4px}
+  .versus td{border-block-start:0;padding-block:4px}
+  .versus td:last-child{padding-block-end:16px}
+  .versus td::before{content:attr(data-app) ":";margin-inline-end:.4em;color:var(--soft);font-weight:600}
+}
 .guide-app{max-width:none;margin-block:clamp(36px,5vw,56px) 24px}
 .guide-app h2{font-size:clamp(1.5rem,1.25rem + 1vw,2rem)}
 .guide-app .ticks{margin-block:18px 20px}

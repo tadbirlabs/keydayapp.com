@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
 BASE = 'https://keydayapp.com'
-LASTMOD = '2026-12-25'
+LASTMOD = '2026-12-27'
 LANGS = ('en', 'ar')
 
 
@@ -51,7 +51,7 @@ def check_pairs(node, path='content'):
 
 
 for name in ('META', 'UI', 'HERO', 'HOW', 'FEATURES', 'REPORTS', 'RELIABLE', 'WHO', 'PRICING', 'FAQ', 'FINAL',
-             'NOT_FOUND', 'IPHONE', 'SNAG', 'PUNCH'):
+             'NOT_FOUND', 'IPHONE', 'SNAG', 'PUNCH', 'COMPARE'):
     check_pairs(getattr(C, name), name)
 
 e = html.escape
@@ -127,7 +127,8 @@ def img(key, alt, sizes, lazy=True, high=False, cls=''):
 def page_url(lang, page):
     prefix = '/ar' if lang == 'ar' else ''
     return prefix + {'home': '/', 'privacy': '/privacy/', 'snagging': '/snagging-checklist/',
-                     'punch': '/punch-list/', 'contact': '/contact/'}[page]
+                     'punch': '/punch-list/', 'contact': '/contact/',
+                     'compare': '/site-audit-pro-alternative/'}[page]
 
 
 def play_url(lang, place):
@@ -262,7 +263,8 @@ def footer(lang, page):
         return ('<div class="foot-col"><p class="foot-h" id="foot-%s">%s</p><ul aria-labelledby="foot-%s">%s</ul></div>'
                 % (key, t(u['foot_' + key]), key, ''.join('<li><a href="%s">%s</a></li>' % (h, t(x)) for h, x in links)))
     guides = col('guides', [(page_url(lang, 'snagging'), u['footer_snagging']),
-                            (page_url(lang, 'punch'), u['footer_punch'])])
+                            (page_url(lang, 'punch'), u['footer_punch']),
+                            (page_url(lang, 'compare'), u['footer_compare'])])
     company = col('company', [(page_url(lang, 'contact'), u['footer_contact']),
                               (page_url(lang, 'privacy'), u['footer_privacy']),
                               ('mailto:' + C.SUPPORT_EMAIL, u['footer_support'])])
@@ -441,6 +443,43 @@ def guide(lang, page):
     return ''.join(out)
 
 
+def compare(lang):
+    """Keyday next to Site Audit Pro: a table, who each app suits, how to move, then the sources."""
+    K = C.COMPARE
+    t = lambda x: e(T(x, lang))
+    ticks = lambda xs: '<ul class="ticks">%s</ul>' % ''.join('<li>%s<span>%s</span></li>' % (icon('check'), t(x))
+                                                             for x in xs)
+    rows = ''.join('<tr><th scope="row">%s</th><td data-app="Keyday">%s</td><td data-app="Site Audit Pro">%s</td></tr>'
+                   % (t(a), t(b), t(c)) for a, b, c in K['rows'])
+    pdf, size_txt = sample_pdf(lang)
+    sample = ('<a class="btn btn-ghost" href="%s" download>%s<span>%s <span class="btn-meta">(%s)</span></span></a>'
+              % (pdf, icon('download'), t(K['sample']), e(size_txt)))
+    return ''.join([
+        head(lang, 'compare', T(C.META['compare_title'], lang), T(C.META['compare_desc'], lang)), '<body>\n',
+        header(lang, 'compare'), '<main id="main" class="guide"><div class="wrap guide-wrap">\n',
+        '<div class="guide-head"><p class="eyebrow">%s</p><h1>%s</h1><p class="lead">%s</p>'
+        '<p class="guide-see">%s</p></div>\n' % (t(K['eyebrow']), t(K['h1']), t(K['lead']), t(K['maker'])),
+        '<section class="guide-sec" id="compare"><h2>%s</h2><table class="versus"><thead><tr><th scope="col">%s</th>'
+        '<th scope="col">Keyday</th><th scope="col">Site Audit Pro</th></tr></thead><tbody>%s</tbody></table>'
+        '</section>\n' % (t(K['table_h2']), t(K['col']), rows),
+        '<section class="guide-sec" id="choose-keyday"><h2>%s</h2>%s</section>\n' % (t(K['keyday_h2']),
+                                                                                   ticks(K['keyday'])),
+        '<section class="guide-sec" id="choose-site-audit-pro"><h2>%s</h2>%s</section>\n' % (t(K['sap_h2']),
+                                                                                           ticks(K['sap'])),
+        '<section class="guide-sec" id="switch"><h2>%s</h2><ol class="numbered">%s</ol></section>\n'
+        % (t(K['switch_h2']), ''.join('<li>%s</li>' % t(x) for x in K['switch'])),
+        '<section class="app-card guide-app" id="keyday"><p class="kicker">%s</p><h2>%s</h2><p class="lead">%s</p>'
+        '<p class="price-note"><strong>%s</strong></p>%s%s</section>\n'
+        % (t(K['app_kicker']), t(K['app_h2']), t(K['app_p']), t(K['price']), main_cta(lang, 'compare', sample),
+           iphone_note(lang, 'compare')),
+        '<section class="guide-sec" id="sources"><h2>%s</h2><p class="dl-note guide-note">%s</p><ul>%s</ul>'
+        '<p class="dl-note guide-note">%s <a href="mailto:%s" dir="ltr">%s</a></p></section>\n'
+        % (t(K['sources_h2']), t(K['checked']), ''.join('<li><a href="%s">%s</a></li>' % (e(u), t(x))
+                                                        for x, u in K['sources']),
+           t(K['tm']), C.SUPPORT_EMAIL, C.SUPPORT_EMAIL),
+        '</div></main>\n', footer(lang, 'compare'), '</body>\n</html>\n'])
+
+
 def refund_url(lang):
     return 'https://support.google.com/googleplay/answer/2479637' + ('?hl=ar' if lang == 'ar' else '?hl=en')
 
@@ -491,7 +530,7 @@ def not_found():
 
 def sitemap():
     rows = []
-    for page in ('home', 'snagging', 'punch', 'contact', 'privacy'):
+    for page in ('home', 'snagging', 'punch', 'compare', 'contact', 'privacy'):
         for lang in LANGS:
             alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, BASE + page_url(l, page))
                            for l in LANGS)
@@ -530,6 +569,7 @@ def main():
         write(prefix + 'snagging-checklist/index.html', guide(lang, 'snagging'))
         write(prefix + 'punch-list/index.html', guide(lang, 'punch'))
         write(prefix + 'contact/index.html', contact(lang))
+        write(prefix + 'site-audit-pro-alternative/index.html', compare(lang))
     write('404.html', not_found())
     write('sitemap.xml', sitemap())
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)

@@ -21,10 +21,13 @@ PAGES = {'/': 'index.html', '/ar/': 'ar/index.html', '/privacy/': 'privacy/index
          '/ar/privacy/': 'ar/privacy/index.html', '/snagging-checklist/': 'snagging-checklist/index.html',
          '/ar/snagging-checklist/': 'ar/snagging-checklist/index.html', '/contact/': 'contact/index.html',
          '/ar/contact/': 'ar/contact/index.html', '/punch-list/': 'punch-list/index.html',
-         '/ar/punch-list/': 'ar/punch-list/index.html'}
+         '/ar/punch-list/': 'ar/punch-list/index.html',
+         '/site-audit-pro-alternative/': 'site-audit-pro-alternative/index.html',
+         '/ar/site-audit-pro-alternative/': 'ar/site-audit-pro-alternative/index.html'}
 ALLOWED_LINK_HOSTS = {'play.google.com', 'support.google.com', 'policies.google.com', 'docs.github.com',
                       'tadbirlabs.net', 'apps.apple.com', 'support.apple.com', 'www.apple.com',
-                      'reportaproblem.apple.com'}
+                      'reportaproblem.apple.com',
+                      'siteauditpro.com'}      # the source behind the comparison page
 BANNED = [r'KeyDay', r'no subscription', r'never uses the internet', r'unlimited', r'in-app purchase',
           r'\bnever\s+(?:need|needs)\s+(?:the\s+)?internet',
           'اشتراك', 'مشتريات داخل التطبيق', 'غير محدود', 'لا يستخدم الإنترنت', 'مسؤول']

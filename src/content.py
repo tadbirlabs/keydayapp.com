@@ -49,6 +49,12 @@ META = {
                       'handles refunds.',
                       'كيف تتواصل مع دعم Keyday بالبريد الإلكتروني، وما الذي ترسله لنساعدك بسرعة، ومن يتولى '
                       'استرداد المبلغ.'),
+    'compare_title': L('Site Audit Pro alternative: Keyday compared',
+                       'بديل Site Audit Pro: مقارنة مع Keyday'),
+    'compare_desc': L('Keyday and Site Audit Pro side by side: price, photos per issue, folders, due dates, '
+                      'languages and sync, plus when Site Audit Pro is the better pick.',
+                      'مقارنة بين Keyday وSite Audit Pro: السعر، وعدد الصور في كل ملاحظة، والمجلدات، ومواعيد الإصلاح، '
+                      'واللغات، والمزامنة، ومتى يكون Site Audit Pro أنسب لك.'),
     'og_alt': L('Keyday: walk the site, send the report before you leave',
                 'Keyday: افحص الموقع، وأرسل التقرير قبل أن تغادر'),
     'og_line': S(L('US$11.99 · one-time purchase · Android', '11.99 دولار · شراء لمرة واحدة · أندرويد'),
@@ -94,6 +100,7 @@ UI = {
     'footer_contact': L('Contact', 'تواصل معنا'),
     'footer_snagging': L('Snagging checklist', 'قائمة فحص المنزل الجديد'),
     'footer_punch': L('Punch list checklist', 'قائمة الجولة النهائية'),
+    'footer_compare': L('Site Audit Pro alternative', 'بديل Site Audit Pro'),
     'footer_tm': L('Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc. Google Play and the Google Play logo '
                    'are trademarks of Google LLC.',
                    'Apple وشعار Apple وiPhone وApp Store علامات تجارية لشركة Apple Inc. وGoogle Play وشعار Google Play '
@@ -763,4 +770,95 @@ NOT_FOUND = {
     'title': L('Page not found | Keyday', 'الصفحة غير موجودة | Keyday'),
     'h1': L('This page does not exist.', 'هذه الصفحة غير موجودة.'),
     'p': L('The link may be old or mistyped.', 'ربما يكون الرابط قديماً أو مكتوباً بشكل خاطئ.'),
+}
+
+# /site-audit-pro-alternative/: an honest comparison with the best-known app in the field. Every Site Audit Pro fact
+# comes from its own pricing page and App Store listing (COMPARE['sources']). Read both again, and change 'checked',
+# whenever this page is edited; never add a claim about what Site Audit Pro lacks that those pages do not show.
+COMPARE = {
+    'eyebrow': L('App comparison', 'مقارنة بين تطبيقين'),
+    'h1': L('Looking for a Site Audit Pro alternative?', 'تبحث عن بديل لتطبيق Site Audit Pro؟'),
+    'lead': L('Both apps turn site photos into a PDF report. The main difference is what the one-time price covers: '
+              'Keyday includes several photos per issue, folders, due dates and marking issues as completed. '
+              'Site Audit Pro puts those four in its Cloud subscription.',
+              'كلا التطبيقين يحوّل صور الموقع إلى تقرير PDF. والفرق الأساسي هو ما يشمله السعر المدفوع مرة واحدة: '
+              'يشمل Keyday عدة صور لكل ملاحظة والمجلدات ومواعيد الإصلاح وتحديد الملاحظات المكتملة، أما Site Audit Pro '
+              'فيضع هذه الأربعة في خدمته السحابية المدفوعة شهرياً أو سنوياً.'),
+    'maker': L('We make Keyday, so check our comparison against the sources below.',
+               'نحن من طوّر Keyday، لذا راجع مقارنتنا على المصادر المذكورة أدناه.'),
+    'table_h2': L('Side by side', 'المقارنة بنداً بنداً'),
+    'col': L('What you get', 'البند'),
+    'rows': [
+        (L('Price', 'السعر'),
+         L('US$11.99, paid once', '11.99 دولار تدفعها مرة واحدة'),
+         L('US$12.90, paid once. Cloud is optional: US$7.49 a month or US$64.99 a year',
+           '12.90 دولار تدفعها مرة واحدة. والخدمة السحابية اختيارية: 7.49 دولار شهرياً أو 64.99 دولار سنوياً')),
+        (L('Several photos on one issue', 'عدة صور في الملاحظة الواحدة'), L('Included', 'مشمول'),
+         L('With Cloud', 'مع الخدمة السحابية')),
+        (L('Folders for projects', 'مجلدات للمشاريع'), L('Included', 'مشمول'),
+         L('With Cloud', 'مع الخدمة السحابية')),
+        (L('Due dates on issues', 'موعد إصلاح لكل ملاحظة'), L('Included', 'مشمول'),
+         L('With Cloud', 'مع الخدمة السحابية')),
+        (L('Mark issues as completed', 'تحديد الملاحظات المكتملة'), L('Included', 'مشمول'),
+         L('With Cloud', 'مع الخدمة السحابية')),
+        (L('Photo mark-up and signatures', 'توضيح الصور والتوقيعات'), L('Included', 'مشمول'),
+         L('Included', 'مشمول')),
+        (L('Work offline', 'العمل دون اتصال'), L('Included', 'مشمول'), L('Included', 'مشمول')),
+        (L('Sync between devices and a web version', 'المزامنة بين الأجهزة ونسخة الويب'),
+         L('Not available. You move projects with a backup file', 'غير متاحة، وتنقل مشاريعك بملف نسخ احتياطي'),
+         L('With Cloud', 'مع الخدمة السحابية')),
+        (L('App languages', 'لغات التطبيق'),
+         L('English and Arabic (right to left)', 'العربية (من اليمين إلى اليسار) والإنجليزية'),
+         L('English', 'الإنجليزية')),
+        (L('Devices', 'الأجهزة'), L('iPhone and Android phones', 'آيفون وهواتف أندرويد'),
+         L('iPhone, iPad and Android', 'آيفون وآيباد وأندرويد')),
+    ],
+    'keyday_h2': L('Keyday is a good fit if', 'يناسبك Keyday إذا كنت'),
+    'keyday': [
+        L('You work alone or send your reports as PDFs, and one phone holds your inspections.',
+          'تعمل وحدك أو ترسل تقاريرك بصيغة PDF، ويكفيك هاتف واحد لكل جولات الفحص.'),
+        L('You want folders, due dates and several photos per issue in the one-time price.',
+          'تريد المجلدات ومواعيد الإصلاح وعدة صور لكل ملاحظة ضمن السعر المدفوع مرة واحدة.'),
+        L('You go back to check repairs: Before & After photos sit side by side in the report.',
+          'تعود للتأكد من الإصلاحات: تظهر صور «قبل» و«بعد» متجاورة في التقرير.'),
+        L('You or your clients work in Arabic.', 'تعمل أنت أو عملاؤك باللغة العربية.'),
+    ],
+    'sap_h2': L('Site Audit Pro is the better pick if', 'يناسبك Site Audit Pro أكثر إذا كنت'),
+    'sap': [
+        L('You need projects synced between devices, or a web version to work from your computer.',
+          'تحتاج إلى مزامنة المشاريع بين أجهزتك، أو إلى نسخة ويب تعمل عليها من الحاسوب.'),
+        L('You inspect on an iPad. Keyday is made for phones.', 'تفحص باستخدام آيباد، فتطبيق Keyday مصمّم للهواتف.'),
+        L('You want an app with a long record and thousands of ratings. Keyday came out in December 2026.',
+          'تريد تطبيقاً له تاريخ طويل وآلاف التقييمات، فقد صدر Keyday في ديسمبر 2026.'),
+    ],
+    'switch_h2': L('Moving from Site Audit Pro', 'الانتقال من Site Audit Pro'),
+    'switch': [
+        L('Keyday does not import Site Audit Pro projects. Finish the open ones where they are, and keep their PDF '
+          'reports.',
+          'لا يستورد Keyday مشاريع Site Audit Pro. أكمل المشاريع المفتوحة في مكانها، واحتفظ بتقاريرها بصيغة PDF.'),
+        L('Read the sample report first, to see whether this is the report you want to send.',
+          'اطّلع على نموذج التقرير أولاً، لترى هل هو التقرير الذي تريد إرساله.'),
+        L('Start your next inspection in Keyday. Add your logo and contact details once, and every report uses them.',
+          'ابدأ جولة الفحص التالية في Keyday. أضف شعارك وبيانات التواصل مرة واحدة، فتظهر في كل تقاريرك.'),
+    ],
+    'app_kicker': L('Get Keyday', 'حمّل Keyday'),
+    'app_h2': L('See the report before you buy', 'شاهد التقرير قبل أن تشتري'),
+    'app_p': L('The sample is a real PDF made in Keyday: cover, marked-up photos, Before & After, and sign-offs.',
+               'النموذج ملف PDF حقيقي أُنشئ في Keyday: غلاف وصور موضّحة وصور قبل وبعد وتوقيعات.'),
+    'price': L('US$11.99, one-time purchase. Everything in the app is included.',
+               '11.99 دولار أمريكي تدفعها مرة واحدة، وكل ما في التطبيق مشمول.'),
+    'sample': L('See a sample report', 'اطّلع على نموذج تقرير'),
+    'sources_h2': L('Sources', 'المصادر'),
+    'checked': L('Checked in December 2026. Prices are for the United States, and features and prices can change:',
+                 'رُوجعت في ديسمبر 2026. الأسعار للولايات المتحدة، وقد تتغير الميزات والأسعار:'),
+    'sources': [
+        (L('Site Audit Pro pricing and plans', 'أسعار Site Audit Pro وخططه'), 'https://siteauditpro.com/pricing'),
+        (L('Site Audit Pro on the App Store', 'Site Audit Pro على App Store'),
+         'https://apps.apple.com/us/app/site-audit-pro/id430234732'),
+    ],
+    'tm': L('Site Audit Pro is a product of Veam Studios Ltd. Its name is used here only to compare the two apps. '
+            'Keyday is not connected with or endorsed by Veam Studios. See something out of date? Write to us and we '
+            'will correct it:',
+            'Site Audit Pro من منتجات Veam Studios Ltd، ويُذكر اسمه هنا للمقارنة بين التطبيقين فقط. ولا صلة بين Keyday '
+            'وVeam Studios، ولم تعتمد هذه المقارنة. وجدت معلومة قديمة؟ راسلنا لنصحّحها:'),
 }

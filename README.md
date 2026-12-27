@@ -12,6 +12,7 @@ Pages from `main` → `/docs` on the custom domain keydayapp.com.
 | `/privacy/` and `/ar/privacy/` | `src/privacy_en.html`, `src/privacy_ar.html` (the Keyday privacy policy for App Store & Google Play) |
 | `/contact/` and `/ar/contact/` | `src/content.py` (`CONTACT`) |
 | `/snagging-checklist/`, `/punch-list/` (and `/ar/...`) | `src/content.py` (`SNAG`, `PUNCH`) |
+| `/site-audit-pro-alternative/` (and `/ar/...`) | `src/content.py` (`COMPARE`): re-read its two sources before any edit |
 | `/404.html` | `tools/build.py` |
 | `/sample-report.pdf`, `/ar/sample-report.pdf` | `src/pdf/` (made in Keyday from its sample project) |
 
