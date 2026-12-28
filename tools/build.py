@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
 BASE = 'https://keydayapp.com'
-LASTMOD = '2026-12-25'
+LASTMOD = '2026-12-28'
 LANGS = ('en', 'ar')
 
 
