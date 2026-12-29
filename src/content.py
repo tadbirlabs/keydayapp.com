@@ -44,6 +44,11 @@ META = {
                       'no ads and no tracking.',
                       'كيف يتعامل Keyday للآيفون وأندرويد مع بياناتك: يعمل دون اتصال بالكامل، بلا حساب ولا إعلانات '
                       'ولا تتبع.'),
+    'terms_title': L('Terms of service | Keyday', 'شروط الخدمة | Keyday'),
+    'terms_desc': L('The terms for using Keyday on iPhone and Android: buying and refunds, your projects, backups '
+                    'and support, in plain words.',
+                    'شروط استخدام Keyday على آيفون وأندرويد: الشراء والاسترداد ومشاريعك والنسخ الاحتياطية والدعم، '
+                    'بكلمات واضحة.'),
     'contact_title': L('Contact and support | Keyday', 'التواصل والدعم | Keyday'),
     'contact_desc': L('How to reach Keyday support by email, what to include so we can help quickly, and who '
                       'handles refunds.',
@@ -90,6 +95,7 @@ UI = {
     'foot_guides': L('Free guides', 'أدلة مجانية'),
     'foot_company': L('Company', 'الشركة'),
     'footer_privacy': L('Privacy policy', 'سياسة الخصوصية'),
+    'footer_terms': L('Terms of service', 'شروط الخدمة'),
     'footer_support': L('Support', 'الدعم'),
     'footer_contact': L('Contact', 'تواصل معنا'),
     'footer_snagging': L('Snagging checklist', 'قائمة فحص المنزل الجديد'),

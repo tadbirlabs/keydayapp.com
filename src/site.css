@@ -231,6 +231,7 @@ p{margin:0}
 .legal strong{color:var(--ink)}
 .glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0 0 8px}
 .glance li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0}
+.legal .glance{padding:0}.legal .glance li{margin:0}
 .glance b{display:block;color:var(--ink);margin-block-end:2px}
 .toc{columns:2;gap:24px;padding-inline-start:1.2em}
 @media (max-width:620px){.glance{grid-template-columns:1fr}.toc{columns:1}}
