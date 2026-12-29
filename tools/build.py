@@ -2,7 +2,7 @@
 
     python tools/build.py
 
-Reads src/content.py (all words, English and Arabic side by side), src/site.css, src/privacy_*.html and the
+Reads src/content.py (all words, English and Arabic side by side), src/site.css, src/privacy_*.html, src/terms_*.html and the
 images made by tools/images.py (docs/assets/img/manifest.json). Stdlib only; the output is deterministic, so
 tools/check.py can prove the committed docs/ is exactly what this script makes.
 """
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mark  # noqa: E402
 
 BASE = 'https://keydayapp.com'
-LASTMOD = '2026-12-28'
+LASTMOD = '2026-12-29'
 LANGS = ('en', 'ar')
 
 
@@ -127,7 +127,7 @@ def img(key, alt, sizes, lazy=True, high=False, cls=''):
 def page_url(lang, page):
     prefix = '/ar' if lang == 'ar' else ''
     return prefix + {'home': '/', 'privacy': '/privacy/', 'snagging': '/snagging-checklist/',
-                     'punch': '/punch-list/', 'contact': '/contact/'}[page]
+                     'punch': '/punch-list/', 'contact': '/contact/', 'terms': '/terms/'}[page]
 
 
 def play_url(lang, place):
@@ -265,6 +265,7 @@ def footer(lang, page):
                             (page_url(lang, 'punch'), u['footer_punch'])])
     company = col('company', [(page_url(lang, 'contact'), u['footer_contact']),
                               (page_url(lang, 'privacy'), u['footer_privacy']),
+                              (page_url(lang, 'terms'), u['footer_terms']),
                               ('mailto:' + C.SUPPORT_EMAIL, u['footer_support'])])
     return ('<footer class="site-foot"><div class="wrap">'
             '<div class="foot-top"><div class="foot-about"><a class="brand" href="%s" dir="ltr">%s<span>Keyday</span></a>'
@@ -473,6 +474,16 @@ def privacy(lang):
             + footer(lang, 'privacy') + '</body>\n</html>\n')
 
 
+def terms(lang):
+    body = open(os.path.join(SRC, 'terms_%s.html' % lang), encoding='utf-8').read()
+    for key, url in (('refund_url', refund_url(lang)), ('apple_refund_url', apple_refund_url(lang)),
+                     ('privacy_url', page_url(lang, 'privacy'))):
+        body = body.replace('{%s}' % key, url)
+    return (head(lang, 'terms', T(C.META['terms_title'], lang), T(C.META['terms_desc'], lang))
+            + '<body>\n' + header(lang, 'terms') + '<main id="main" class="wrap legal">\n' + body + '</main>\n'
+            + footer(lang, 'terms') + '</body>\n</html>\n')
+
+
 def not_found():
     N = C.NOT_FOUND
     parts = []
@@ -491,7 +502,7 @@ def not_found():
 
 def sitemap():
     rows = []
-    for page in ('home', 'snagging', 'punch', 'contact', 'privacy'):
+    for page in ('home', 'snagging', 'punch', 'contact', 'privacy', 'terms'):
         for lang in LANGS:
             alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, BASE + page_url(l, page))
                            for l in LANGS)
@@ -527,6 +538,7 @@ def main():
         prefix = 'ar/' if lang == 'ar' else ''
         write(prefix + 'index.html', home(lang))
         write(prefix + 'privacy/index.html', privacy(lang))
+        write(prefix + 'terms/index.html', terms(lang))
         write(prefix + 'snagging-checklist/index.html', guide(lang, 'snagging'))
         write(prefix + 'punch-list/index.html', guide(lang, 'punch'))
         write(prefix + 'contact/index.html', contact(lang))

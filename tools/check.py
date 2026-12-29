@@ -21,7 +21,8 @@ PAGES = {'/': 'index.html', '/ar/': 'ar/index.html', '/privacy/': 'privacy/index
          '/ar/privacy/': 'ar/privacy/index.html', '/snagging-checklist/': 'snagging-checklist/index.html',
          '/ar/snagging-checklist/': 'ar/snagging-checklist/index.html', '/contact/': 'contact/index.html',
          '/ar/contact/': 'ar/contact/index.html', '/punch-list/': 'punch-list/index.html',
-         '/ar/punch-list/': 'ar/punch-list/index.html'}
+         '/ar/punch-list/': 'ar/punch-list/index.html', '/terms/': 'terms/index.html',
+         '/ar/terms/': 'ar/terms/index.html'}
 ALLOWED_LINK_HOSTS = {'play.google.com', 'support.google.com', 'policies.google.com', 'docs.github.com',
                       'tadbirlabs.net', 'apps.apple.com', 'support.apple.com', 'www.apple.com',
                       'reportaproblem.apple.com'}
